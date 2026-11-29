@@ -1,7 +1,7 @@
 ---
 theme: none
 title: IA para amigos
-info: Esqueleto de um curso visual, dos fundamentos à construção de agentes.
+info: Curso visual, dos fundamentos à construção de agentes.
 author: ""
 download: false
 wakeLock: false
@@ -19,60 +19,27 @@ defaults:
   layout: default
 ---
 
-<div class="eyebrow">Um curso para experimentar, entender e construir</div>
-
-# IA para amigos
-## Das probabilidades aos agentes
-
-<div class="hero-path"><span>Entender</span><b>→</b><span>Experimentar</span><b>→</b><span>Construir</span></div>
-
-<div class="edition">Esqueleto v0.1 · Conteúdo e demonstrações em desenvolvimento</div>
-
----
-layout: default
----
-
-<div class="eyebrow">O destino</div>
-
-# Construir algo que ajude você
-
-Não precisamos virar especialistas em redes neurais.<br>
-Precisamos entender o suficiente para **delegar, verificar e controlar**.
-
-<div class="cards three">
-<div><b>Pesquisa</b><p>Organizar evidências e formular perguntas melhores.</p></div>
-<div><b>Trabalho</b><p>Transformar uma necessidade em um processo verificável.</p></div>
-<div><b>Criação</b><p>Construir pequenos softwares e parceiros de exploração.</p></div>
-</div>
+<OpeningVignette :scene="1" />
 
 ---
 
-<div class="eyebrow">Mapa do percurso</div>
-
-# Os fundamentos servem à prática
-
-<ConceptSteps :labels="['Probabilidade', 'Aprendizado', 'Linguagem', 'Contexto', 'Agentes']" />
-
-<div class="note">O ritmo é do professor. Cada etapa pode ser aprofundada sem perder o destino: construir agentes.</div>
+<OpeningVignette :scene="2" />
 
 ---
 
-<div class="eyebrow">01 · Probabilidade e informação</div>
+<OpeningVignette :scene="3" />
 
-# Como prever o próximo passo?
+---
 
-<div class="cards two">
-<div><b>Markov</b><p>O contexto muda as chances do que vem a seguir.</p></div>
-<div><b>Shannon</b><p>A incerteza que sobra ajuda a explicar o que dá para comprimir.</p></div>
-</div>
-
-<div class="note">Da próxima letra aos bits que precisamos transmitir.</div>
+<OpeningVignette :scene="4" />
 
 ---
 
 <div class="eyebrow markov-eyebrow">1902 → 1906 · A pergunta</div>
 
 # Os resultados precisam ser independentes?
+
+<div class="teaching-goal"><b>Objetivo</b><span>Comparar chances com um ou dois antecedentes para ver como o contexto melhora uma previsão simples.</span></div>
 
 <div class="markov-timeline">
   <div><span>1902 · NEKRASOV</span><b>Independência era necessária?</b><p>Nekrasov defendia que, para a lei dos grandes números funcionar, os resultados precisavam ser independentes.</p></div>
@@ -84,6 +51,8 @@ Precisamos entender o suficiente para **delegar, verificar e controlar**.
 <div class="markov-source"><a href="https://doi.org/10.1016/j.laa.2003.12.041">Fonte histórica: Basharin, Langville e Naumov (2004)</a></div>
 
 <!-- Por independentes, entenda que saber um resultado não altera as chances do outro. Num jogo de moedas ideal isso pode ser razoável; numa sequência de letras, é uma questão empírica. Não diga que dependência garante a lei dos grandes números. -->
+
+<!-- Checagem rápida: Mostre o número sorteado e peça a faixa, a letra resultante e o antecedente usado. -->
 
 ---
 
@@ -99,24 +68,24 @@ Em *Evguêni Oniéguin*, Markov marcou **20.000 letras** como vogais ou consoant
   <div class="markov-history-row"><b>Depois de consoante</b><div class="markov-history-track" role="img" aria-label="Depois de consoante, cerca de 66,3% de vogais"><i style="width:66.3%"></i><em style="width:33.7%"></em></div></div>
 </div>
 
-<div class="note">A letra anterior muda bastante as chances. E se fizermos a contagem com <i>Os Sertões</i>?</div>
+<div class="note">A letra anterior muda bastante as chances. Vamos repetir a ideia com o texto integral de <i>Memórias Póstumas de Brás Cubas</i>.</div>
 
 <div class="markov-source"><a href="https://doi.org/10.1017/S0269889706001074">Fonte: Markov (1913), tradução do texto original</a></div>
 
-<!-- Nota de apresentação: cerca de 12,8% de vogais depois de uma vogal, contra 66,3% depois de uma consoante. Duas barras de igual largura, cada uma com o próprio denominador. A contagem histórica é no trecho russo; a demonstração seguinte usa pares e trincas de letras internas a palavras de Os Sertões. Os recortes não são diretamente comparáveis. -->
+<!-- Nota de apresentação: cerca de 12,8% de vogais depois de uma vogal, contra 66,3% depois de uma consoante. Duas barras de igual largura, cada uma com o próprio denominador. A contagem histórica é no trecho russo; a demonstração seguinte usa pares e trincas de letras internas a palavras de Memórias Póstumas de Brás Cubas. Os recortes não são diretamente comparáveis. -->
 
 ---
 
 # Veja as consoantes e vogais, letra por letra
 
-<div class="markov-slide-deck">Frase criada para a demonstração. Leia sem espaços e conte o que aparece depois de cada letra.</div>
+<div class="markov-slide-deck">Abertura do capítulo I de <i>Memórias Póstumas de Brás Cubas</i> (1881). Leia sem espaços e conte o que vem depois de cada letra.</div>
 
 <MarkovLetterEvolution />
 
 <!--
-**Mostre a contagem crescendo.** Na frase «A lua clara surge no céu», marque V (vogal) ou C (consoante). Ignore espaços e acentos; por isso contamos também a transição entre palavras. Não conte a primeira letra como um par. Depois de duas letras, A → L é V → C e altera só a primeira linha. Avance até L → U e mostre que a segunda linha ganha a própria observação.
+**Mostre a contagem crescendo.** «Algum tempo hesitei» são as três primeiras palavras do capítulo I, na própria transcrição da edição de 1881. Marque V (vogal) ou C (consoante). Ignore espaços e acentos, unindo as letras numa sequência só. A primeira letra não forma um par. A → L é V → C, L → G é C → C e G → U é C → V.
 
-**Ao final:** depois de vogal há 2 vogais e 7 consoantes; depois de consoante há 7 vogais e 2 consoantes. São 18 pares de uma frase criada para ensinar. Não compare os percentuais desse exemplo diretamente com a contagem histórica anterior ou com os digramas de Os Sertões, que aqui desconsideram pares entre palavras.
+**Ao final:** 17 letras formam 16 pares: depois de vogal, 1 vogal e 6 consoantes; depois de consoante, 6 vogais e 3 consoantes. Este trecho curto é uma demonstração, não a estatística do romance. Aqui cruzamos as fronteiras entre palavras ao ignorar espaços; as réguas do livro contam só dentro das palavras. Já a variante de 27 símbolos mantém o próprio espaço como símbolo, sem saltar sobre ele.
 -->
 
 ---
@@ -125,8 +94,10 @@ Em *Evguêni Oniéguin*, Markov marcou **20.000 letras** como vogais ou consoant
 
 <MarkovVideo />
 
+<MarkovSpace />
+
 <!--
-**Aponte o que muda.** No início, nenhuma transição foi registrada. Em câmera lenta, observe qual par entra e em que linha a barra é atualizada. A rajada acelera a demonstração e salta para o resultado do livro. No quadro tridimensional, destaque Q → U. Pause antes do sorteio se quiser pedir à turma um número para testar no próximo slide.
+**Aponte o que muda.** No início, nenhuma transição foi registrada. Em câmera lenta, observe qual par entra e em que linha a barra é atualizada. A rajada acelera a demonstração e salta para o resultado do livro. No quadro tridimensional, destaque Q → U: 3.392 de 3.392 no livro e na edição usada, não em todo o português. No painel junto ao vídeo, compare a fila do espaço: A–Z mais um espaço simples entre palavras, sem símbolo de início ou fim. Zero contagens significa que a probabilidade ainda não está definida. Pause antes do sorteio se quiser pedir à turma um número para testar no próximo slide.
 -->
 
 ---
@@ -137,19 +108,21 @@ Em *Evguêni Oniéguin*, Markov marcou **20.000 letras** como vogais ou consoant
 
 <MarkovRuler />
 
-<!-- Peça um inteiro de 1 a 1.000. Mostre as faixas antes de aplicar. Começando em A, 787, 854, 147, 868 reproduzem ASTAS se usar a letra sorteada em cada passo. A régua de 1.000 aproxima a distribuição: A → Y tem 4 em 86.752 ocorrências e fica sem posição na régua. -->
+<MarkovWordLengths />
+
+<!-- Peça um inteiro de 1 a 1.000. Mostre as faixas antes de aplicar. Começando em A, 500 cai no intervalo 452–573 e sorteia O. Use 500, 854, 147 e 868 para reproduzir AOTAS, sempre avançando a letra de contexto. A régua de 1.000 aproxima a distribuição; quantidades muito pequenas podem não receber posições. No painel de comprimentos, sorteie primeiro o tamanho e só depois as letras: nenhuma das cinco sequências é escolhida pronta. -->
 
 ---
 
 # E se olharmos duas letras?
 
-<div class="markov-slide-deck">O trigrama distingue padrões que o digrama mistura. Pode soar mais como português, mas pares raros têm poucos exemplos.</div>
+<div class="markov-slide-deck">Mais contexto pode ajudar, mas pares raros têm poucos exemplos. Esses modelos contam letras, sem usar o significado.</div>
 
 <MarkovComparison />
 
 <MarkovRuler trigram />
 
-<!-- Compare U, QU e OU usando o número 500. Os três usam Os Sertões com a mesma normalização, sem acentos e apenas dentro das palavras. Mostre que os resultados das amostras ilustram uma possibilidade, não avaliam a qualidade. Não há palpite para um contexto sem observações. -->
+<!-- Compare U, QU e OU usando o número 500. Os três usam Memórias Póstumas de Brás Cubas com a mesma normalização, sem acentos e apenas dentro das palavras. Mostre que os resultados das amostras ilustram uma possibilidade, não avaliam a qualidade. Não há palpite para um contexto sem observações. -->
 
 ---
 
@@ -157,23 +130,27 @@ Em *Evguêni Oniéguin*, Markov marcou **20.000 letras** como vogais ou consoant
 
 # Quanto já sabemos antes da próxima letra?
 
+<div class="teaching-goal"><b>Objetivo</b><span>Explicar por que usar regularidades pode reduzir o número de bits sem perder a mensagem.</span></div>
+
 <div class="shannon-hero">
 <div>
 <div class="shannon-guess-row"><b>Sem contexto</b><div class="shannon-tiles" aria-label="Letra desconhecida"><span class="shannon-slot">?</span></div></div>
 <div class="shannon-guess-row"><b>Com contexto</b><div class="shannon-tiles" aria-label="Q, U, E, letra desconhecida"><span>Q</span><span>U</span><span>E</span><span class="shannon-slot">?</span></div></div>
-<div class="note">Em Markov, o contexto muda as chances.<br><b>Shannon mede a incerteza que sobra.</b></div>
+<div class="note">Em Markov, o contexto muda as chances.<br><b>Shannon usa regularidades para medir incerteza e poupar bits.</b></div>
 <div class="markov-source"><a href="https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf">Shannon, 1948</a> · <a href="https://doi.org/10.1002/j.1538-7305.1951.tb01366.x">Shannon, 1951</a></div>
 </div>
 <ShannonPortrait />
 </div>
 
 <!--
-**1 min | Comece pela turma.** Peça uma letra sem dar contexto; depois aponte as fichas Q, U, E e «?» e recolha dois ou três palpites. M de QUEM, R de QUER e D de QUEDA são possíveis. O objetivo não é acertar a letra que o professor pensou; é notar que o contexto muda o conjunto de palpites plausíveis. Exemplo em português criado para a aula, não um resultado do artigo nem uma medição de Os Sertões.
+**1 min | Comece pela turma.** Peça uma letra sem dar contexto; depois aponte as fichas Q, U, E e «?» e recolha dois ou três palpites. M de QUEM, R de QUER e D de QUEDA são possíveis. O objetivo não é acertar a letra que o professor pensou; é notar que o contexto muda o conjunto de palpites plausíveis. Exemplo em português criado para a aula, não um resultado do artigo nem uma medição de Memórias Póstumas de Brás Cubas.
 
 **História em uma frase.** Mostre o retrato, sem atribuir uma data à fotografia. Em 1948, nos Bell Labs, Shannon formalizou a informação e ilustrou regularidades do inglês com aproximações por letras, digramas e trigramas. Em 1951, usou palpites humanos da próxima letra, dado o texto anterior, para estimar a entropia do inglês impresso.
 
 **Transição:** «Se eu já espero certas letras, todas carregam a mesma surpresa quando aparecem?»
 -->
+
+<!-- Checagem rápida: No exemplo A mais frequente, peça para apontar em qual das duas codificações ele gasta menos bits. -->
 
 ---
 
@@ -217,12 +194,16 @@ Em *Evguêni Oniéguin*, Markov marcou **20.000 letras** como vogais ou consoant
 
 # Regras escritas ou padrões aprendidos?
 
+<div class="teaching-goal"><b>Objetivo</b><span>Prever como um peso muda a ação do pássaro para ver o que os pesos controlam.</span></div>
+
 <div class="cards two">
 <div><b>IA simbólica</b><p>Representações explícitas e regras de manipulação.</p></div>
 <div><b>IA neural</b><p>Parâmetros ajustados a partir de exemplos e objetivos.</p></div>
 </div>
 
 <div class="note">Um único desvio: linguagem, Chomsky e Skinner. Comparar perguntas e limites sem tratar o sucesso de LLMs como refutação automática de uma teoria.</div>
+
+<!-- Checagem rápida: Fixe a cena e os demais pesos; peça a previsão antes de executar um quadro. -->
 
 ---
 
@@ -250,26 +231,83 @@ Em *Evguêni Oniéguin*, Markov marcou **20.000 letras** como vogais ou consoant
 
 ---
 
-# Backpropagation: atribuir o erro
+# De pesos à mão para pesos aprendidos
 
-<ConceptSteps :labels="['Prever', 'Medir erro', 'Calcular gradientes', 'Ajustar pesos', 'Repetir']" />
+<div class="teaching-goal"><b>Objetivo</b><span>Distinguir prever, medir o erro e ajustar pesos para explicar como a rede aprende sem receber regras prontas.</span></div>
 
-<div class="note">Backpropagation calcula como os parâmetros contribuem para o erro; o otimizador usa essa informação para atualizá-los.</div>
+<LearningBridge scene="hand" />
 
-<div class="pending">Planejado: uma rede minúscula, erros visíveis e animação passo a passo, antes do MNIST.</div>
+<!--
+Fala: no Flappy nós escolhemos pesos para fazer a demonstração funcionar. No MNIST, damos exemplos e uma medida de perda; o ciclo ajusta parâmetros.
+Abra com a pergunta: se ninguém escolher os pesos, como a rede sabe quais números mudar? Deixe a turma elaborar. No próximo slide, mostre primeiro onde ficam esses pesos; depois a turma verá a previsão e o ajuste.
+-->
+
+<!-- Checagem rápida: Se o palpite permanece errado, pergunte se a perda pode cair mesmo assim, e por quê. -->
 
 ---
 
-# Depois: aprender a reconhecer números
+# As três camadas da rede
 
-<div class="digit-row">0 1 2 3 4 5 6 7 8 9</div>
+<HiddenLayerIntro />
 
-<div class="cards two">
-<div><b>Ao vivo</b><p>Exemplos → treinamento → previsões → erros que podemos inspecionar.</p></div>
-<div><b>Para explorar depois</b><p>Notebook Jupyter completo, com execução curta e instruções claras.</p></div>
-</div>
+<!--
+Mostre as três colunas antes do vídeo. A imagem fornece 28 × 28 valores. Cada neurônio da camada oculta calcula uma combinação ponderada dos 784 pixels, inclui um viés e passa o resultado pela ReLU, que deixa o positivo e corta o negativo para zero. Cada unidade usa pesos próprios; as 32 respostas intermediárias alimentam os 10 escores.
+Pergunta rápida: o rótulo verdadeiro está na camada oculta? Não. Ele é usado no treino para medir a perda, não é uma entrada para classificar a imagem. "Oculta" quer dizer intermediária, não misteriosa nem invisível aos pesquisadores. Reticências abreviam os nós, não conexões esparsas. Os escores ainda não são probabilidades.
+-->
 
-<div class="pending">MNIST e notebook ainda não incluídos. Nenhum resultado de treinamento é apresentado como concluído.</div>
+---
+
+# Um dígito atravessa a rede
+
+<LearningBridge scene="pipeline" />
+
+<!--
+Fala: este é um dígito real do conjunto de teste. Os pixels entram, a rede produz dez pontuações e o maior valor vira o palpite. A perda usa a probabilidade atribuída ao rótulo verdadeiro: quanto menor essa probabilidade, maior a penalidade. Um palpite não muda só porque a perda já caiu um pouco.
+Pergunta: se o rótulo é 7 e o palpite também é 7, o que ainda podemos medir? A confiança e a perda, sem confundir confiança com certeza.
+-->
+
+---
+
+# O caminho de volta indica o ajuste
+
+<LearningBridge scene="gradient" />
+
+<!--
+Fala: gradientes não são o erro viajando como uma substância. São indicações calculadas pela regra da cadeia: se um peso mudasse um pouco, para que lado a perda tenderia?
+Pergunta: qual etapa realmente muda os pesos? O otimizador, depois que os gradientes foram calculados. Em seguida repetimos com mini-lotes de exemplos de treino. Um gradiente não contém a resposta certa nem altera os pesos sozinho. A taxa de aprendizado controla o tamanho do passo; não é garantia de que a próxima medição cairá em todo exemplo. Inspirado no caminho de volta por camadas do CS50 AI, Harvard: https://cs50.harvard.edu/ai/notes/5/.
+-->
+
+---
+
+# Backpropagation: atribuir o erro
+
+<BackpropVideo />
+
+<!--
+Retome o que a turma acabou de ver: o vídeo mostra a entrada, as camadas, as dez saídas, a comparação com o rótulo, a perda e as setas de gradientes no caminho de volta. Diga explicitamente: o otimizador é o passo que altera os pesos.
+Pergunta do vídeo novo: o palpite continua 1 (55% → 53%), mas a probabilidade do 7 correto sobe de 20% → 22%. Ainda errou. O que melhorou? A perda caiu porque a rede deu mais probabilidade ao 7. A acurácia deste exemplo continua zero; não confunda com o 7 real do notebook, que mudou de 6 para 7.
+-->
+
+---
+
+# Melhorar não é acertar tudo
+
+<LearningBridge scene="results" />
+
+<!--
+Fala: os cartões mostram exemplos reais antes/depois. Treino é onde os pesos mudam; teste é uma coleção que ficou de fora. Generalizar é acertar casos novos, não só reproduzir o comportamento nos exemplos que ajustaram os pesos.
+Pergunta: por que ainda há erros? Escrita ambígua, exemplos raros e uma rede pequena; 87,5% no teste significa que há 12,5% de erros neste recorte, não que o modelo “entende” todos os dígitos.
+-->
+
+---
+
+# Vamos testar a rede
+
+<DigitLearning />
+
+<!--
+Antes de clicar em “ver acerto” ou “ver erro”, peça um palpite sobre o dígito e o que foi difícil reconhecer. O teste não ajusta os pesos. Inspiração para prever antes de clicar e separar treino de teste: exercícios do Google ML Crash Course, https://developers.google.com/machine-learning/crash-course/neural-networks/interactive-exercises. No notebook, altere o número de neurônios para um experimento separado.
+-->
 
 ---
 
@@ -279,13 +317,15 @@ Em *Evguêni Oniéguin*, Markov marcou **20.000 letras** como vogais ou consoant
 
 <div class="note">São marcos para conectar ideias, não uma árvore genealógica única. Reconhecer padrões visuais prepara a intuição para aprender representações.</div>
 
-<div class="pending">Linha do tempo e imagens ainda em produção. Convolução fica fora do percurso principal.</div>
+<div class="pending">Este quadro é só uma ponte conceitual. A demonstração de convolução não faz parte deste percurso.</div>
 
 ---
 
 <div class="eyebrow">03 · Representar e gerar linguagem</div>
 
 # Uma RNN lê em sequência
+
+<div class="teaching-goal"><b>Objetivo</b><span>Explicar como o contexto muda a próxima previsão e como uma cadeia dessas escolhas vira uma resposta.</span></div>
 
 <ConceptSteps :labels="['Uma palavra', 'Estado atualizado', 'Próxima palavra', 'Novo estado']" />
 
@@ -294,16 +334,22 @@ Em *Evguêni Oniéguin*, Markov marcou **20.000 letras** como vogais ou consoant
 <div><b>A pergunta</b><p>Como relacionar partes distantes sem depender apenas desse percurso?</p></div>
 </div>
 
+<!-- Checagem rápida: Peça que nomeiem o que a RNN carrega de um passo a outro e o que o Transformer relaciona. -->
+
 ---
 
 # Embeddings: representar por coordenadas
 
+<div class="teaching-goal"><b>Objetivo</b><span>Ver como um item vira uma representação que pode ser comparada com outras.</span></div>
+
+<div class="visual-equation"><span>item / token</span><b>→</b><span>vetor de números</span><b>→</b><span>relações</span></div>
+
 <div class="cards two">
-<div><b>Definição</b><p>Uma representação numérica de um item em um espaço vetorial.</p></div>
-<div><b>Intuição visual</b><p>Um mapa em que relações aprendidas podem aparecer como proximidades e direções.</p></div>
+<div><b>Definição</b><p>Uma representação numérica de um item em um espaço vetorial. O modelo pode comparar esses vetores.</p></div>
+<div><b>Intuição visual</b><p>Em um mapa esquemático, <em>gato</em> e <em>cachorro</em> podem ficar mais próximos que <em>avião</em> porque aparecem em padrões de uso parecidos.</p></div>
 </div>
 
-<div class="pending">Planejado: mapa manipulável em 2D/3D. Projeções serão identificadas como simplificações, não o espaço real completo.</div>
+<div class="note"><b>Importante:</b> proximidade mostra um padrão aprendido no contexto; não garante sinonímia, verdade ou ausência de viés. O mapa é uma metáfora visual, não as coordenadas reais do modelo.</div>
 
 ---
 
@@ -313,30 +359,124 @@ Em *Evguêni Oniéguin*, Markov marcou **20.000 letras** como vogais ou consoant
 
 <div class="note">O foco é a interação entre partes da sequência e a diferença em relação à recorrência. Sem derivar query, key e value.</div>
 
-<div class="pending">Diagrama original da arquitetura e animação em desenvolvimento. “Attention Is All You Need” será citado como título, sem reproduzir material de terceiros.</div>
+<div class="pending">Neste slide: esquema conceitual. Não é um diagrama completo da arquitetura.</div>
+
+---
+
+# Como um modelo de linguagem aprende?
+
+<div class="markov-slide-deck">No pré-treinamento de um modelo gerador, o próprio texto fornece exemplos de previsão.</div>
+
+<div class="training-example"><div><small>Trecho visto pelo modelo</small><strong>A turma abriu o</strong></div><b aria-hidden="true">→</b><div><small>Próximo trecho no texto</small><strong>livro</strong></div></div>
+
+<div class="cards three training-cards">
+<div><b>1 · Prever</b><p>O modelo usa o trecho anterior para dar chances às alternativas.</p></div>
+<div><b>2 · Medir</b><p>A perda é maior se ele dá pouca chance ao que veio de fato.</p></div>
+<div><b>3 · Ajustar</b><p>O otimizador mexe nos pesos. O ciclo se repete em muitos trechos.</p></div>
+</div>
+
+<div class="training-bars" role="img" aria-label="Exemplo ilustrativo: a chance de livro sobe de 20% para 30%, enquanto a de caderno cai de 55% para 45% e outras ficam em 25%.">
+  <b>Antes</b><div><span class="training-target" style="width:20%">livro · 20%</span><span class="training-alternative" style="width:55%">caderno · 55%</span><span style="width:25%">outras · 25%</span></div>
+  <b>Depois</b><div><span class="training-target" style="width:30%">livro · 30%</span><span class="training-alternative" style="width:45%">caderno · 45%</span><span style="width:25%">outras · 25%</span></div>
+</div>
+
+<div class="note">Exemplo simulado. A chance de “livro” subiu e a perda caiu, mesmo com “caderno” ainda na frente.</div>
+
+<!--
+Este exemplo é do objetivo de próximo token, não de todo modelo de IA. O texto vem de um corpus; vários prefixos podem ser processados juntos durante o treino. O token observado é o alvo daquele exemplo, não a única continuação aceitável. Ao inferir, não temos esse gabarito.
+Fonte sobre generalização e sequências inéditas: Bengio et al. 2003, JMLR, https://jmlr.csail.mit.edu/papers/v3/bengio03a. Apresentar lado a lado as fichas de contexto e o alvo vem da abordagem do MIT 6.390, aula 9, https://introml.mit.edu/_static/fall26/lectures/lec09/lecture09.pdf.
+Checagem: se o modelo deu mais chance ao alvo, mas ainda escolheu outro, o que pode acontecer com a perda?
+-->
 
 ---
 
 # De representações a um texto novo
 
-<ConceptSteps :labels="['Contexto', 'Probabilidades', 'Próximo token', 'Contexto ampliado']" />
+<NextTokenTrace />
 
-<div class="cards two">
-<div><b>BERT e GPT</b><p>Comparar objetivos e usos sem transformar nomes em uma lista de marcas.</p></div>
-<div><b>Gerar não é verificar</b><p>Um texto plausível ainda precisa de evidências e testes.</p></div>
-</div>
+<!--
+Faça um passo por vez. O Transformer usa o pedido e os pedaços já gerados para calcular as chances do próximo token. A escolha pode ser determinística ou um sorteio da distribuição, conforme a configuração; os pesos não são recalculados nesses passos. O encadeamento é autorregressão. As fichas são simplificadas, não a saída real de um tokenizador.
+O formato prefixo → alternativas para a próxima unidade → repita é uma adaptação visual da aula de Stanford CS324, https://ai-deeplang.github.io/large-language-models/lectures/modeling/. Fonte sobre uso do pedido sem gradientes: Brown et al. 2020, https://arxiv.org/abs/2005.14165.
+-->
 
 ---
 
-# Como um modelo é preparado?
+# Mudar o modelo ou mudar o contexto?
 
-<div class="cards three">
-<div><b>Pré-treinamento</b><p>Aprender regularidades em grandes conjuntos de dados.</p></div>
-<div><b>Fine-tuning</b><p>Ajustar o comportamento com dados e objetivos específicos.</p></div>
-<div><b>RLHF / RLVR</b><p>Explorar sinais de preferências humanas ou recompensas verificáveis.</p></div>
+<div class="cards three training-cards">
+<div><small class="phase-changing">PESOS MUDAM</small><b>Pré-treinamento</b><div class="phase-flow"><span>Textos</span><i>→</i><span>Pesos</span></div><p>Aprender regularidades de muitos exemplos.</p></div>
+<div><small class="phase-changing">PESOS PODEM MUDAR</small><b>Pós-treinamento</b><div class="phase-flow"><span>Exemplos ou preferências</span><i>→</i><span>Pesos</span></div><p>Ajustar o modelo para, por exemplo, seguir instruções.</p></div>
+<div><small class="phase-fixed">PESOS FIXOS</small><b>Na hora de usar</b><div class="phase-flow"><span>Contexto</span><i>→</i><span>Resposta</span></div><p>O pedido e o texto já gerado mudam a próxima previsão.</p></div>
 </div>
 
-<div class="note">Recompensa não equivale a verdade universal. Verificadores, ambientes e “modelos de mundo” precisam ser distinguidos.</div>
+<div class="note">Dar ao modelo um novo documento agora não equivale a treinar o modelo. Receber boa avaliação também não garante verdade.</div>
+
+<!--
+Pós-treinamento é uma família, não uma receita universal. Ouyang et al. 2022 mostram um caso de uso de demonstrações e preferências humanas: https://arxiv.org/abs/2203.02155. Não confunda contexto, busca ou memória do aplicativo com atualização dos pesos.
+Checagem: se trocarmos só “chave” por “guarda-chuva” no pedido anterior, o que mudou? O contexto; não os pesos.
+-->
+
+---
+
+# Produzir algo novo não é provar que é verdade
+
+<div class="cards two training-cards">
+<div><b>Combinar padrões</b><p>Markov já podia produzir sequências novas. Um modelo de linguagem usa padrões aprendidos e um contexto mais rico para produzir respostas.</p></div>
+<div><b>Repetir ou inventar</b><p>O modelo também pode repetir trechos memorizados ou escrever algo plausível que não bate com os fatos.</p></div>
+</div>
+
+<div class="note">Para escrever um rascunho, plausibilidade pode ajudar. Para responder com fatos, confira a fonte. Uma saída nova não prova que foi verificada.</div>
+
+<!-- Pergunte: o recado sobre a chave precisa ser encontrado em algum texto pronto? Não. A demonstração ilustra a composição, não prova que um trecho qualquer seja inédito nem que o modelo saiba se a chave existe. A próxima seção mostra como pedir e como fornecer evidências. Evidência de memorização em alguns modelos: Carlini et al. 2021, https://www.usenix.org/conference/usenixsecurity21/presentation/carlini-extracting. -->
+
+---
+
+# Pré-treinamento e fine-tuning: o que cada um ensina?
+
+<div class="phase-task"><b>Um caso para os próximos três slides</b><span>Leia três artigos fictícios sobre sombra em praças. Resuma o que eles sustentam e cite a página.</span></div>
+
+<div class="phase-duo">
+<div><small>PRÉ-TREINAMENTO · pre-training</small><h3>Conhecimento de base</h3><div class="phase-flow"><span>Muitos textos</span><i>→</i><span>Prever trechos</span><i>→</i><span>Pesos</span></div><p>Aprende língua e associações sobre o mundo nos pesos. Não é um banco de dados verificado.</p></div>
+<div><small>AJUSTE SUPERVISIONADO · SFT</small><h3>Especialização por ajuste</h3><div class="phase-flow"><span>Pedido</span><i>→</i><span>Exemplo de busca e citação</span><i>→</i><span>Pesos</span></div><p>O fine-tuning pode ensinar conteúdo de um domínio e um comportamento: se faltar fonte, não invente a página.</p></div>
+</div>
+
+<div class="note"><b>Para que serve?</b> Distinguir o que o modelo aprendeu em muitos textos do comportamento que aprendeu por bons exemplos.</div>
+
+<!--
+O caso das praças é fictício, não um estudo validado. As demonstrações podem vir de pessoas ou de outras fontes avaliadas; no SFT o sinal supervisionado é o exemplo-alvo. Mostre uma trajetória anotada: buscar três títulos → abrir os arquivos → citar a página que sustenta cada afirmação → indicar lacunas. SFT é uma forma de fine-tuning; ajustes de domínio e outras técnicas também podem fazer parte do pós-treinamento. O pré-treino costuma fornecer boa parte dos padrões amplos e associações factuais, mas nenhuma etapa é proprietária de “todo o conhecimento”. Exemplos de demonstrações e preferências: Ouyang et al., https://arxiv.org/abs/2203.02155; de trajetórias humanas de busca e citação: WebGPT, https://arxiv.org/abs/2112.09332. O melhor resultado relatado pelo WebGPT não deve ser atribuído ao RL isoladamente.
+-->
+
+---
+
+# RL: aprender pelo resultado de uma tentativa
+
+<div class="phase-journey" aria-label="Loop de treinamento por reforço"><span>Decidir</span><b>→</b><span>Usar a busca</span><b>→</b><span>Ler o resultado</span><b>→</b><span>Decidir de novo</span></div>
+
+<div class="phase-duo">
+<div><small>RLHF · FEEDBACK HUMANO</small><h3>Qual resumo é melhor?</h3><p>Pessoas comparam duas respostas. Essa preferência pode orientar a recompensa que guia o ajuste.</p></div>
+<div><small>RLVR · RECOMPENSA VERIFICÁVEL</small><h3>O teste passou?</h3><p>Um verificador confere se a página citada existe e se o trecho está nela. Isso, sozinho, não prova que a conclusão está correta.</p></div>
+</div>
+
+<div class="note"><b>Teste o atalho:</b> se o teste der +1 por página válida, citar uma página real mas irrelevante pode render +1. Verifique se o trecho sustenta a afirmação.</div>
+
+<!--
+RL é uma técnica distinta: o modelo produz uma resposta ou sequência de ações, recebe uma recompensa e o treino modifica os pesos para favorecer ações que obtenham recompensa maior. A recompensa não precisa chegar a cada chamada; pode vir ao final. RLHF pode empregar um modelo de recompensa baseado em preferências, não pessoas observando cada tentativa. RLVR usa um critério verificável, como um teste, não garante que o critério mede a coisa certa. O exercício de citação é um verificador ilustrativo e parcial. Peça que a turma compare duas tentativas: A dá três páginas reais mas irrelevantes; B sustenta só duas afirmações e admite a lacuna. O objetivo é evitar premiar o atalho. RL é opcional; modelos e sistemas podem usar etapas e ordens diferentes. SFT e RL podem ser formas de fine-tuning no sentido amplo. Recompensas verificáveis em matemática/código são exemplos de pesquisa, não a receita da aula: DeepSeek-R1, https://doi.org/10.1038/s41586-025-09422-z.
+-->
+
+---
+
+# Onde se ensina um agente a agir?
+
+<div class="phase-duo">
+<div><small>NO TREINO · PESOS PODEM MUDAR</small><h3>Ensinar um modo de agir</h3><div class="phase-flow"><span>SFT: exemplos de ações</span><i>ou</i><span>RL: tentativas com recompensa</span></div><p>Pode aprender quando buscar, ler o que voltou e mudar o próximo passo.</p></div>
+<div><small>EM USO · PESOS FIXOS</small><h3>Informação atual da tarefa</h3><div class="phase-flow"><span>Modelo</span><i>↔</i><span>Aplicação e ferramentas</span></div><p>A aplicação conduz o ciclo, checa permissões e inclui no contexto as respostas de ferramentas e os trechos que o RAG recuperou.</p></div>
+</div>
+
+<div class="note"><b>É possível montar um agente sem retreinar.</b> Para ler os três artigos, o modelo precisa ter acesso aos arquivos agora. O treino não concede esse acesso.</div>
+
+<!--
+Mostre o fio inteiro: pedido → o modelo propõe buscar → a aplicação checa permissão → a ferramenta devolve um resultado → entra no contexto → o modelo decide de novo. A busca é recuperada em tempo de execução (RAG quando serve evidência ao modelo), não um ajuste de pesos. Um produto pode atualizar o modelo em outra etapa, mas uma conversa comum não treina os pesos enquanto o agente atua. Checagem: qual parte muda se um arquivo é bloqueado? O que o agente pode fazer nesse contexto e nessa aplicação, não os pesos. AgentGym-RL é um exemplo de pesquisa em RL interativo com vários turnos, https://arxiv.org/abs/2509.08755; o slide não executa esse treinamento.
+-->
 
 ---
 
@@ -344,9 +484,13 @@ Em *Evguêni Oniéguin*, Markov marcou **20.000 letras** como vogais ou consoant
 
 # Primeiro degrau: engenharia de prompt
 
+<div class="teaching-goal"><b>Objetivo</b><span>Formular um pedido verificável e escolher quando acrescentar fontes ou ferramentas para conferir a resposta.</span></div>
+
 <div class="visual-equation"><span>Objetivo</span><b>+</b><span>Instruções</span><b>+</b><span>Critério de sucesso</span></div>
 
-<div class="pending">Demonstração planejada: transformar um pedido vago em um pedido testável, sem fórmulas mágicas.</div>
+<div class="pending">Prática oral: torne “resuma isto” um pedido verificável. Diga para quem, qual fonte usar e o que a resposta precisa conter.</div>
+
+<!-- Checagem rápida: Dê o pedido oral “resuma isto”. A turma acrescenta objetivo, fonte e um critério que possa conferir. Não é laboratório integrado. -->
 
 ---
 
@@ -368,7 +512,7 @@ Em *Evguêni Oniéguin*, Markov marcou **20.000 letras** como vogais ou consoant
 
 <div class="note">Recuperar um trecho não garante que ele seja relevante, correto ou suficiente. Fonte e resposta precisam ser verificadas.</div>
 
-<div class="pending">Laboratório planejado com documentos públicos ou fictícios, nunca dados pessoais reais.</div>
+<div class="pending">Nesta prévia: passo a passo ilustrado. O laboratório com documentos ainda não está disponível.</div>
 
 ---
 
@@ -385,11 +529,20 @@ Em *Evguêni Oniéguin*, Markov marcou **20.000 letras** como vogais ou consoant
 
 # MCP: uma conexão padronizada
 
-<div class="visual-equation"><span>Aplicação</span><b>↔</b><span>Protocolo</span><b>↔</b><span>Serviço / ferramenta</span></div>
+<div class="teaching-goal"><b>Objetivo</b><span>Seguir uma busca segura e separar quem coordena, quem conecta e quem fornece capacidades.</span></div>
 
-<div class="note">MCP ajuda a integrar capacidades. Não é o agente e não substitui autorização, avaliação ou desenho do processo.</div>
+<div class="mcp-roles"><span>Host · aplicação</span><b>→</b><span>Cliente · 1 conexão</span><b>↔</b><span>Servidor · catálogo</span></div>
 
-<div class="pending">Diagrama e exemplo original serão desenvolvidos após a explicação de tools.</div>
+<div class="mcp-lesson">
+<div class="mcp-capabilities">
+<div><b>Tools</b><span>Funções chamáveis, como a busca.</span></div>
+<div><b>Resources</b><span>Dados localizados por URI para entrar no contexto.</span></div>
+<div><b>Prompts</b><span>Modelos de interação que o usuário pode escolher.</span></div>
+</div>
+<McpCatalog />
+</div>
+
+<div class="note mcp-note"><b>Não confunda:</b> MCP padroniza conexão e descoberta; uma API é a interface de um serviço; RAG é recuperar contexto antes de responder. O host mantém as permissões. Confira o resultado antes de usá-lo.</div>
 
 ---
 
@@ -397,12 +550,16 @@ Em *Evguêni Oniéguin*, Markov marcou **20.000 letras** como vogais ou consoant
 
 # Agente não é só uma conversa
 
+<div class="teaching-goal"><b>Objetivo</b><span>Distinguir um fluxo fixo de um agente para decidir quando delegar o próximo passo e quando parar.</span></div>
+
 <div class="cards two">
 <div><b>Workflow</b><p>Um caminho definido previamente coordena as etapas.</p></div>
 <div><b>Agente</b><p>O sistema decide próximos passos dentro de objetivos, ferramentas e limites.</p></div>
 </div>
 
 <div class="note">A autonomia é uma escolha de projeto, não uma medalha. Muitas tarefas pedem um fluxo simples.</div>
+
+<!-- Checagem rápida: Diante de uma busca sem fonte suficiente, peça o próximo passo permitido e quando encerrar para revisão humana. -->
 
 ---
 
@@ -433,7 +590,7 @@ Em *Evguêni Oniéguin*, Markov marcou **20.000 letras** como vogais ou consoant
 <div><b>Controles explícitos</b><p>Orçamento, checkpoints, observabilidade, permissões mínimas e intervenção humana.</p></div>
 </div>
 
-<div class="pending">Experimento planejado: interromper, corrigir e retomar uma execução sem perder o objetivo.</div>
+<div class="pending">Nesta prévia: os controles são explicados. Não há um agente em execução neste slide.</div>
 
 ---
 
@@ -441,9 +598,13 @@ Em *Evguêni Oniéguin*, Markov marcou **20.000 letras** como vogais ou consoant
 
 # Da necessidade à especificação
 
+<div class="teaching-goal"><b>Objetivo</b><span>Especificar uma tarefa delegável e definir que evidência mostrará que funcionou.</span></div>
+
 <ConceptSteps :labels="['Problema real', 'Entradas e saídas', 'Ferramentas', 'Critérios de sucesso', 'Limites']" />
 
 <div class="note">Antes da plataforma: o que o agente pode fazer, o que nunca pode fazer e como saberemos se funcionou?</div>
+
+<!-- Checagem rápida: Para a tarefa escolhida, peça uma entrada, um resultado esperado e um limite. Não é preciso ter implementado o protótipo. -->
 
 ---
 
@@ -455,7 +616,7 @@ Em *Evguêni Oniéguin*, Markov marcou **20.000 letras** como vogais ou consoant
 <div><b>Operar</b><p>Inspecionar rastros, custos, permissões e versões.</p></div>
 </div>
 
-<div class="pending">Laboratórios e comparação de produtos ainda em curadoria. Nenhuma plataforma foi escolhida como solução universal.</div>
+<div class="pending">Este quadro serve para planejar e revisar um protótipo. Não há laboratório integrado de agentes nesta prévia.</div>
 
 ---
 
@@ -467,7 +628,7 @@ Em *Evguêni Oniéguin*, Markov marcou **20.000 letras** como vogais ou consoant
 <div><b>Negócios e criação</b><p>Investigar, prototipar e automatizar pequenas tarefas com revisão.</p></div>
 </div>
 
-<div class="pending">Casos concretos e fontes ainda serão selecionados. Usar dados públicos, sintéticos ou autorizados.</div>
+<div class="pending">São exemplos de aplicação, não casos validados. Para praticar, use dados públicos, sintéticos ou autorizados.</div>
 
 ---
 
@@ -477,19 +638,7 @@ Em *Evguêni Oniéguin*, Markov marcou **20.000 letras** como vogais ou consoant
 
 <div class="hero-path"><span>Especificação</span><b>→</b><span>Protótipo</span><b>→</b><span>Evidência de funcionamento</span></div>
 
-<div class="note">O objetivo é sair com um pequeno agente compreensível, não uma demonstração que só funciona uma vez.</div>
-
----
-
-# Próximas camadas do curso
-
-<div class="cards three">
-<div><b>Visual</b><p>Animações originais e demonstrações controladas pelo professor.</p></div>
-<div><b>Prática</b><p>Flappy, MNIST e laboratórios de agentes integrados e testados.</p></div>
-<div><b>Aprofundamento</b><p>Links comentados para leituras e vídeos, com autoria e licença verificadas.</p></div>
-</div>
-
-<div class="edition">Fim do percurso principal · Esta versão é um esqueleto navegável, não o curso concluído.</div>
+<div class="note">Para começar: escolha uma tarefa pequena, um limite e uma evidência que mostre se funcionou.</div>
 
 ---
 hide: true
@@ -497,7 +646,7 @@ hide: true
 
 # Desvio opcional · Convolução
 
-<div class="pending">Reservado para uma explicação visual sob demanda. Fora do percurso principal e sem detalhamento matemático nesta versão.</div>
+<div class="pending">Reserva para aprofundamento: reconhecer como um filtro local percorre uma imagem. Não desenvolvido nesta prévia.</div>
 
 ---
 hide: true
@@ -507,4 +656,4 @@ hide: true
 
 <div class="visual-equation"><span>GANs</span><b>→</b><span>Difusão</span><b>→</b><span>Stable Diffusion</span><b>→</b><span>Wan / vídeo</span></div>
 
-<div class="pending">Somente mapa de um aprofundamento futuro. Não representa uma genealogia direta entre todas as arquiteturas. Conteúdo não desenvolvido nesta etapa.</div>
+<div class="pending">Reserva para aprofundamento: distinguir abordagens de geração de imagem e vídeo. É um mapa de assuntos, não uma genealogia; a explicação não faz parte desta prévia.</div>

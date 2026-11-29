@@ -101,3 +101,37 @@ button:focus-visible,input:focus-visible {outline:3px solid var(--amber);outline
 /* Inserções multimídia: preserve a identidade clara e a área útil 16:9. */
 .slidev-layout:has(.markov-film), .slidev-layout:has(.flappy-canonical) { padding:26px 58px 20px; }
 .slidev-layout:has(.markov-film) h1, .slidev-layout:has(.flappy-canonical) h1 { font-size:38px; margin-bottom:12px; }
+
+/* Learning objectives attach to section openers without adding new slides. */
+.teaching-goal{display:flex;align-items:baseline;gap:9px;margin:0 0 14px;padding:7px 10px;border-left:3px solid var(--accent);background:#edf5f3;color:var(--ink);font-size:16px;line-height:1.25;border-radius:0 5px 5px 0}
+.teaching-goal b{color:var(--accent);font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.slidev-layout:has(.teaching-goal) h1{margin-bottom:14px}
+/* The question-led MNIST opener has an objective strip; reserve room for its cards. */
+.slidev-layout:has(.teaching-goal) .bridge-card{padding:16px 20px;min-height:254px}
+.slidev-layout:has(.teaching-goal) .manual-neuron{margin:18px 0}
+.slidev-layout:has(.teaching-goal) .learned-loop{margin:23px 0}
+.slidev-layout:has(.teaching-goal) .bridge-takeaway{margin-top:12px}
+
+.training-example{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;gap:14px;margin:18px 0}.training-example>div{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:12px 16px}.training-example small,.training-example strong{display:block}.training-example strong{color:var(--accent);font-size:27px}.training-example>b{justify-self:center;color:var(--accent);font-size:29px}.training-cards p{font-size:17px;line-height:1.32}
+
+.phase-changing,.phase-fixed{display:block;font-size:11px;font-weight:700;letter-spacing:.9px;margin:0 0 5px;color:#903b16}.phase-fixed{color:#16665c}.phase-flow{display:flex;align-items:center;gap:6px;min-height:57px;margin:7px 0 6px;font-weight:600;line-height:1.2}.phase-flow span{border:1px solid #9ab8ac;border-radius:5px;background:#fbfdfc;padding:6px}.phase-flow i{font-style:normal;color:var(--accent)}
+
+.training-bars{display:grid;grid-template-columns:84px minmax(0,1fr);gap:5px 8px;align-items:center;margin-top:12px;font-size:15px}
+.training-bars>div{display:flex;overflow:hidden;border-radius:4px;border:1px solid var(--line);background:var(--panel)}
+.training-bars span{display:block;padding:4px 7px;text-align:center;white-space:nowrap;line-height:1.2}
+.training-bars .training-target{background:#a7d8cc;color:#103d36;font-weight:bold}
+.training-bars .training-alternative{background:#d8e6ec;color:#233e4a}
+.slidev-layout:has(.training-bars) h1{margin-bottom:13px}
+.slidev-layout:has(.training-bars) .training-example{margin:10px 0}
+.slidev-layout:has(.training-bars) .note{margin-top:9px;padding-block:5px;font-size:16px}
+
+.phase-task{display:grid;grid-template-columns:225px 1fr;gap:12px;background:#eef6f1;border:1px solid #a9c8b8;border-radius:9px;padding:10px 14px;margin:0 0 15px;font-size:16px;line-height:1.32}.phase-task b,.phase-duo small{color:var(--accent)}.phase-duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}.phase-duo>div{background:var(--panel);border-top:3px solid var(--accent);border-radius:8px;padding:13px 16px}.phase-duo>div:nth-child(2){border-top-color:#9a5d38;background:#f5f1e9}.phase-duo small{font-size:12px;letter-spacing:.6px;font-weight:700}.phase-duo h3{font-size:22px;margin:4px 0 6px;line-height:1.15}.phase-duo .phase-flow{min-height:40px;font-size:14px}.phase-duo p{font-size:16px;line-height:1.32;margin:7px 0 0}.phase-journey{display:flex;gap:10px;align-items:center;margin:0 0 17px}.phase-journey span{padding:9px 12px;border:1px solid var(--line);border-radius:7px;background:var(--panel);font-weight:700}.phase-journey b{color:var(--accent)}.slidev-layout:has(.phase-duo) h1{margin-bottom:15px}.slidev-layout:has(.phase-duo) .note{font-size:16px;line-height:1.35;margin-top:13px}
+
+/* Compact fixed-stage layout for the local MCP simulation. */
+.mcp-roles{display:flex;align-items:center;justify-content:center;gap:13px;margin:0 0 12px;font-size:17px;color:var(--accent)}
+.mcp-roles span{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:7px 12px;color:var(--ink)}
+.mcp-lesson{display:grid;grid-template-columns:255px minmax(0,1fr);gap:14px;align-items:start}
+.mcp-capabilities{display:grid;gap:7px}
+.mcp-capabilities>div{display:grid;gap:2px;padding:7px 9px;border-left:3px solid var(--accent);border-radius:5px;background:var(--panel);font-size:14px;line-height:1.23}
+.mcp-capabilities b{color:var(--accent);font-size:16px}
+.slidev-layout .mcp-note{margin-top:10px;font-size:15px;line-height:1.33;padding:7px 10px}

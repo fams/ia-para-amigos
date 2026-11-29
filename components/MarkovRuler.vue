@@ -1,7 +1,7 @@
 <script setup>
 import { computed, nextTick, ref, useId, watch } from 'vue'
-import pairs from '../data/sertoes-contagens.json'
-import triples from '../data/sertoes-trigramas.json'
+import corpus from '../data/bras-agregados.json'
+const { pairs, triples } = corpus
 import { alphabet, rangesFor, choose } from './markov-ranges.mjs'
 
 const props = defineProps({ trigram: Boolean })
@@ -52,7 +52,7 @@ function reset() {
 }
 function replay() {
   reset()
-  input.value = '787'
+  input.value = '500'
   draw()
 }
 function setContext(value) {
@@ -125,18 +125,18 @@ watch(input, () => {
         Sai <strong class="letter-result">{{ output.letter }}</strong>.
       </template>
       <template v-else-if="trigram && current.length !== 2">Digite duas letras de A a Z.</template>
-      <template v-else-if="!observations">Esse par não foi seguido por uma letra no corpus. Tente QU ou OU.</template>
+      <template v-else-if="!observations">Esse {{ trigram ? "par" : "contexto" }} não foi seguido por uma letra no livro. {{ trigram ? "Tente QU ou OU." : "Tente outra letra." }}</template>
       <template v-else-if="error">{{ error }}</template>
       <template v-else>Peça à turma um número de 1 a 1.000 ou clique em Sortear.</template>
     </p>
     <div class="footline">
       <div>Sequência <strong data-testid="markov-history">{{ history }}{{ output ? output.letter : '' }}</strong></div>
       <div class="secondary">
-        <button v-if="!trigram" type="button" @click="replay" @keydown.stop>Rever 787 → S</button>
+        <button v-if="!trigram" type="button" @click="replay" @keydown.stop>Rever 500 → O</button>
         <button type="button" @click="reset" @keydown.stop>Reiniciar</button>
       </div>
     </div>
-    <small>Frequências de {{ trigram ? 'trincas' : 'pares' }} dentro das palavras de <i>Os Sertões</i>, sem acentos. </small>
+    <small>Frequências de {{ trigram ? 'trincas' : 'pares' }} dentro das palavras de <i>Memórias Póstumas de Brás Cubas</i>, sem acentos. </small>
   </section>
 </template>
 

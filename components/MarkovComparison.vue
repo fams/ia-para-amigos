@@ -1,6 +1,6 @@
 <script setup>
-import pairs from '../data/sertoes-contagens.json'
-import triples from '../data/sertoes-trigramas.json'
+import corpus from '../data/bras-agregados.json'
+const { pairs, triples } = corpus
 import { choose, rangesFor, sampleWord } from './markov-ranges.mjs'
 
 const comparisons = [

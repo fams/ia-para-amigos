@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 
-const sentence = 'A LUA CLARA SURGE NO CÉU'
+const sentence = 'ALGUM TEMPO HESITEI'
 const letters = [...sentence.normalize('NFD').replace(/[^A-Z ]/g, '')]
 const kind = l => 'AEIOU'.includes(l) ? 'V' : 'C'
 const cells = letters.map((l, i) => ({

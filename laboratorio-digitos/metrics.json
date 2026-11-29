@@ -1,0 +1,26 @@
+{
+  "seed": 7,
+  "hidden_size": 32,
+  "epochs": 3,
+  "train_examples": 12000,
+  "test_examples": 2000,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.884009215037028,
+      "test_accuracy": 0.8185
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.3555597310066223,
+      "test_accuracy": 0.864
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.28726096359888714,
+      "test_accuracy": 0.875
+    }
+  ],
+  "final_test_accuracy": 0.875,
+  "final_test_loss": 0.394907683134079
+}

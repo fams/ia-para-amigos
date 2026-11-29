@@ -1,34 +1,13 @@
-# Aula dos Amigos · As letras de Os Sertões
+# Memórias Póstumas de Brás Cubas
+Machado de Assis, **Memorias posthumas de Braz Cubas**, Rio de Janeiro, Typographia Nacional, 1881. A [Biblioteca Brasiliana Guita e José Mindlin da USP](https://digital.bbm.usp.br/handle/bbm/4826?locale=pt_BR) cataloga seu exemplar de 1881 em domínio público. A fonte **das contagens** é a transcrição eletrônica do [Project Gutenberg nº 54829](https://www.gutenberg.org/ebooks/54829), obtida pela [cópia GITenberg fixada](https://raw.githubusercontent.com/GITenberg/Memorias-posthumas-de-Braz-Cubas_54829/89f3abe3f1581be84ce445c757b58868d1580772/54829-h/54829-h.htm), não OCR do acervo USP. SHA-256 do HTML (ISO-8859-1 / CRLF): `f1c7e01569026c34611acb5c5f181fe04512d1295b537d1f1490271f149bba77`.
 
-## Fonte e recorte
-Euclides da Cunha, *Os Sertões*, obra publicada originalmente em 1902. Base digital: transcrição educacional da Biblioteca Virtual do Estudante Brasileiro (Escola do Futuro/USP), que identifica como fonte a edição São Paulo: Três, 1984. [PDF integral, espelho do Curso Objetivo](https://www.curso-objetivo.br/vestibular/assets/download/obras-literarias/euclides-da-cunha/os-sertoes.pdf). SHA-256 do PDF: `8410e40827abe710dc315e4716b94145e840e87d392eaa0bcd7bd29d9acc7bae`.
+## Delimitação verificável
+Inclui “Ao leitor”, dedicatória, títulos e corpo dos **160 capítulos I–CLX**, do cabeçalho autoral ao último parágrafo do romance. A validação aceita as grafias específicas do HTML nos capítulos CXXIV (`CAPIULO`) e CLIII (`CAPÍTULO`). Não inclui folha de rosto, lista de outras obras, etiquetas numeradas dos capítulos, o marcador “FIM”, índice, wrappers nem licença/metadados editoriais. Metadados e fólios não viram texto. O extrato mantém grafia histórica (“logar”, “differente methodo”), não atualiza palavras: SHA-256 em UTF-8, sem quebra terminal, `957b3ef60640829661d96b1d3340dc9cc72c4ed81c5450b68924039fce8897b8`.
 
-Conta-se da Nota Preliminar ao fim do corpo, abrangendo A Terra, O Homem e A Luta, inclusive títulos internos. Excluem-se capa, créditos e o apêndice de notas à segunda edição. O corpus é uma **sequência de tokens para análise**, não uma edição de leitura. A extração não corrige manualmente erros da digitalização, hifens ou quebras de página; qualquer ocorrência pode afetar os números.
+## Duas contagens
+1. Normalizar em NFD, retirar marcas diacríticas, pôr em maiúsculas e tokenizar blocos contíguos A–Z. Pontuação, dígitos e hífens separam tokens. Não se corrige a ortografia do texto.
+2. Com 26 letras, contar pares e trincas apenas dentro de cada token. São 62.508 tokens, 278.666 letras, 216.158 pares e 161.419 trincas. Histograma e iniciais vêm desses mesmos tokens. A régua de 1 a 1.000 dos slides aproxima as proporções por quantização cumulativa. O vídeo usa a mesma régua: o número dado pela turma (500) cai em O (452–573), e um sorteio pseudoaleatório com semente (316) cai em M (295–361).
+3. Com 27 símbolos, juntar os tokens por um único espaço. Não se insere espaço inicial/final: são 341.172 pares, com 62.507 entradas e saídas do espaço. Q→U soma 3.392 de 3.392 em ambos os modelos. É observação desta edição e regra de normalização, não regra universal.
+4. Para gerar sequências, sortear cada comprimento pela frequência, a inicial pelas frequências iniciais e cada letra seguinte pelos pesos exatos do digrama. Não se procura palavra pronta. As sequências geradas podem coincidir com palavras reais.
 
-## Regra
-Minúsculas, acentos e cedilha reduzidos à letra base (é→e, ç→c); cada sequência contígua de letras A–Z forma um token. Espaços, hífens, números e pontuação são fronteiras. Não se conta uma transição da última letra de uma palavra para a primeira da próxima. Foram **808.966 letras**, **155.677 tokens** e **653.289 pares** dentro dos tokens.
-
-Cada célula é a contagem do par atual→próxima dividida pelo total de pares que saem da letra atual. Linhas com dados somam 1; célula vazia significa distribuição indefinida por falta de observações de saída.
-
-## Controle e exemplo
-O controle embaralha todas as letras com semente 1902 e repõe as mesmas fronteiras (mesmos comprimentos por posição). As frequências globais das 26 letras são exatamente iguais, e os pares são contados pela mesma regra. Não se preservam as marginais específicas de posições dentro de palavras; o controle serve para ilustrar o efeito da ordem original, não para atribuir o padrão a um mecanismo único.
-
-- **Q→U:** no original **6.230/6.230** (100%); embaralhado **192/5.067** (3,79%).
-- **S→E:** no original **8.137/34.802** (23,38%); S→T é a segunda saída (16,82%).
-
-Na aula: pergunte o que vem depois de Q; revele as duas barras e só depois mostre as contagens. Troque para S para deixar claro que previsibilidade não significa certeza. A matriz é um modelo descritivo de primeira ordem deste corpus, não demonstra que o português não depende de contexto mais longo.
-
-## Reprodução
-O repositório publica as contagens, não uma cópia do texto normalizado.
-Com o PDF da fonte acima salvo como `os-sertoes.pdf`, execute:
-
-```sh
-pdftotext os-sertoes.pdf bruto.txt
-python3 scripts/normalizar-sertoes.py bruto.txt /tmp/sertoes
-python3 scripts/build-markov-data.py /tmp/sertoes/corpus-normalizado.txt
-```
-
-O corpus normalizado usado tem SHA-256
-`f384b3212e18ceb12fa441c49616b7ede3fb6af361899296a45893d65c2e8543`.
-`sertoes-contagens.json` e `sertoes-trigramas.json` contêm pares e
-trincas observados, respectivamente, em ordem alfabética das próximas letras.
+Reprodução: `python3 scripts/build-bras-data.py fonte.html`; o padrão grava apenas `data/bras-agregados.json`. O texto integral não faz parte do build. O vídeo pode mostrar um excerto curto do capítulo I, identificado como texto em domínio público.
