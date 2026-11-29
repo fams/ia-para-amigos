@@ -3,12 +3,12 @@ import { computed, ref } from 'vue'
 
 const props = defineProps({ mode: { type: String, default: 'context' } })
 const stages = [
-  { id: 'chat', label: 'chat', title: 'Resposta sem evidência', text: '“A aula começa às 19h.” Parece útil, mas ainda não mostra de onde veio.' },
-  { id: 'pdf', label: 'PDF', title: 'Fonte localizada', text: 'O horário aparece em um PDF da disciplina. A resposta ganha uma origem verificável.' },
-  { id: 'chunks', label: 'chunks', title: 'Trechos bons e ruins', text: 'Um corte separa o título da tabela. Outro mantém o horário, a data e a página juntos.' },
-  { id: 'map', label: 'mapa', title: 'Proximidade no espaço', text: 'O trecho relacionado fica perto da pergunta. Proximidade ajuda a buscar, mas não prova a resposta.' },
-  { id: 'context', label: 'contexto', title: 'Trecho entra na resposta', text: 'A aplicação envia a pergunta com o trecho e a página. O modelo responde com evidência.' },
-  { id: 'tool', label: 'tool', title: 'Ação autorizada', text: 'Uma agenda fictícia confirma o horário. A ferramenta só lê e pede permissão antes de agir.' },
+  { id: 'chat', label: 'chat', title: 'Resposta sem evidência', text: '“A aula começa às 19h.” Parece útil, mas ainda não mostra a agenda nem o aviso de substituição.' },
+  { id: 'pdf', label: 'PDF', title: 'Fonte localizada', text: 'O PDF registra a aula regular na terça-feira, às 19h, na sala 2. A fonte agora pode ser aberta e conferida.' },
+  { id: 'chunks', label: 'chunks', title: 'Trechos bons e ruins', text: 'Um corte ruim separa o aviso. O corte bom mantém 19h, sala 2, aviso de substituição às 20h e cancelamento pendente na página.' },
+  { id: 'map', label: 'mapa', title: 'Proximidade no espaço', text: 'A pergunta encontra o trecho do aviso. Proximidade ajuda a buscar, mas não resolve o conflito 19h versus 20h.' },
+  { id: 'context', label: 'contexto', title: 'Trecho entra na resposta', text: 'A aplicação envia pergunta, trecho e página. O modelo separa agenda regular 19h, substituição 20h e cancelamento pendente.' },
+  { id: 'tool', label: 'tool', title: 'Ação autorizada', text: 'A agenda fictícia confirma 19h; o aviso aponta 20h e cancelamento pendente. A ferramenta só lê, não altera a agenda, e pede revisão.' },
 ]
 const visible = computed(() => {
   if (props.mode === 'rag') return stages.slice(1, 5)

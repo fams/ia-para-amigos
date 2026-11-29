@@ -6,6 +6,7 @@ import { initialQuery, matchCatalog } from './mcp-demo-search.mjs'
 const phase = ref(0)
 const query = ref(initialQuery)
 const result = computed(() => matchCatalog(query.value))
+const scheduleEvidence = ['Agenda: terça-feira, 19h, sala 2.', 'Aviso de substituição: 20h.', 'Cancelamento pendente: sem confirmação.']
 
 function discover() { phase.value = 1 }
 function callSearch() { phase.value = 2 }
@@ -38,6 +39,7 @@ function reset() { phase.value = 0; query.value = initialQuery }
       </template>
       <template v-else>
         <b>Resultado externo · confira antes de usar</b>
+        <span v-for="item in scheduleEvidence" :key="item">{{ item }}</span>
         <span v-for="item in result" :key="item.title">{{ item.title }} · {{ item.author }} · {{ item.year }}</span>
         <span v-if="!result.length">Nenhuma ficha encontrada para esta busca.</span>
       </template>

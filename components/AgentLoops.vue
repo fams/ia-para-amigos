@@ -3,16 +3,17 @@ import { ref } from 'vue'
 const branch = ref(0)
 const branches = [
   ['Conflito de horário', 'Aviso diz 20h; agenda diz 19h.', 'parar e pedir revisão humana'],
-  ['Permissão negada', 'A ferramenta de agenda não pode ser acessada.', 'explicar o bloqueio; não improvisar'],
+  ['Cancelamento pendente', 'O aviso diz 20h e menciona cancelamento, mas não confirma a suspensão.', 'não alterar a agenda; pedir confirmação'],
+  ['Permissão negada', 'A ferramenta de agenda não pode ser acessada; o estado 19h permanece sem alteração.', 'explicar o bloqueio; não improvisar'],
   ['Fonte ausente', 'O PDF esperado não foi localizado.', 'declarar a lacuna e encerrar'],
-  ['Resultado suficiente', 'A fonte e a permissão conferem.', 'responder com evidência e parar']
+  ['Resultado suficiente', 'A agenda confirma 19h e não há aviso pendente.', 'responder com evidência e parar']
 ]
 </script>
 <template>
 <section class="agent-loops" aria-label="Comparação entre workflow e loop de agente">
   <div class="loop-columns">
-    <article><small>WORKFLOW</small><h3>caminho fixo</h3><div class="loop-line"><span>PDF</span><b>→</b><span>agenda</span><b>→</b><span>resposta</span></div><p>As etapas já foram definidas. Se uma falha aparece, o fluxo tem um tratamento previsto.</p></article>
-    <article class="agent"><small>AGENTE</small><h3>decidir dentro de limites</h3><div class="loop-line"><span>observar</span><b>→</b><span>decidir</span><b>↺</b><span>agir</span></div><p>O próximo passo depende do resultado, da permissão e da condição de parada.</p></article>
+    <article><small>WORKFLOW</small><h3>caminho fixo</h3><div class="loop-line"><span>aviso</span><b>→</b><span>agenda</span><b>→</b><span>decisão</span></div><p>As etapas já foram definidas. Se uma falha aparece, o fluxo tem um tratamento previsto.</p></article>
+    <article class="agent"><small>AGENTE</small><h3>decidir dentro de limites</h3><div class="loop-line"><span>observar</span><b>→</b><span>decidir</span><b>↺</b><span>agir</span></div><p>O próximo passo depende do resultado 19h/20h, da permissão e da condição de parada.</p></article>
   </div>
   <div class="branch-buttons"><button v-for="(item,i) in branches" :key="item[0]" type="button" :class="{active:i===branch}" @click="branch=i">{{ item[0] }}</button></div>
   <div class="branch-readout" aria-live="polite"><b>{{ branches[branch][1] }}</b><span>Resposta segura: {{ branches[branch][2] }}.</span></div>

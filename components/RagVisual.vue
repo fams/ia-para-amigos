@@ -2,16 +2,17 @@
 import { ref } from 'vue'
 const step = ref(0)
 const labels = ['cortes', 'mapa', 'contexto']
+const assetBase = import.meta.env.BASE_URL + 'data/'
 </script>
 <template>
 <section class="rag-visual" aria-label="RAG visual: cortes, mapa de embeddings e contexto com fonte">
   <div class="rag-tabs"><button v-for="(label,i) in labels" :key="label" type="button" :class="{active: i===step}" @click="step=i">{{ label }}</button></div>
   <div v-if="step===0" class="rag-grid">
     <article><small>CORTE RUIM</small><p>“A aula começa às</p><strong>19h.”</strong><em>separa título, data e página</em></article>
-    <article class="good"><small>CORTE BOM</small><p>“Aula de terça-feira, <strong>19h</strong>, sala 2 · p. 4”</p><em>mantém o contexto e a fonte</em></article>
+    <article class="good"><small>CORTE BOM</small><p>“Aula de terça-feira, <strong>19h</strong>, sala 2 · p. 4. Aviso de substituição: 20h. Cancelamento pendente.”</p><em>mantém o contexto e a fonte</em></article>
   </div>
   <div v-else-if="step===1" class="rag-map" role="img" aria-label="Pergunta próxima de um trecho relevante em um mapa esquemático"><span class="question">pergunta: horário?</span><i class="p1"></i><i class="p2"></i><i class="p3 hit"></i><i class="p4"></i><b>trecho relevante</b></div>
-  <div v-else class="rag-context"><div><small>CONTEXTO RECUPERADO</small><p>“Aula de terça-feira, 19h, sala 2.”</p><a href="#pdf-ficticio">PDF fictício · p. 4</a></div><strong>→ resposta com fonte</strong></div>
+  <div v-else class="rag-context"><div><small>CONTEXTO RECUPERADO</small><p>“Aula regular: terça-feira, 19h, sala 2. Aviso: 20h. Cancelamento pendente.”</p><a :href="assetBase + 'aviso-aula.md'">PDF fictício · p. 4</a></div><strong>→ resposta com fonte</strong></div>
 </section>
 </template>
 <style scoped>

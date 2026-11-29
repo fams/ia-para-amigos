@@ -18,7 +18,7 @@ watch(active, (isActive) => { if (!isActive) video.value?.pause() })
       @keydown.stop>
       Seu navegador não conseguiu reproduzir o vídeo.
     </video>
-    <figcaption>
+    <figcaption><span class="media-note">Fonte remota fixada; dependência de internet registrada em data/VIDEO-PROVENANCE.md.</span>
       <span><i>Memórias Póstumas de Brás Cubas</i> · livro integral, <a href="https://digital.bbm.usp.br/handle/bbm/4826?locale=pt_BR" target="_blank" rel="noopener noreferrer">edição de 1881</a>. Q → U: 3.392/3.392 nesta edição.</span>
       <a :href="approvedVideo" target="_blank" rel="noopener noreferrer">Abrir vídeo</a>
     </figcaption>
