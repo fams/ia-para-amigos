@@ -1,24 +1,26 @@
 <script setup>
 import { ref, watch } from 'vue'
 import { useIsSlideActive } from '@slidev/client/logic/slides.ts'
+
 const active = useIsSlideActive()
 const video = ref(null)
-const base = 'https://fams.github.io/ia-para-amigos-preview/'
+const approvedVideo = 'https://fams.github.io/ia-para-amigos-preview/videos/bras-markov.mp4?v=0d67e869'
+const approvedPoster = 'https://fams.github.io/ia-para-amigos-preview/videos/bras-markov-poster.jpg'
 watch(active, (isActive) => { if (!isActive) video.value?.pause() })
 </script>
 
 <template>
   <figure class="markov-film">
     <video ref="video" controls playsinline preload="none"
-      :poster="'https://fams.github.io/ia-para-amigos-preview/videos/bras-markov-poster.jpg'
-      :src="'https://fams.github.io/ia-para-amigos-preview/videos/bras-markov.mp4?v=0d67e869'
+      :poster="approvedPoster"
+      :src="approvedVideo"
       aria-label="Animação: a distribuição da próxima letra muda conforme o texto passa"
       @keydown.stop>
       Seu navegador não conseguiu reproduzir o vídeo.
     </video>
     <figcaption>
       <span><i>Memórias Póstumas de Brás Cubas</i> · livro integral, <a href="https://digital.bbm.usp.br/handle/bbm/4826?locale=pt_BR" target="_blank" rel="noopener noreferrer">edição de 1881</a>. Q → U: 3.392/3.392 nesta edição.</span>
-      <a :href="'https://fams.github.io/ia-para-amigos-preview/videos/bras-markov.mp4?v=0d67e869' target="_blank" rel="noopener noreferrer">Abrir vídeo</a>
+      <a :href="approvedVideo" target="_blank" rel="noopener noreferrer">Abrir vídeo</a>
     </figcaption>
   </figure>
 </template>
