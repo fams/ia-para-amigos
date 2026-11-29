@@ -502,7 +502,9 @@ Mostre o fio inteiro: pedido → o modelo propõe buscar → a aplicação checa
 <div><b>Atualizar</b><p>Como incorporar resultados, memória e limites?</p></div>
 </div>
 
-<div class="note">RAG, ferramentas e memória ajudam a compor o contexto. Não se resumem a escrever um prompt maior.</div>
+<ScenarioChain mode="context" />
+
+<div class="note">RAG e ferramentas entram no contexto de formas diferentes: uma recupera trechos; a outra pode agir.</div>
 
 ---
 
@@ -512,7 +514,7 @@ Mostre o fio inteiro: pedido → o modelo propõe buscar → a aplicação checa
 
 <div class="note">Recuperar um trecho não garante que ele seja relevante, correto ou suficiente. Fonte e resposta precisam ser verificadas.</div>
 
-<div class="pending">Nesta prévia: passo a passo ilustrado. O laboratório com documentos ainda não está disponível.</div>
+<ScenarioChain mode="rag" />
 
 ---
 
@@ -524,6 +526,8 @@ Mostre o fio inteiro: pedido → o modelo propõe buscar → a aplicação checa
 <div><b>Contrato</b><p>Entradas, saída esperada, erros e efeitos.</p></div>
 <div><b>Limites</b><p>Permissões, validação, custo e confirmação antes de ações sensíveis.</p></div>
 </div>
+
+<ScenarioChain mode="tool" />
 
 ---
 
@@ -590,7 +594,7 @@ Mostre o fio inteiro: pedido → o modelo propõe buscar → a aplicação checa
 <div><b>Controles explícitos</b><p>Orçamento, checkpoints, observabilidade, permissões mínimas e intervenção humana.</p></div>
 </div>
 
-<div class="pending">Nesta prévia: os controles são explicados. Não há um agente em execução neste slide.</div>
+<ScenarioChain mode="harness" />
 
 ---
 
@@ -616,7 +620,7 @@ Mostre o fio inteiro: pedido → o modelo propõe buscar → a aplicação checa
 <div><b>Operar</b><p>Inspecionar rastros, custos, permissões e versões.</p></div>
 </div>
 
-<div class="pending">Este quadro serve para planejar e revisar um protótipo. Não há laboratório integrado de agentes nesta prévia.</div>
+<ScenarioChain mode="harness" />
 
 ---
 
