@@ -41,6 +41,8 @@ defaults:
 
 <div class="teaching-goal"><b>Objetivo</b><span>Comparar chances com um ou dois antecedentes para ver como o contexto melhora uma previsão simples.</span></div>
 
+<CourseVisuals mode="markov" />
+
 <div class="markov-timeline">
   <div><span>1902 · NEKRASOV</span><b>Independência era necessária?</b><p>Nekrasov defendia que, para a lei dos grandes números funcionar, os resultados precisavam ser independentes.</p></div>
   <div><span>1906 · MARKOV</span><b>Não para toda sequência.</b><p>Markov mostrou que, em certas sequências dependentes, as médias também podem se estabilizar.</p></div>
@@ -79,6 +81,8 @@ Em *Evguêni Oniéguin*, Markov marcou **20.000 letras** como vogais ou consoant
 # Veja as consoantes e vogais, letra por letra
 
 <div class="markov-slide-deck">Abertura do capítulo I de <i>Memórias Póstumas de Brás Cubas</i> (1881). Leia sem espaços e conte o que vem depois de cada letra.</div>
+
+<CourseVisuals mode="machado" />
 
 <MarkovLetterEvolution />
 
@@ -329,6 +333,8 @@ Antes de clicar em “ver acerto” ou “ver erro”, peça um palpite sobre o 
 
 <ConceptSteps :labels="['Uma palavra', 'Estado atualizado', 'Próxima palavra', 'Novo estado']" />
 
+<CourseVisuals mode="attention" />
+
 <div class="cards two">
 <div><b>A ideia</b><p>Carregar um estado enquanto a sequência é processada.</p></div>
 <div><b>A pergunta</b><p>Como relacionar partes distantes sem depender apenas desse percurso?</p></div>
@@ -358,6 +364,10 @@ Antes de clicar em “ver acerto” ou “ver erro”, peça um palpite sobre o 
 <div class="visual-equation"><span>Tokens</span><b>↔</b><span>Atenção ao contexto</span><b>→</b><span>Representações</span></div>
 
 <div class="note">O foco é a interação entre partes da sequência e a diferença em relação à recorrência. Sem derivar query, key e value.</div>
+
+<CourseVisuals mode="transformer-history" />
+
+<CourseVisuals mode="qkv" />
 
 <div class="pending">Neste slide: esquema conceitual. Não é um diagrama completo da arquitetura.</div>
 
@@ -514,7 +524,7 @@ Mostre o fio inteiro: pedido → o modelo propõe buscar → a aplicação checa
 
 <div class="note">Recuperar um trecho não garante que ele seja relevante, correto ou suficiente. Fonte e resposta precisam ser verificadas.</div>
 
-<ScenarioChain mode="rag" />
+<RagVisual />
 
 ---
 
@@ -528,6 +538,8 @@ Mostre o fio inteiro: pedido → o modelo propõe buscar → a aplicação checa
 </div>
 
 <ScenarioChain mode="tool" />
+
+<CourseVisuals mode="skill" />
 
 ---
 
@@ -570,6 +582,8 @@ Mostre o fio inteiro: pedido → o modelo propõe buscar → a aplicação checa
 # O loop: agir, observar, decidir
 
 <ConceptSteps :labels="['Objetivo', 'Decisão', 'Ação autorizada', 'Observação', 'Continuar ou parar']" />
+
+<AgentLoops />
 
 <div class="note">Uma tentativa só termina quando há resultado observado ou uma condição clara de parada.</div>
 
@@ -643,6 +657,8 @@ Mostre o fio inteiro: pedido → o modelo propõe buscar → a aplicação checa
 <div class="hero-path"><span>Especificação</span><b>→</b><span>Protótipo</span><b>→</b><span>Evidência de funcionamento</span></div>
 
 <div class="note">Para começar: escolha uma tarefa pequena, um limite e uma evidência que mostre se funcionou.</div>
+
+<CourseVisuals mode="closing" />
 
 ---
 hide: true
