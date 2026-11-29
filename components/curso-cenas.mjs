@@ -1,0 +1,298 @@
+export const scenes = Object.fromEntries([
+  [
+    "USO-01",
+    "Abra o chat",
+    "O modelo aprendeu a responder. Mas de onde virá o dado de hoje?",
+    "chat",
+    [
+      "Minha turma é Aurora.",
+      "A aula de amanhã mudou de horário?",
+      "Ainda não tenho fonte para confirmar."
+    ],
+    "O histórico identifica a turma. Ele informa o horário?",
+    "Não. Para saber o horário, precisamos de uma fonte.",
+    "Do histórico ao pedido verificável."
+  ],
+  [
+    "USO-02",
+    "Um exemplo melhora o formato, não os fatos",
+    "Compare a mesma pergunta com e sem um exemplo da resposta desejada.",
+    "oneshot",
+    [
+      "Pedido: diga se a aula mudou.",
+      "Exemplo de outro evento: conclusão · fonte · lacuna.",
+      "Aurora: sem fonte de horário · não consigo confirmar."
+    ],
+    "O exemplo trouxe alguma informação sobre Aurora?",
+    "Não. Ele ensinou o formato; a fonte ainda falta.",
+    "Agora entregue um aviso à mão."
+  ],
+  [
+    "RAG-01",
+    "Um aviso basta. E se houver mil?",
+    "Se a informação é particular ou recente, precisamos trazê-la para o contexto.",
+    "manual",
+    [
+      "Coleção de avisos",
+      "Escolha manual: aviso B",
+      "Resposta: 20h, segundo o aviso B"
+    ],
+    "Anexar manualmente é o mesmo que buscar automaticamente?",
+    "Não. Neste caso foi você quem escolheu o documento. Nenhum peso foi ajustado.",
+    "Para buscar na coleção, primeiro separe os trechos."
+  ],
+  [
+    "RAG-02",
+    "O corte preserva a informação?",
+    "Um trecho só funciona como evidência se conservar a informação que permite aplicá-lo.",
+    "chunks",
+    [
+      "Aviso B, inteiro",
+      "Corte automático que perde turma e data",
+      "Trecho com turma, data, conteúdo e fonte"
+    ],
+    "Qual trecho você poderia citar sem completar informação por conta própria?",
+    "O segundo tipo: o trecho que preserva turma, ocorrência e procedência.",
+    "Cada trecho pode ganhar uma representação para busca."
+  ],
+  [
+    "RAG-03",
+    "De trechos a pontos. Da pergunta a vizinhos.",
+    "Embeddings de busca comparam pergunta e trechos; posição no desenho é ilustrativa.",
+    "map",
+    [
+      "Trechos B e C no mapa",
+      "Pergunta entra no mesmo espaço",
+      "Recupere os vizinhos para abrir o texto"
+    ],
+    "O ponto mais próximo comprova a resposta?",
+    "Não. Proximidade sugere candidatos; não prova pertinência. O embedding do Transformer representa tokens já recebidos; este ajuda a localizar texto ainda ausente.",
+    "Abra os cartões e confira turma, data e origem."
+  ],
+  [
+    "RAG-04",
+    "O ponto vira texto outra vez",
+    "Trechos recuperados só ajudam se sustentarem a resposta.",
+    "rag-check",
+    [
+      "Recupere B e C",
+      "Confira turma, data, fonte e hora",
+      "Escolha o que realmente entra no contexto"
+    ],
+    "Qual aviso sustenta 20h para Aurora?",
+    "B. C é da turma Horizonte. Se não houver fonte aplicável, não confirme mudança nem cancelamento.",
+    "O aviso registra a mudança. O que consta na agenda agora?"
+  ],
+  [
+    "TOOL-01",
+    "O aviso não é a agenda",
+    "Ler um documento e consultar um sistema atual são ações diferentes.",
+    "tool-source",
+    [
+      "Aviso B: comunicado da coordenação",
+      "Conector demonstrativo: agenda · somente leitura",
+      "Registro A: agenda ainda marca 19h, sala 2"
+    ],
+    "O registro da agenda revoga automaticamente o aviso?",
+    "Não. Cada fonte tem um papel e uma hora. A consulta não concede permissão para escrever.",
+    "Veja quem faz a consulta e para onde vai seu retorno."
+  ],
+  [
+    "TOOL-02",
+    "Acompanhe uma chamada inteira",
+    "O modelo propõe; a aplicação valida e executa; o resultado volta ao modelo.",
+    "flow",
+    [
+      "Modelo propõe: Aurora, 08/12",
+      "Aplicação valida leitura e consulta",
+      "Agenda retorna A: 19h, sala 2",
+      "Modelo vê retorno e decide o próximo passo"
+    ],
+    "Quem executa a consulta?",
+    "A aplicação executa conforme a permissão. O modelo recebe o retorno, não um direito de acesso próprio.",
+    "Agora mude apenas o retorno da ferramenta."
+  ],
+  [
+    "TOOL-03",
+    "Negado, erro e vazio não dizem a mesma coisa",
+    "O status da ferramenta faz parte da evidência.",
+    "tool-states",
+    [
+      "Consulta autorizada",
+      "Troque o retorno",
+      "A resposta deve refletir o que ocorreu"
+    ],
+    "Pode escrever na agenda porque conseguiu lê-la?",
+    "Não. Escrita é outro efeito, precisa de autorização própria e validação antes de executar.",
+    "Guarde o procedimento, não os dados desta vez."
+  ],
+  [
+    "SKILL-01",
+    "De um prompt a um procedimento reutilizável",
+    "Uma skill pode reunir instruções, exemplos e recursos; não concede permissões.",
+    "skill",
+    [
+      "Pedido: confira o horário",
+      "Procedimento: turma → data → fonte → lacuna",
+      "Reaplique a outro aviso; não memorize a resposta"
+    ],
+    "O que se reaproveita: 20h ou o modo de conferir?",
+    "O modo de conferir. Horário, fonte aplicável e autorização precisam ser verificados em cada caso.",
+    "E se a aplicação ainda não tiver como se conectar ao serviço?"
+  ],
+  [
+    "MCP-01",
+    "Onde encaixa o MCP?",
+    "O protocolo padroniza a conexão. A agenda continua sendo outro sistema.",
+    "mcp-arch",
+    [
+      "Pessoa → aplicação (host)",
+      "Cliente MCP ⇄ servidor MCP",
+      "Servidor ⇄ serviço da agenda"
+    ],
+    "Se há uma API, já existe MCP?",
+    "Não. A API é a interface do serviço; MCP padroniza outro trecho da conexão. O host controla o uso das capacidades.",
+    "Inspecione o catálogo antes de chamar."
+  ],
+  [
+    "MCP-02",
+    "Descubra, chame, confira",
+    "A mesma consulta da agenda passa por descoberta e chamada explícitas.",
+    "mcp-run",
+    [
+      "Descubra as capacidades",
+      "Escolha a ferramenta e os parâmetros",
+      "Leia o retorno, inclusive o estado vazio"
+    ],
+    "Se a busca não encontra ocorrência, aparece 19h mesmo assim?",
+    "Não. Sem correspondência, não devolvemos horários nem inventamos status.",
+    "Troque o serviço e mantenha o padrão de conexão."
+  ],
+  [
+    "MCP-03",
+    "Oficina: consulta a prontuário fictício",
+    "Construa uma consulta somente leitura. Não use prontuários reais.",
+    "workshop",
+    [
+      "API local de teste: campo por identificador",
+      "Descrição da ferramenta: entrada, saída, erros",
+      "Ensaie válido, inexistente e fora do escopo"
+    ],
+    "O conector pode diagnosticar ou gravar no prontuário?",
+    "Não. Ele serve um campo sintético autorizado. O guia local separa os três retornos e não oferece operações de escrita.",
+    "Com as ferramentas prontas, quem escolhe o próximo passo?"
+  ],
+  [
+    "AG-01",
+    "O que falta verificar?",
+    "A agenda mostra 19h. O aviso posterior diz 20h. A próxima consulta deve reduzir uma dúvida.",
+    "conflict",
+    [
+      "Agenda A → 19h",
+      "Aviso B → 20h",
+      "Aviso C → cancelada, mas é Horizonte"
+    ],
+    "Qual é a próxima verificação útil?",
+    "Conferir se existe aviso mais recente aplicável à mesma turma e ocorrência, sem mudar a agenda.",
+    "Compare o mesmo caso em dois modos de execução."
+  ],
+  [
+    "AG-02",
+    "Workflow ou agente?",
+    "Use as mesmas fontes, permissões e orçamento para comparar.",
+    "compare",
+    [
+      "Workflow: siga etapas e condições planejadas",
+      "Agente: escolha a próxima consulta pelo que voltou",
+      "Compare a evidência e a parada"
+    ],
+    "O workflow deve perder para o agente parecer melhor?",
+    "Não. Ambos devem acertar o caso simples; o fluxo fixo pode ter condições e ser preferível quando é suficiente.",
+    "Abra o programa que controla a execução."
+  ],
+  [
+    "AG-03",
+    "Dois loops, duas responsabilidades",
+    "O modelo continua texto. O programa ao redor coordena a execução.",
+    "harness",
+    [
+      "Dentro: prever token → anexar → repetir",
+      "Fora: propor → validar → executar → observar",
+      "Controle: estado, permissões, orçamento e parada"
+    ],
+    "Quem pode barrar uma chamada?",
+    "O harness, camada de software ao redor do modelo. Ele aplica as regras de execução e registra o resultado.",
+    "Nem tudo que aconteceu deve virar memória permanente."
+  ],
+  [
+    "AG-04",
+    "O que vale lembrar?",
+    "Proveniência e validade separam memória útil de uma resposta velha.",
+    "memory",
+    [
+      "Episódica: A e B divergiram naquele teste",
+      "Semântica: onde a coordenação publica",
+      "Procedural: como validar turma, data e autoridade"
+    ],
+    "20h vira a regra de todas as aulas?",
+    "Não. Foi um dado daquela ocorrência. Reaproveite o método; revalide fatos.",
+    "Agora decida quando parar."
+  ],
+  [
+    "AG-05",
+    "Responda, consulte ou peça revisão",
+    "Pare quando a evidência sustentar a resposta ou quando faltar acesso, tempo ou autorização.",
+    "end-states",
+    [
+      "Rastro: consulta · retorno · decisão",
+      "Compare três variantes independentes",
+      "Registre por que parou; não escreva na agenda"
+    ],
+    "Se o quadro oficial estiver fora do ar, a aula está mantida?",
+    "Não sabemos. 20h é o último horário verificado, não confirmação do status atual.",
+    "Transforme o teste em especificação."
+  ],
+  [
+    "PRAT-01",
+    "Da necessidade à especificação",
+    "Antes do framework: defina o trabalho, o limite e o que provaria que funcionou.",
+    "spec",
+    [
+      "Entrada: turma + ocorrência",
+      "Fontes: agenda e quadro; ler, não escrever",
+      "Aceite: fonte correta, falhas distintas, parada"
+    ],
+    "Qual teste falharia numa resposta que adivinha?",
+    "O caso de fonte indisponível ou errada: o sistema deve indicar a lacuna em vez de dar certeza falsa.",
+    "Leve o mesmo método para três profissões."
+  ],
+  [
+    "PRAT-02",
+    "Três profissões, o mesmo método",
+    "A tarefa muda; verificação humana, limites e rastreabilidade permanecem.",
+    "professions",
+    [
+      "Medicina · consulte um campo fictício, sem diagnóstico",
+      "Direito · confira tribunal, data, tese e vigência",
+      "Negócios · cite a cláusula que sustenta a comparação"
+    ],
+    "Qual é o revisor e o limite de cada caso?",
+    "Profissional do domínio decide. A demo recupera, compara e apresenta evidência, não decide nem envia.",
+    "Volte à pergunta simples da abertura."
+  ],
+  [
+    "PRAT-03",
+    "Escolha o mecanismo antes da ferramenta",
+    "Complete o percurso distinguindo previsão, evidência, ação e decisão.",
+    "quiz",
+    [
+      "Complete a frase",
+      "Ache o aviso",
+      "Consulte a agenda",
+      "Resolva fontes divergentes com limites"
+    ],
+    "O que faz o trabalho, e como você confere?",
+    "Responda com o mecanismo, a fonte e o limite. MCP é uma forma de conectar, não uma resposta para todos os casos.",
+    "Projeto final: tarefa pequena, evidência, limite e teste que pode falhar."
+  ]
+].map(([id,title,lead,visual,steps,question,answer,bridge])=>[id,{id,title,lead,visual,steps,question,answer,bridge}]))

@@ -365,11 +365,7 @@ Antes de clicar em “ver acerto” ou “ver erro”, peça um palpite sobre o 
 
 <div class="note">O foco é a interação entre partes da sequência e a diferença em relação à recorrência. Sem derivar query, key e value.</div>
 
-<CourseVisuals mode="transformer-history" />
-
-<CourseVisuals mode="qkv" />
-
-<div class="pending">Neste slide: esquema conceitual. Não é um diagrama completo da arquitetura.</div>
+<TransformerStages />
 
 ---
 
@@ -490,175 +486,213 @@ Mostre o fio inteiro: pedido → o modelo propõe buscar → a aplicação checa
 
 ---
 
-<div class="eyebrow">04 · Preparar o trabalho do modelo</div>
+<CursoCena id="USO-01" />
 
-# Primeiro degrau: engenharia de prompt
-
-<div class="teaching-goal"><b>Objetivo</b><span>Formular um pedido verificável e escolher quando acrescentar fontes ou ferramentas para conferir a resposta.</span></div>
-
-<div class="visual-equation"><span>Objetivo</span><b>+</b><span>Instruções</span><b>+</b><span>Critério de sucesso</span></div>
-
-<div class="pending">Prática oral: torne “resuma isto” um pedido verificável. Diga para quem, qual fonte usar e o que a resposta precisa conter.</div>
-
-<!-- Checagem rápida: Dê o pedido oral “resuma isto”. A turma acrescenta objetivo, fonte e um critério que possa conferir. Não é laboratório integrado. -->
+<!--
+**Fala.** “Um chat é uma conversa com a aplicação. Eu faço um pedido; ela envia ao modelo as instruções e o contexto que escolheu, incluindo o histórico pertinente. Pergunto: ‘A aula de amanhã mudou de horário?’. O que vocês esperam que ele consulte antes de responder?”
+**Faça.** Abra a conversa de demonstração, com um turno anterior que identifica Aurora. Mostre a pergunta sem aviso nem acesso à agenda. Não dependa de o chat errar ao vivo: tenha um cartão de resposta plausível sem fonte e outro que admite a lacuna, ambos identificados como exemplos.
+**Cheque.** A turma diz de onde veio “Aurora” e por que esse detalhe não resolve o horário.
+-->
 
 ---
 
-# Segundo degrau: engenharia de contexto
+<CursoCena id="USO-02" />
 
-<div class="cards three">
-<div><b>Selecionar</b><p>Que evidências e instruções realmente importam?</p></div>
-<div><b>Organizar</b><p>O que entra agora, o que fica de fora e de onde veio?</p></div>
-<div><b>Atualizar</b><p>Como incorporar resultados, memória e limites?</p></div>
-</div>
-
-<ScenarioChain mode="context" />
-
-<div class="note">RAG e ferramentas entram no contexto de formas diferentes: uma recupera trechos; a outra pode agir.</div>
+<!--
+**Fala.** “Se eu der um exemplo de como quero receber a resposta, o formato pode melhorar sem que o chat saiba mais sobre a aula.”
+**Faça.** Revele o pedido nu e depois um único exemplo de outro evento, com campos “resposta, fonte, lacuna”. Mostre o one-shot sem inserir as 20h na conversa. Em seguida peça passos verificáveis: “diga que fonte usou, o que ela sustenta e o que ficou sem confirmar”.
+**Cheque.** Uma justificativa verificável não é acesso à cadeia privada de raciocínio, nem prova de que todo passo alegado ocorreu. É possível ter formato ótimo e não ter a evidência.
+-->
 
 ---
 
-# RAG: recuperar antes de responder
+<CursoCena id="RAG-01" />
 
-<ConceptSteps :labels="['Pergunta', 'Buscar fontes', 'Selecionar trechos', 'Responder com evidências']" />
-
-<div class="note">Recuperar um trecho não garante que ele seja relevante, correto ou suficiente. Fonte e resposta precisam ser verificadas.</div>
-
-<RagVisual />
-
----
-
-# Tools: do texto para uma ação
-
-<div class="visual-equation"><span>Solicitação</span><b>→</b><span>Ferramenta autorizada</span><b>→</b><span>Resultado observado</span></div>
-
-<div class="cards two">
-<div><b>Contrato</b><p>Entradas, saída esperada, erros e efeitos.</p></div>
-<div><b>Limites</b><p>Permissões, validação, custo e confirmação antes de ações sensíveis.</p></div>
-</div>
-
-<ScenarioChain mode="tool" />
-
-<CourseVisuals mode="skill" />
+<!--
+**Fala.** “Aqui está o aviso que o modelo não tinha. Se eu colo apenas o aviso da Aurora, já dá para responder. Se tenho mil avisos, por que mandaria todos?”
+**Faça.** Mostre B como página de demonstração. Entregue o mesmo documento como cartão de texto ao chat. Tenha ao lado uma pilha de avisos. Mostre “20h, conforme B”. Diferencie anexar um documento à mão de recuperar automaticamente trechos antes da geração.
+**Cheque.** A turma aponta o que entrou no contexto e o que não mudou nos pesos. A descoberta é: não procure mais texto; procure o texto certo.
+-->
 
 ---
 
-# MCP: uma conexão padronizada
+<CursoCena id="RAG-02" />
 
-<div class="teaching-goal"><b>Objetivo</b><span>Seguir uma busca segura e separar quem coordena, quem conecta e quem fornece capacidades.</span></div>
-
-<div class="mcp-roles"><span>Host · aplicação</span><b>→</b><span>Cliente · 1 conexão</span><b>↔</b><span>Servidor · catálogo</span></div>
-
-<div class="mcp-lesson">
-<div class="mcp-capabilities">
-<div><b>Tools</b><span>Funções chamáveis, como a busca.</span></div>
-<div><b>Resources</b><span>Dados localizados por URI para entrar no contexto.</span></div>
-<div><b>Prompts</b><span>Modelos de interação que o usuário pode escolher.</span></div>
-</div>
-<McpCatalog />
-</div>
-
-<div class="note mcp-note"><b>Não confunda:</b> MCP padroniza conexão e descoberta; uma API é a interface de um serviço; RAG é recuperar contexto antes de responder. O host mantém as permissões. Confira o resultado antes de usá-lo.</div>
+<!--
+**Fala.** “Se eu corto logo depois de ‘a aula foi remarcada’, perco para quem e para quando. Um bom trecho carrega a informação junto com o contexto que a torna utilizável.”
+**Faça.** Com papel ou animação, parta a mesma página de duas formas: corte por tamanho que perde o cabeçalho; corte por seção que preserva turma, ocorrência, texto e metadados da fonte. Mostre que sobreposição ou repetição de metadados é outra solução possível, não uma regra universal.
+**Cheque.** Antes de revelar a resposta, peça que alguém aponte qual cartão pode ser citado e qual seria perigoso citar.
+-->
 
 ---
 
-<div class="eyebrow">05 · O foco do curso</div>
+<CursoCena id="RAG-03" />
 
-# Agente não é só uma conversa
-
-<div class="teaching-goal"><b>Objetivo</b><span>Distinguir um fluxo fixo de um agente para decidir quando delegar o próximo passo e quando parar.</span></div>
-
-<div class="cards two">
-<div><b>Workflow</b><p>Um caminho definido previamente coordena as etapas.</p></div>
-<div><b>Agente</b><p>O sistema decide próximos passos dentro de objetivos, ferramentas e limites.</p></div>
-</div>
-
-<div class="note">A autonomia é uma escolha de projeto, não uma medalha. Muitas tarefas pedem um fluxo simples.</div>
-
-<!-- Checagem rápida: Diante de uma busca sem fonte suficiente, peça o próximo passo permitido e quando encerrar para revisão humana. -->
+<!--
+**Fala.** “O embedding de busca ajuda a achar material que ainda não entrou no chat. Cada trecho recebe um vetor. A pergunta também recebe um vetor, comparável nesse mesmo espaço. A posição no desenho é uma ilustração, não uma medição.”
+**Faça.** Use uma animação limpa: páginas → cartões → pontos; depois a consulta vira outro ponto. B e C aparecem próximos pelo vocabulário semelhante. Revele etiquetas de turma e data. Se mencionar busca híbrida, mostre “Aurora” como pista literal e o mapa como pista semântica, sem transformar o slide numa aula de algoritmos.
+**Cheque.** “O vizinho mais próximo prova a resposta?” Não. C fala de outra turma. Diferencie esse embedding do vetor de entrada do Transformer: lá ele representa um token que já entrou; aqui ele ajuda a achar um trecho ainda fora do contexto.
+-->
 
 ---
 
-# O loop: agir, observar, decidir
+<CursoCena id="RAG-04" />
 
-<ConceptSteps :labels="['Objetivo', 'Decisão', 'Ação autorizada', 'Observação', 'Continuar ou parar']" />
-
-<AgentLoops />
-
-<div class="note">Uma tentativa só termina quando há resultado observado ou uma condição clara de parada.</div>
-
----
-
-# Memória não é uma caixa única
-
-<div class="cards three">
-<div><b>Episódica</b><p>O que aconteceu em uma experiência.</p></div>
-<div><b>Semântica</b><p>Fatos e conhecimentos organizados.</p></div>
-<div><b>Procedural</b><p>Como executar uma tarefa.</p></div>
-</div>
-
-<div class="note">São categorias úteis de projeto. É preciso definir validade, origem, revisão e remoção do que se guarda.</div>
+<!--
+**Fala.** “O modelo não recebe o pontinho como prova. Recebe o texto recuperado e sua procedência. A turma Horizonte não cancela a aula da Aurora.”
+**Faça.** Abra B e C lado a lado. Compare turma, ocorrência, autoria e hora; retire C. Passe só o trecho sustentado para o contexto. Mostre: “O aviso B remarcou a aula da Aurora para 20h.” Depois faça uma busca que não encontra fonte aplicável e mostre a saída sem resposta conclusiva.
+**Cheque.** A turma precisa distinguir “não encontrei evidência” de “encontrei evidência de que não aconteceu”. O link deve abrir a própria fonte citada; Markdown não é PDF e não tem página inventada.
+-->
 
 ---
 
-# Quanto mais tempo, mais controle
+<CursoCena id="TOOL-01" />
 
-<div class="cards two">
-<div><b>Riscos acumulados</b><p>Desvio de objetivo, erro propagado, contexto contaminado e custo crescente.</p></div>
-<div><b>Controles explícitos</b><p>Orçamento, checkpoints, observabilidade, permissões mínimas e intervenção humana.</p></div>
-</div>
-
-<ScenarioChain mode="harness" />
-
----
-
-<div class="eyebrow">06 · Construir de verdade</div>
-
-# Da necessidade à especificação
-
-<div class="teaching-goal"><b>Objetivo</b><span>Especificar uma tarefa delegável e definir que evidência mostrará que funcionou.</span></div>
-
-<ConceptSteps :labels="['Problema real', 'Entradas e saídas', 'Ferramentas', 'Critérios de sucesso', 'Limites']" />
-
-<div class="note">Antes da plataforma: o que o agente pode fazer, o que nunca pode fazer e como saberemos se funcionou?</div>
-
-<!-- Checagem rápida: Para a tarefa escolhida, peça uma entrada, um resultado esperado e um limite. Não é preciso ter implementado o protótipo. -->
+<!--
+**Fala.** “O aviso diz o que foi comunicado. A agenda é outro sistema: consigo consultá-la agora? Posso ler sem ter autorização para mudar nada?”
+**Faça.** Mostre o texto B de um lado e uma agenda fictícia do outro. Use um conector previamente preparado em conta/calendário de teste ou simulação local claramente marcada. Confira o escopo antes de consultar e revele A: 19h, sala 2.
+**Cheque.** Qual fato veio do documento e qual veio do sistema? O resultado diferente não autoriza atualização. Não atribuir MCP a um conector pronto sem verificar como ele funciona.
+-->
 
 ---
 
-# Construir, testar, observar
+<CursoCena id="TOOL-02" />
 
-<div class="cards three">
-<div><b>Implementar</b><p>Começar com um loop pequeno e uma ferramenta segura.</p></div>
-<div><b>Avaliar</b><p>Testar casos comuns, falhas, recusas e resultados enganosos.</p></div>
-<div><b>Operar</b><p>Inspecionar rastros, custos, permissões e versões.</p></div>
-</div>
-
-<ScenarioChain mode="harness" />
+<!--
+**Fala.** “O modelo propõe a chamada. A aplicação decide se ela é permitida e executa. O resultado volta como contexto. Só então o modelo responde ou escolhe o próximo passo.”
+**Faça.** Revele uma seta de cada vez: pedido → proposta de chamada com turma e ocorrência → validação e execução pelo aplicativo → resultado com status, fonte e hora → observação do modelo. Use a mesma chamada em todos os desenhos. Marque os papéis com cores e rótulos, não só com cores.
+**Cheque.** Peça para alguém marcar quem executou e onde o resultado retornou. O LLM pode escrever sem ferramentas; o dado atual da agenda exige acesso.
+-->
 
 ---
 
-# O mesmo método, diferentes profissões
+<CursoCena id="TOOL-03" />
 
-<div class="cards three">
-<div><b>Pesquisa e saúde</b><p>Organização de literatura e rastreabilidade. Sem decisões clínicas autônomas.</p></div>
-<div><b>Engenharia e arquitetura</b><p>Explorar requisitos e gerar alternativas com validação profissional.</p></div>
-<div><b>Negócios e criação</b><p>Investigar, prototipar e automatizar pequenas tarefas com revisão.</p></div>
-</div>
-
-<div class="pending">São exemplos de aplicação, não casos validados. Para praticar, use dados públicos, sintéticos ou autorizados.</div>
+<!--
+**Fala.** “Essas três respostas não dizem a mesma coisa. Sem acesso, não consultei. Se o sistema falhou, não sei. Se a consulta autorizada retornou vazia, não achei ocorrência naquela fonte e naqueles filtros.”
+**Faça.** Reapresente a chamada e altere só o retorno. Mostre ainda “quer que eu mude o horário?” como fronteira entre ler e escrever; não execute efeito externo.
+**Cheque.** A turma formula uma frase diferente para cada retorno e diz o que teria de ser confirmado antes de uma escrita.
+-->
 
 ---
 
-# O projeto final começa com uma pergunta
+<CursoCena id="SKILL-01" />
 
-## “Que trabalho eu gostaria de delegar,<br>sem abrir mão do controle?”
+<!--
+**Fala.** “O prompt é o pedido desta vez. O que vale reaproveitar é o método: confirmar turma e data, ler o aviso aplicável, citar a fonte e falar da lacuna. Uma skill pode empacotar instruções, exemplos e recursos, não é só uma frase salva.”
+**Faça.** Mostre o conector pronto antes da construção. Transforme o texto livre em uma pequena ficha de procedimento. Reaplique a ficha a um aviso de outra turma: os dados mudam, o procedimento não.
+**Cheque.** Não salvar dados sensíveis na skill nem confundir instrução reutilizável com autorização para chamar ferramentas.
+-->
 
-<div class="hero-path"><span>Especificação</span><b>→</b><span>Protótipo</span><b>→</b><span>Evidência de funcionamento</span></div>
+---
 
-<div class="note">Para começar: escolha uma tarefa pequena, um limite e uma evidência que mostre se funcionou.</div>
+<CursoCena id="MCP-01" />
 
-<CourseVisuals mode="closing" />
+<!--
+**Fala.** “Já usamos uma ferramenta. O novo problema é conectá-la a uma aplicação que não tem integração pronta. MCP padroniza essa conversa; não substitui o serviço, a ferramenta nem RAG.”
+**Faça.** Desenhe pessoa → host (aplicação) → cliente MCP ⇄ servidor MCP ⇄ sistema. Marque onde ficam os dados e onde o aplicativo controla a chamada. Deixe tools, resources e prompts como segunda revelação: capacidade chamável, dados identificáveis e modelo de interação, respectivamente.
+**Cheque.** A turma aponta quem armazena a agenda e quem a consulta. Nem toda API é MCP; nem todo conector é MCP.
+-->
+
+---
+
+<CursoCena id="MCP-02" />
+
+<!--
+**Fala.** “Primeiro descubro o que o servidor oferece. Depois escolho uma ferramenta permitida; passo os dados e vejo voltar resultado ou erro. O protocolo não faz o resultado virar verdadeiro.”
+**Faça.** Use catálogo fictício da agenda: descoberta → descrição de `consultar_agenda` → entrada Aurora/08-12 → saída encontrada. No segundo ensaio, mude para consulta sem correspondência. Não injete fatos da agenda no estado vazio. A simulação offline é reserva explícita, não prova de conexão real.
+**Cheque.** A turma acompanha que etapa retornou o quê; nenhuma ficha deve aparecer no teste sem correspondência.
+-->
+
+---
+
+<CursoCena id="MCP-03" />
+
+<!--
+**Fala.** “Vamos trocar só o serviço. O padrão de conexão fica; a API agora retorna um campo de um prontuário inventado. Primeiro peçam uma leitura, não um diagnóstico.”
+**Faça.** Mostre a REST de teste com um ID inventado, descreva entradas/saídas e aplique a skill de construção de MCP. Inspecione o catálogo antes de chamar. Ensaie um ID válido, um inexistente e uma consulta fora do escopo. Use dados sintéticos, sem rede clínica e sem escrita; se a oficina não estiver pronta, mostre o contrato, mas diga que foi apenas demonstração.
+**Cheque.** O ID válido devolve o campo correto; inexistência e falta de permissão são distintas; nenhuma alteração é feita. Grafos ficam depois desse arco, como extensão, não como pré-requisito.
+-->
+
+---
+
+<CursoCena id="AG-01" />
+
+<!--
+**Fala.** “Voltaram duas fontes: a agenda, às 19h, e o aviso da coordenação, às 20h. Não são duas respostas do mesmo sistema. O que falta descobrir antes de dizer se a aula vai acontecer?”
+**Faça.** Mostre A e B com origem e hora. Não mostre C até a turma escolher a próxima consulta. Quando C voltar, compare as turmas. Peça uma resposta curta que cite B e não confunda Horizonte com Aurora.
+**Cheque.** O próximo passo deve reduzir uma incerteza específica. Consultar mais por consultar não melhora a resposta.
+-->
+
+---
+
+<CursoCena id="AG-02" />
+
+<!--
+**Fala.** “No workflow, nós definimos antes as etapas e as condições. No agente, dentro das regras, o modelo também pode escolher o próximo passo com base no que voltou. Isso não faz dele a melhor opção em todo caso.”
+**Faça.** Desenhe os dois caminhos, lado a lado. Dê a ambos a mesma agenda, o mesmo quadro de avisos, a mesma regra de autoridade e até três consultas. Rode um caso simples em que os dois acertam e um caso que exige escolher como verificar uma lacuna. O workflow pode ter ramificações bem programadas.
+**Cheque.** A turma escolhe a solução mais simples que dá conta de cada caso. Não faça o workflow perder de propósito só para justificar o agente.
+-->
+
+---
+
+<CursoCena id="AG-03" />
+
+<!--
+**Fala.** “Por dentro, o modelo prevê e acrescenta um token. Por fora, a aplicação recebe uma proposta, controla a ferramenta e devolve o resultado para uma nova decisão. É esse programa ao redor que chamamos de harness.”
+**Faça.** Comece no loop externo e abra o interno depois. No desenho do harness, marque quem guarda o objetivo e o estado, quem valida permissões e chamadas, e quem aplica orçamento, registros e parada. Faça a turma seguir uma volta completa com um resultado visível.
+**Cheque.** Pergunte quem executa e quem pode impedir a execução. Não confundir geração de texto com execução de ferramentas.
+-->
+
+---
+
+<CursoCena id="AG-04" />
+
+<!--
+**Fala.** “Podemos guardar que, naquela execução, a agenda divergiu do aviso. Isso não torna 20h o horário de toda aula. O que quero reaproveitar é também o procedimento de conferir a turma e a data.”
+**Faça.** Distribua três fichas: episódio (A e B divergiram naquela execução); informação durável, com fonte e validade (qual quadro a coordenação usa); procedimento (regra de verificação e parada). Risque o horário antigo quando não for mais válido.
+**Cheque.** Diga o que pode ser reaproveitado e o que tem de ser recuperado de novo. Não gravar dado privado do prontuário para uma demo.
+-->
+
+---
+
+<CursoCena id="AG-05" />
+
+<!--
+**Fala.** “Se o cancelamento for de Aurora e estiver confirmado no aviso aplicável, respondo isso. Se o quadro falhou, não afirmo que a aula está mantida. Se os limites forem atingidos, passo a revisão para quem pode confirmar.”
+**Faça.** Mostre três saídas: responder com fonte, consultar novamente dentro do orçamento ou pedir revisão. Rode C2 e depois D; preserve um rastro curto: consulta, evidência, decisão e motivo da parada. Não escreva na agenda.
+**Cheque.** As três variantes precisam produzir resultados diferentes: 20h com B, cancelamento com C2, ou último horário 20h com status atual não verificado. A turma aponta o próximo responsável no caso de lacuna.
+-->
+
+---
+
+<CursoCena id="PRAT-01" />
+
+<!--
+**Fala.** “Antes de escolher um framework, diga o trabalho que quer delegar, o que ele pode ler, o que nunca deve fazer e que caso provaria que funcionou.”
+**Faça.** Preencha uma ficha com o caso da agenda: entrada, fontes, saída esperada, permissões, regra de parada e critérios. Teste e observe com casos normal, turma errada, conflito, sem fonte e ferramenta indisponível. Mostre no registro onde o erro apareceu.
+**Cheque.** Uma descrição de ferramenta ou um protótipo que apenas roda não passa sem comparar saída contra uma referência.
+-->
+
+---
+
+<CursoCena id="PRAT-02" />
+
+<!--
+**Fala.** “O mecanismo se mantém; muda o trabalho que exigirá verificação humana.”
+**Faça.** Entregue três fichas: **medicina**, localizar um dado em prontuário sintético e citar campo e data, sem diagnóstico; **direito**, recuperar um precedente e conferir tribunal, data, tese e vigência, sem inventar citação; **negócios**, comparar duas propostas, citar a cláusula que sustenta a diferença e não aprovar contrato ou enviar nada. Cada grupo nomeia fonte, ferramenta, risco e revisor.
+**Cheque.** Uma tarefa só vira demo se os limites, dados de ensaio e gabarito estiverem visíveis. Não chamar o exemplo de validação clínica ou jurídica.
+-->
+
+---
+
+<CursoCena id="PRAT-03" />
+
+<!--
+**Fala.** “O teclado prevê uma palavra; para a tarefa seguinte, o que muda não é só a inteligência do texto. Muda qual informação ou ação o sistema precisa obter.”
+**Faça.** Dê quatro cartões: completar frase; localizar o aviso; consultar agenda; decidir diante de fontes divergentes. A turma escolhe o mecanismo, nomeia a evidência e diz quando o sistema deve parar.
+**Cheque.** O projeto final exige uma tarefa pequena, fonte verificável, limite de atuação e um caso que poderia fazê-lo falhar. MCP é forma de conexão quando apropriada, não substituto para os outros mecanismos.
+-->
 
 ---
 hide: true
