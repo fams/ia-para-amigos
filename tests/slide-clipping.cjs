@@ -1,0 +1,25 @@
+const { chromium } = require('playwright'), fs=require('fs'),path=require('path');
+const root=path.resolve(process.argv[2]||'dist'); const base='https://deck-test.invalid'+(fs.readFileSync(path.join(root,'index.html'),'utf8').match(/src="(\/[^"\s]+\/)?assets\/index-/)?.[1]||'/');
+function scan(el) {
+ const a=el.getBoundingClientRect(); const k=a.width/el.clientWidth;
+ const bad=[];const label=e=>e.tagName.toLowerCase()+'.'+(typeof e.className==='string'?e.className:'').split(' ').slice(0,2).join('.')+':'+(e.textContent||'').trim().slice(0,55);
+ const bounds=(r,l,clip=a)=>{if(r.height<.4||r.width<.4)return;const d=[clip.left-r.left,r.right-clip.right,clip.top-r.top,r.bottom-clip.bottom].map(x=>Math.round(x/k)); if(Math.max(...d)>3)bad.push([l,d]);};
+ const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+ while(walker.nextNode()){const w=walker.currentNode,e=w.parentElement;if(!w.textContent.trim()||e.closest('svg,script,style,[aria-hidden=true]')||getComputedStyle(e).visibility!=='visible')continue; const range=document.createRange();range.selectNodeContents(w);for(const r of range.getClientRects()){bounds(r,label(e)); let par=e;while(par!==el){let c=getComputedStyle(par);if(c.overflowY==='hidden'||c.overflowY==='clip'){const box=par.getBoundingClientRect();if(r.bottom>box.bottom+k*4)bounds(r,'internal '+label(e)+' @ '+label(par),box)}par=par.parentElement;}}}
+ for(const e of el.querySelectorAll('img,svg,canvas,iframe,video,button,input,select')){if(e.closest('[aria-hidden=true]')||e.ownerSVGElement||getComputedStyle(e).visibility!=='visible')continue;bounds(e.getBoundingClientRect(),label(e));}
+ return {w:el.clientWidth,h:el.clientHeight,rect:[a.x,a.y,a.width,a.height],viewport:[innerWidth,innerHeight],bad:[...new Map(bad.map(v=>[JSON.stringify(v),v])).values()].slice(0,32)};
+}
+(async()=>{const exe=process.env.CHROME_PATH || (process.platform==='win32' && fs.existsSync('C:/Program Files/Google/Chrome/Application/chrome.exe') ? 'C:/Program Files/Google/Chrome/Application/chrome.exe' : undefined);const b=await chromium.launch({executablePath:exe});try{const results=[];const widths=[[1280,800],[390,844],[844,390],[320,568]];
+await Promise.all(widths.map(async ([width,height])=>{const p=await b.newPage({viewport:{width,height},deviceScaleFactor:width<500?3:1, isMobile:width!==1280,hasTouch:width!==1280});
+await p.route('**/*',async r=>{let u=new URL(r.request().url());if(u.origin!=='https://deck-test.invalid')return r.abort();let rel=decodeURIComponent(u.pathname.slice(new URL(base).pathname.length));let f=path.resolve(root,rel||'index.html');if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,'index.html');if(fs.existsSync(f)&&fs.statSync(f).isFile())await r.fulfill({path:f});else if(r.request().isNavigationRequest())await r.fulfill({path:path.join(root,'index.html')});else await r.fulfill({status:404,body:'not found'});});
+for(let n=1;n<=55;n++){await p.goto(base+(n===1?'':n),{waitUntil:'domcontentloaded'});const loc=p.locator('.slidev-page-'+n+' .slidev-layout').first();await loc.waitFor();await loc.locator('h1').first().waitFor();await p.evaluate(()=>document.fonts.ready);const d=await loc.evaluate(scan);results.push({width,n,state:'initial',...d});const sequence={7:['Ver tudo'],27:['2 · Consulta, chave e valor'],40:['Abrir os dois avisos','Citar aviso C'],43:['Sem permissão'],46:['1 · Descobrir ferramentas','2 · Chamar consulta'],47:['ID válido'],49:['Fonte indisponível'],52:['Quadro fora do ar']}[n]||[];
+for(const name of sequence)await loc.getByRole('button',{name,exact:true}).click();
+const next=loc.getByRole('button',{name:'Próximo passo',exact:true});if(n>=35)for(let i=0;i<6&&await next.count();i++)await next.click();
+if(sequence.length)results.push({width,n,state:'interaction',...await loc.evaluate(scan)});
+if(n===16){const frame=p.frameLocator('.slidev-page-16 iframe');const foot=frame.locator('footer');await foot.waitFor();const vertical=await foot.evaluate(e=>Math.round(e.getBoundingClientRect().bottom-innerHeight));if(vertical>2)results.push({width,n,state:'flappy',bad:[['footer',vertical]]});}
+const chk=loc.getByRole('button',{name:'Conferir resposta',exact:true});if(await chk.count()){await chk.evaluate(e=>e.click());results.push({width,n,state:'answer',...await loc.evaluate(scan)});} }
+await p.close();}));const failures=results.filter(x=>x.bad.length);
+console.log(`Slide canvas check: ${results.length} states across ${widths.length} viewports.`);
+if(failures.length){console.error(JSON.stringify(failures,null,2));process.exitCode=1;}
+}finally{await b.close();}})().catch(e=>{console.error(e);process.exit(1)});
+

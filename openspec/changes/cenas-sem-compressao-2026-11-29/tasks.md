@@ -6,3 +6,7 @@
 - Oficina: cliente MCP stdio e REST são executáveis locais sintéticos, junto de um guia. Interação do slide é simulação local, não acesso remoto. Não há operação mutável.
 - Testes verificam a continuidade do conteúdo, resolução dos cenários, limite das permissões e a diferença entre erro e busca vazia. Os atalhos/controles dos slides anteriores não são substituídos.
 - Sem merge nas branches principais. O repositório público recebe somente a apresentação estática e os arquivos públicos de apoio autorizados, sem notas de professor ou especificações privadas.
+
+## Correção de enquadramento
+
+A auditoria do artefato de 55 slides reproduziu cortes (5, 7, 17, 25 e 27) e descobriu que a barra de navegação invisível interceptava cliques em paisagem. Manter o palco 16:9 sem empilhar seus cartões por largura externa, preservar o texto e as mídias, usar espaço separado para a barra e testar o conteúdo e os botões nos dois sentidos da tela.

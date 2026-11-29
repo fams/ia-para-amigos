@@ -31,6 +31,7 @@ jobs:
           REPOSITORY_NAME: ${{ github.event.repository.name }}
         run: npm run build -- --base "/${REPOSITORY_NAME}/"
       - run: npx playwright install --with-deps chromium
+      - run: node tests/slide-clipping.cjs
       - run: npm test
       - run: node --test tests/markov-ranges.test.mjs
       - name: Package dev PR preview
