@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 const props = defineProps({ mode: { type: String, default: 'markov' } })
+const assetBase = import.meta.env.BASE_URL + 'assets/'
 const choice = ref(0)
 const choices = [
   ['Completar a frase', 'A previsão pode ser feita sem fonte externa.', 'previsão'],
@@ -12,12 +13,12 @@ const choices = [
 
 <template>
   <section v-if="props.mode === 'markov'" class="cv-card" aria-label="Retrato histórico de Andrey Markov">
-    <figure class="document-figure"><img src="/ia-para-amigos-preview/assets/AAMarkov.jpg" alt="Retrato de Andrey Markov" /><figcaption>Andrey Markov (1856–1922). Crédito: <a href="https://commons.wikimedia.org/wiki/File:AAMarkov.jpg" target="_blank" rel="noreferrer">Wikimedia Commons, AAMarkov.jpg</a>.</figcaption></figure>
+    <figure class="document-figure"><img  :src="assetBase + 'AAMarkov.jpg'" alt="Retrato de Andrey Markov" /><figcaption>Andrey Markov (1856–1922). Crédito: <a href="https://commons.wikimedia.org/wiki/File:AAMarkov.jpg" target="_blank" rel="noreferrer">Wikimedia Commons, AAMarkov.jpg</a>.</figcaption></figure>
     <div><small>RETRATO HISTÓRICO · ANDREY MARKOV (1856–1922)</small><h3>Dependência também pode produzir regularidade</h3><p>Uma disputa sobre independência, livre-arbítrio e sequências abre a ponte para linguagem.</p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Markov/" target="_blank" rel="noreferrer">Referência biográfica · MacTutor</a></div>
   </section>
 
   <section v-else-if="props.mode === 'machado'" class="cv-card cv-book" aria-label="Folha de rosto da primeira edição de Memórias Póstumas de Brás Cubas">
-    <figure class="document-figure title-page"><img src="/ia-para-amigos-preview/assets/machado-p7.png" alt="Folha de rosto renderizada da primeira edição de Memórias Póstumas de Brás Cubas" /><figcaption>Primeira edição, página 7. <a href="https://digital.bbm.usp.br/bitstream/bbm/4826/1/002078_COMPLETO.pdf" target="_blank" rel="noreferrer">PDF digital da BBM-USP</a>.</figcaption></figure>
+    <figure class="document-figure title-page"><img  :src="assetBase + 'machado-p7.png'" alt="Folha de rosto renderizada da primeira edição de Memórias Póstumas de Brás Cubas" /><figcaption>Primeira edição, página 7. <a href="https://digital.bbm.usp.br/bitstream/bbm/4826/1/002078_COMPLETO.pdf" target="_blank" rel="noreferrer">PDF digital da BBM-USP</a>.</figcaption></figure>
     <div><small>FOLHA DE ROSTO · ANTES DA DEMONSTRAÇÃO</small><p>O texto literário vira uma sequência observável: letras, pares e transições.</p><p><small>Imagem renderizada da fonte documental, sem recompor o texto.</small></p></div>
   </section>
 
@@ -27,7 +28,7 @@ const choices = [
   </section>
 
   <section v-else-if="props.mode === 'transformer-history'" class="cv-card" aria-label="Figura 1 original do artigo Attention Is All You Need">
-    <figure class="document-figure transformer-figure"><img src="/ia-para-amigos-preview/assets/attention-figure-1.png" alt="Figura 1 do artigo Attention Is All You Need, mostrando a arquitetura do Transformer" /><figcaption>Figura 1, <i>Attention Is All You Need</i> (2017). <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noreferrer">Vaswani et al.</a>.</figcaption></figure>
+    <figure class="document-figure transformer-figure"><img  :src="assetBase + 'attention-figure-1.png'" alt="Figura 1 do artigo Attention Is All You Need, mostrando a arquitetura do Transformer" /><figcaption>Figura 1, <i>Attention Is All You Need</i> (2017). <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noreferrer">Vaswani et al.</a>.</figcaption></figure>
     <div><small>FIGURA 1 · OBJETO HISTÓRICO</small><p>O desenho situa o artigo e mostra o encoder–decoder original. Nesta aula, o foco é a ideia de relacionar partes do contexto, não reconstruir toda a arquitetura.</p></div>
   </section>
 
