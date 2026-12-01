@@ -9,24 +9,24 @@ test('a turma fornece o número e a faixa determina a letra', async ({ page }) =
   const advance = slide.getByRole('button', {name:'Usar a letra sorteada'})
   const reset = slide.getByRole('button', {name:'Reiniciar',exact:true})
   await expect(slide.getByRole('heading', {name:'Que letra cai na faixa?'})).toBeVisible()
-  await expect(slide.locator('.major-ranges')).toContainText('710–892')
+  await expect(slide.locator('.major-ranges')).toContainText('452–573')
   await expect(advance).toBeDisabled()
   for (const invalid of ['0','1001','1.5','foo']) {
     await input.fill(invalid)
     await apply.click()
     await expect(readout).toContainText('Digite um número inteiro')
   }
-  for (const [n, letter] of [['1','A'],['1000','Z']]) {
+  for (const [n, letter] of [['1','B'],['1000','Z']]) {
     await input.fill(n)
     await apply.click()
     await expect(slide.locator('.letter-result')).toHaveText(letter)
   }
   await reset.click()
-  await input.fill('787')
+  await input.fill('500')
   await input.press('Enter')
-  await expect(readout).toContainText('787 caiu na faixa 710–892')
-  await expect(slide.locator('.letter-result')).toHaveText('S')
-  await expect(slide.locator('.segment.active')).toHaveAttribute('title','S: 710–892')
+  await expect(readout).toContainText('500 caiu na faixa 452–573')
+  await expect(slide.locator('.letter-result')).toHaveText('O')
+  await expect(slide.locator('.segment.active')).toHaveAttribute('title','O: 452–573')
   await expect(slide.locator('.draw-pin')).toBeVisible()
   await page.screenshot({path:'test-results/markov-sorteio.png'})
   for (const n of ['854','147','868']) {
@@ -34,12 +34,12 @@ test('a turma fornece o número e a faixa determina a letra', async ({ page }) =
     await input.fill(n)
     await apply.click()
   }
-  await expect(slide.getByTestId('markov-history')).toHaveText('ASTAS')
+  await expect(slide.getByTestId('markov-history')).toHaveText('AOTAS')
   await reset.click()
   await expect(slide.getByRole('combobox')).toHaveValue('A')
   await expect(slide.getByTestId('markov-history')).toHaveText('A')
-  await slide.getByRole('button',{name:'Rever 787 → S'}).click()
-  await expect(slide.getByTestId('markov-history')).toHaveText('AS')
+  await slide.getByRole('button',{name:'Rever 500 → O'}).click()
+  await expect(slide.getByTestId('markov-history')).toHaveText('AO')
 })
 
 test('dois antecedentes mudam a faixa; sem evidência não há sorteio', async ({page}) => {
@@ -54,8 +54,8 @@ test('dois antecedentes mudam a faixa; sem evidência não há sorteio', async (
     await expect(comparison.locator('[data-context="' + ctx + '"]')).toContainText(ctx + ' → ' + output)
   }
   await comparison.getByText('Ver 3 amostras').click()
-  await expect(comparison.getByRole('table')).toContainText('QUALH')
-  await expect(comparison.getByRole('table')).toContainText('QUCAN')
+  await expect(comparison.getByRole('table')).toContainText('QUEJA')
+  await expect(comparison.getByRole('table')).toContainText('QUDEN')
   await comparison.getByText('Ver 3 amostras').click()
 
   await expect(context).toHaveValue('QU')

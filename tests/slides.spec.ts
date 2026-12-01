@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test'
 test('all principal slides render without runtime errors or overflow', async ({page}) => {
   const errors: string[] = []
   page.on('pageerror', e => errors.push(e.message))
-  for(let n=1;n<=38;n++){
+  for(let n=1;n<=55;n++){
     await page.goto('/ia-para-amigos/'+n)
     const slide=page.locator('.slidev-page:visible .slidev-layout')
     await expect(slide.locator('h1')).toBeVisible()
@@ -18,13 +18,13 @@ test('all principal slides render without runtime errors or overflow', async ({p
   expect(errors).toEqual([])
 })
 test('step controls, reset and perceptron react to interaction',async({page})=>{
-  await page.goto('/ia-para-amigos/3')
+  await page.goto('/ia-para-amigos/25')
   const slide=page.locator('.slidev-page:visible')
-  await expect(slide.getByRole('button',{name:'Probabilidade',exact:true})).toHaveAttribute('aria-pressed','true')
+  await expect(slide.getByRole('button',{name:'Uma palavra',exact:true})).toHaveAttribute('aria-pressed','true')
   await slide.getByRole('button',{name:'Próximo passo'}).click()
-  await expect(slide.getByRole('button',{name:'Aprendizado',exact:true})).toHaveAttribute('aria-pressed','true')
+  await expect(slide.getByRole('button',{name:'Estado atualizado',exact:true})).toHaveAttribute('aria-pressed','true')
   await slide.getByRole('button',{name:'Reiniciar',exact:true}).click()
-  await expect(slide.getByRole('button',{name:'Probabilidade',exact:true})).toHaveAttribute('aria-pressed','true')
+  await expect(slide.getByRole('button',{name:'Uma palavra',exact:true})).toHaveAttribute('aria-pressed','true')
   await page.goto('/ia-para-amigos/15')
   await expect(page.locator('.slidev-page:visible .result strong')).toHaveText('Saída = 1')
   await page.getByRole('slider',{name:'Viés',exact:true}).fill('-20')

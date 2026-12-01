@@ -5,7 +5,7 @@ for (const width of [1280, 390]) {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 800 })
     const active = page.locator('.slidev-page:visible .slidev-layout')
     await page.goto('/ia-para-amigos/8')
-    await expect(active.getByText(/6\.230\/6\.231.*6\.230\/6\.230/)).toBeVisible()
+    await expect(active.getByText(/3\.392\/3\.392 nesta edição/)).toBeVisible()
     const video = active.locator('video')
     const poster = await video.getAttribute('poster')
     const media = await video.getAttribute('src')
