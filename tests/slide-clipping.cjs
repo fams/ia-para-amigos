@@ -14,7 +14,27 @@ await Promise.all(widths.map(async ([width,height])=>{const p=await b.newPage({v
 await p.route('**/*',async r=>{let u=new URL(r.request().url());if(u.origin!=='https://deck-test.invalid')return r.abort();let rel=decodeURIComponent(u.pathname.slice(new URL(base).pathname.length));let f=path.resolve(root,rel||'index.html');if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,'index.html');if(fs.existsSync(f)&&fs.statSync(f).isFile())await r.fulfill({path:f});else if(r.request().isNavigationRequest())await r.fulfill({path:path.join(root,'index.html')});else await r.fulfill({status:404,body:'not found'});});
 for(let n=1;n<=55;n++){await p.goto(base+(n===1?'':n),{waitUntil:'domcontentloaded'});const loc=p.locator('.slidev-page-'+n+' .slidev-layout').first();await loc.waitFor();await loc.locator('h1').first().waitFor();await p.evaluate(()=>document.fonts.ready);const d=await loc.evaluate(scan);results.push({width,n,state:'initial',...d});const sequence={7:['Ver tudo'],27:['2 · Consulta, chave e valor'],40:['Abrir os dois avisos','Citar aviso C'],43:['Sem permissão'],46:['1 · Descobrir ferramentas','2 · Chamar consulta'],47:['ID válido'],49:['Fonte indisponível'],52:['Quadro fora do ar']}[n]||[];
 for(const name of sequence)await loc.getByRole('button',{name,exact:true}).click();
+if(n===40){
+  if(await loc.locator('.rag-context').count())throw Error('Horizonte entrou no contexto de Aurora');
+  await loc.getByRole('button',{name:'Citar aviso B',exact:true}).click();
+  if(!/20h.*Aurora/.test(await loc.locator('.rag-context').innerText()))throw Error('O aviso aprovado não entrou no contexto');
+}
+if(n===45||n===46){
+  if(await loc.locator('.mcp-host').getByText('Cliente MCP',{exact:true}).count()!==1)throw Error('Cliente MCP fora do host');
+}
+if(n===46){
+  const output=loc.locator('[data-catalog-output]');
+  if(!/19h/.test(await output.innerText()))throw Error('A consulta Aurora não retornou a agenda');
+  await loc.locator('select').selectOption({label:'Sem correspondência'});
+  await loc.getByRole('button',{name:'2 · Chamar consulta',exact:true}).click();
+  if(!/Nenhuma ocorrência/.test(await output.innerText()))throw Error('O catálogo vazio devolveu dados');
+  results.push({width,n,state:'empty',...await loc.evaluate(scan)});
+}
 const next=loc.getByRole('button',{name:'Próximo passo',exact:true});if(n>=35)for(let i=0;i<6&&await next.count();i++)await next.click();
+if(n===44){
+  if(await loc.locator('.skill-sheet li').count()!==3||await loc.locator('.skill-cases p').count()!==2)throw Error('A skill não foi reaplicada aos dois avisos');
+}
+if(n===42&&await loc.locator('.tool-trip .current').innerText()!=='Contexto do modelo')throw Error('O retorno não foi destacado no contexto');
 if(sequence.length)results.push({width,n,state:'interaction',...await loc.evaluate(scan)});
 if(n===16){const frame=p.frameLocator('.slidev-page-16 iframe');const foot=frame.locator('footer');await foot.waitFor();const vertical=await foot.evaluate(e=>Math.round(e.getBoundingClientRect().bottom-innerHeight));if(vertical>2)results.push({width,n,state:'flappy',bad:[['footer',vertical]]});}
 const chk=loc.getByRole('button',{name:'Conferir resposta',exact:true});if(await chk.count()){await chk.evaluate(e=>e.click());results.push({width,n,state:'answer',...await loc.evaluate(scan)});} }

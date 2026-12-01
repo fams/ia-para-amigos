@@ -7,6 +7,7 @@ const props = defineProps({ id:{type:String,required:true} })
 const scene = computed(()=>scenes[props.id])
 const phase=ref(0), answer=ref(false), choice=ref(''), verdict=ref('')
 const catalogPhase=ref(0), catalogSelection=ref('Aurora'), catalog=ref(null), patient=ref(null)
+const mcpStage = computed(() => props.id === 'MCP-02' ? catalogPhase.value : phase.value)
 function reset() {phase.value=0;answer.value=false;choice.value='';verdict.value='';catalogPhase.value=0;catalogSelection.value='Aurora';catalog.value=null;patient.value=null}
 watch(()=>props.id,reset)
 function openStage(){phase.value=Math.min(scene.value.steps.length-1,phase.value+1)}
@@ -59,7 +60,7 @@ const names=['Prever o próximo token','Buscar um aviso (RAG)','Usar ferramenta 
           <g v-show="phase>=1"><path d="M390 105 L335 80 M390 105 L460 130" stroke="#254e86" stroke-width="2" stroke-dasharray="5 5"/><circle cx="390" cy="105" r="8" fill="#254e86"/><text x="404" y="107">?</text></g>
           <text x="75" y="196">Projeção ilustrativa · não é ranking calculado</text>
         </svg>
-        <p v-show="phase>=2" class="output">A consulta recupera dois candidatos: volte ao texto para escolher.</p>
+        <p v-show="phase>=2" class="output">Dois candidatos recuperados: B e C. Abra os avisos para conferir turma, data e fonte.</p>
       </template>
       <template v-else-if="scene.visual==='rag-check'||scene.visual==='conflict'||scene.visual==='tool-source'">
         <div class="cards-visual evidence">
@@ -68,18 +69,49 @@ const names=['Prever o próximo token','Buscar um aviso (RAG)','Usar ferramenta 
         <div v-if="scene.visual==='rag-check'" class="actions state"><button @click="checkRag('B')">Citar aviso B</button><button @click="checkRag('C')">Citar aviso C</button><button @click="checkRag('empty')">Sem fonte aplicável</button></div>
         <div v-else-if="scene.visual==='tool-source'&&phase>=1" class="output">Conector demonstrativo · somente leitura · nenhuma agenda real.</div>
         <p v-if="verdict" class="output" role="status">{{verdict}}</p>
+        <div v-if="scene.visual==='rag-check' && choice==='B'" class="rag-context">
+          <b>Contexto da resposta</b>
+          <span>“{{a.B.value}}” · {{a.B.source}} · {{a.B.group}} · {{a.dateLabel}} · {{a.B.at}}</span>
+        </div>
       </template>
       <template v-else-if="scene.visual==='tool-states'||scene.visual==='end-states'">
         <div class="state-grid"><button v-for="(entry,key) in (scene.visual==='tool-states'?toolStates:endings)" :key="key" :aria-pressed="choice===key" @click="choice=key">{{entry[0]}}</button></div>
         <article v-if="choice" class="card result" role="status"><small>{{scene.visual==='tool-states'?'RETORNO DA FERRAMENTA':'DECISÃO E RASTRO'}}</small><b>{{(scene.visual==='tool-states'?toolStates:endings)[choice][1]}}</b><p v-if="scene.visual==='end-states'">{{endings[choice][2]}}</p></article>
         <p v-else class="output">Escolha um caso. Na demonstração, cada execução começa com a mesma pergunta.</p>
       </template>
-      <template v-else-if="scene.visual==='mcp-run'">
-        <div class="diagram"><span>Host</span><b>⇄</b><span>Cliente MCP</span><b>⇄</b><span>Servidor de teste</span></div>
-        <div class="actions state"><button @click="catalogPhase=1;catalog=null">1 · Descobrir ferramentas</button>
-        <label v-if="catalogPhase>=1">Turma <select v-model="catalogSelection" @change="catalog=null;catalogPhase=1"><option>Aurora</option><option>Sem correspondência</option></select></label>
-        <button v-if="catalogPhase>=1" @click="callCatalog">2 · Chamar consulta</button></div>
-        <article class="card result" v-if="catalogPhase>=1"><small>SIMULAÇÃO LOCAL · SOMENTE LEITURA</small><b>consultar_agenda(turma, ocorrência)</b><p v-if="catalog" data-catalog-output role="status">{{ catalog.records.length ? 'A · Agenda Aurora · 08/12 · '+catalog.records[0].value : 'Nenhuma ocorrência encontrada para esta consulta.' }}</p></article>
+      <template v-else-if="scene.visual==='mcp-arch'||scene.visual==='mcp-run'">
+        <div class="mcp-architecture" :data-stage="mcpStage">
+          <span>Pessoa</span><span aria-hidden="true">→</span>
+          <div class="mcp-host"><b>Host · aplicação de chat</b><span>Cliente MCP</span></div>
+          <div class="mcp-wire"><small>MCP</small><b aria-label="troca nos dois sentidos">⇄</b></div>
+          <b class="mcp-server">Servidor MCP</b><span aria-hidden="true">⇄</span>
+          <span class="mcp-service">Agenda fictícia</span>
+        </div>
+        <template v-if="scene.visual==='mcp-run'">
+          <div class="actions state"><button @click="catalogPhase=1;catalog=null">1 · Descobrir ferramentas</button>
+          <label v-if="catalogPhase>=1">Turma <select v-model="catalogSelection" @change="catalog=null;catalogPhase=1"><option>Aurora</option><option>Sem correspondência</option></select></label>
+          <button v-if="catalogPhase>=1" @click="callCatalog">2 · Chamar consulta</button></div>
+          <p v-if="catalogPhase>=1" class="output">{{catalog ? 'Chamada e retorno' : 'Descoberta no servidor'}} · <b>consultar_agenda(turma, ocorrência)</b></p>
+          <p v-if="catalog" class="output" data-catalog-output role="status">{{ catalog.records.length ? 'A · Agenda Aurora · 08/12 · '+catalog.records[0].value : 'Nenhuma ocorrência encontrada para esta consulta.' }}</p>
+          <small>Simulação local · somente leitura</small>
+        </template>
+        <template v-else>
+          <p v-show="phase>=1" class="output">{{scene.steps[phase]}}</p>
+          <div v-if="phase>=2" class="mini-cards"><span><b>Tools</b> · chamar</span><span><b>Resources</b> · ler por URI</span><span><b>Prompts</b> · escolher modelo</span></div>
+        </template>
+      </template>
+      <template v-else-if="scene.visual==='skill'">
+        <div class="skill-example">
+          <div class="skill-sheet">
+            <b>Skill · conferir um aviso</b>
+            <ol><li>Confirme a turma.</li><li>Confira a data da aula.</li><li>Identifique a fonte e diga o que falta.</li></ol>
+          </div>
+          <div class="skill-cases">
+            <p v-if="phase===0">Aplique a mesma ficha a cada aviso.</p>
+            <p v-if="phase>=1"><b>Aviso B · Aurora</b><br>{{a.B.value}}. Vale para esta turma e data.</p>
+            <p v-if="phase>=2"><b>Aviso C · Horizonte</b><br>{{a.C.value}}. O aviso se refere a outra turma.</p>
+          </div>
+        </div>
       </template>
       <template v-else-if="scene.visual==='workshop'">
         <div class="diagram"><span>Cliente MCP</span><b>⇄</b><span>Servidor MCP</span><b>→ GET →</b><span>REST fictícia</span></div>
@@ -87,12 +119,13 @@ const names=['Prever o próximo token','Buscar um aviso (RAG)','Usar ferramenta 
         <p v-if="patient" class="output" role="status">{{patient.status}} · {{patient.state==='ok'?'data_retorno: 15/12/2026 (sintético)':patient.state==='empty'?'registro fictício não encontrado':'leitura negada'}}</p>
         <p v-else class="output">Ensaio no slide. Abra a oficina para montar e executar localmente.</p>
       </template>
-      <template v-else-if="scene.visual==='mcp-arch'||scene.visual==='flow'||scene.visual==='harness'">
-        <div class="diagram" v-if="scene.visual==='mcp-arch'"><span>Pessoa</span><b>→</b><span>Host · contém o cliente MCP</span><b>⇄</b><span>Servidor MCP</span><b>⇄</b><span>Agenda</span></div>
-        <div class="diagram fluxo" v-else-if="scene.visual==='flow'"><span :class="{current:phase===0}">Modelo propõe</span><b>→</b><span :class="{current:phase===1}">Aplicação valida</span><b>→</b><span :class="{current:phase===2}">Ferramenta executa</span><b>↩</b><span :class="{current:phase===3}">Resultado no contexto</span></div>
+      <template v-else-if="scene.visual==='flow'||scene.visual==='harness'">
+        <div v-if="scene.visual==='flow'" class="tool-trip">
+          <div><small>IDA · PEDIDO</small><span :class="{current:phase===0}">Modelo propõe</span><b aria-hidden="true">→</b><span :class="{current:phase===1}">App autoriza e consulta</span><b aria-hidden="true">→</b><span :class="{current:phase===2}">Agenda</span></div>
+          <div><small>VOLTA · RESULTADO</small><span :class="{current:phase===3}">Contexto do modelo</span><b aria-hidden="true">←</b><span>Aplicação</span><b aria-hidden="true">←</b><span :class="{current:phase===2}">Registro da agenda</span></div>
+        </div>
         <div class="nested" v-else><small>HARNESS · LOOP DE AÇÃO</small><div class="diagram"><span>Decidir</span><b>→</b><span>Validar e executar</span><b>↩</b><span>Observar</span></div><div v-if="phase>=1" class="inner"><small>MODELO · LOOP DE TOKEN</small><span> Prever → anexar → repetir</span></div></div>
-        <p v-show="phase>=1" class="output">{{scene.steps[phase]}}</p>
-        <div v-if="scene.visual==='mcp-arch'&&phase>=2" class="mini-cards"><span><b>Tools</b> · chamar</span><span><b>Resources</b> · ler por URI</span><span><b>Prompts</b> · escolher modelo</span></div>
+        <p v-show="scene.visual==='flow'||phase>=1" class="output">{{scene.steps[phase]}}</p>
       </template>
       <template v-else-if="scene.visual==='compare'">
         <div class="actions state"><button @click="choice='normal'" :aria-pressed="choice==='normal'">Caso simples</button><button @click="choice='missing'" :aria-pressed="choice==='missing'">Fonte indisponível</button></div>
@@ -123,6 +156,28 @@ const names=['Prever o próximo token','Buscar um aviso (RAG)','Usar ferramenta 
     </footer>
   </section>
 </template>
+
+<style scoped>
+.rag-context{display:grid;grid-template-columns:max-content 1fr;gap:10px;align-items:center;padding:7px 10px;border-left:3px solid #08765a;background:#e5f5ef;font-size:14px}
+.tool-trip{display:grid;gap:10px}
+.tool-trip>div{display:grid;grid-template-columns:105px 1fr 19px 1.25fr 19px 1fr;gap:6px;align-items:center;text-align:center}
+.tool-trip small{font-size:11px;font-weight:800;color:#415c74;text-align:left}
+.tool-trip span{border:1px solid #aebdcb;border-radius:6px;padding:7px 5px;background:white;font-size:15px}
+.tool-trip .current{color:#14523f;border-color:#08765a;background:#e5f5ef;font-weight:700}
+.skill-example{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:18px}
+.skill-sheet{border-left:4px solid #08765a;padding:12px 14px;background:#edf5ef;font-size:16px}
+.skill-sheet ol{padding-left:22px;margin:6px 0 0}
+.skill-cases{font-size:15px}
+.skill-cases p{margin:0;padding:8px 0}
+.skill-cases p+p{border-top:1px solid #aebdcb}
+.mcp-architecture{display:flex;gap:9px;align-items:center;justify-content:center;font-size:15px}
+.mcp-host{display:grid;gap:4px;padding:6px 9px;border:2px solid #6a8191;border-radius:7px;text-align:center}
+.mcp-host span,.mcp-server,.mcp-service{padding:5px 8px;border:1px solid #aebdcb;border-radius:5px;background:#fff}
+.mcp-wire{display:grid;justify-items:center;min-width:48px;line-height:1}
+.mcp-wire b{font-size:26px}
+.mcp-architecture[data-stage="1"] :is(.mcp-wire,.mcp-server),
+.mcp-architecture[data-stage="2"] :is(.mcp-wire,.mcp-server,.mcp-service){color:#14523f;background:#e5f5ef}
+</style>
 
 <style scoped>
 .curso{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;height:100%;color:#202f41;font-family:inherit}.curso header p{margin:3px 0 0;font-size:17px;color:#3f5265;line-height:1.22}.curso h1{margin:4px 0 0;font-size:35px;line-height:1.09;letter-spacing:-.6px}.code{font-size:12px;color:#086d53;font-weight:800;letter-spacing:1.3px}.demo{border:1px solid #aebccc;background:#f7f9fb;border-radius:10px;padding:12px;display:flex;flex-direction:column;justify-content:center;gap:8px;min-height:0}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.curso button,.curso select{border:1px solid #8396ab;border-radius:5px;background:#fff;color:#20354b;padding:5px 10px;font-size:14px;font-weight:650;cursor:pointer;line-height:1.22}.curso button:hover,.curso button:focus-visible,.curso button[aria-pressed=true]{color:white;background:#245b6b;border-color:#245b6b}.curso button:focus-visible,.curso select:focus-visible{outline:3px solid #e0a743;outline-offset:2px}.curso footer{display:grid;gap:5px}.check{margin:0;padding:7px 10px;border-left:3px solid #956b20;color:#614818;background:#fff7e2;font-size:15px;line-height:1.23}.check.answered{color:#13523f;border-color:#08765a;background:#e5f5ef}.refs{font-size:12px;color:#4c6075;display:flex;justify-content:space-between;align-items:end;gap:12px;white-space:normal}.refs a{color:#145368;text-decoration:underline}.cards-visual{display:flex;align-items:stretch;gap:10px;justify-content:center}.card{min-width:0;flex:1;background:white;padding:12px;border:1px solid #b2c0ce;border-radius:7px;font-size:15px;line-height:1.25;box-shadow:0 2px 0 #dce4ea}.card small,.nested small{display:block;font-size:11px;font-weight:800;color:#415c74;letter-spacing:.5px;margin-bottom:6px}.card p{margin:4px 0}.card b{display:block;font-size:17px}.card.good{border-top:4px solid #08765a}.card.bad{border-top:4px solid #a34632}.card.report{border-left:6px solid #2e5f83}.arrow,.diagram b{color:#235971;align-self:center}.card.step:not(.revealed){color:#536d82;border-style:dashed;box-shadow:none}.diagram,.mini-cards{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}.diagram span,.mini-cards span{border:1px solid #aebdcb;border-radius:6px;padding:8px 10px;background:#fff;font-weight:700;font-size:15px}.nested{padding:10px;border:2px dashed #6a8191;border-radius:10px}.nested .inner{margin-top:8px;background:#e0f0ee;border:1px solid #77a597;border-radius:5px;padding:7px 10px;font-size:16px}.nested .inner small{display:inline;margin-right:10px}.output{margin:0;padding:7px 10px;background:#e4eff6;color:#1a4161;border-radius:5px;font-size:15px;line-height:1.25}.state-grid,.quiz{display:flex;gap:8px;flex-wrap:wrap}.state-grid button,.quiz button{flex:1;min-width:110px}.result{flex:none}.chat-demo{display:grid;gap:7px;max-width:710px;width:100%;margin:0 auto}.bar{border-bottom:1px solid #99aaba;font-size:14px;padding-bottom:5px;font-weight:700}.bar small{float:right;font-weight:400}.bubble{border-radius:8px 8px 2px 8px;background:#e4edf6;color:#243b53;padding:6px 10px;font-size:16px;margin-left:auto;max-width:90%;width:max-content}.bubble.reply{background:#e0f2ea;color:#1b5846;margin-left:0;border-radius:8px 8px 8px 2px}.bubble small{display:block;font-size:10px;font-weight:800}.search-map{width:100%;height:min(100%,204px);min-height:124px}.search-map text{fill:#233b50;font-size:15px;font-family:inherit}
