@@ -5,6 +5,12 @@ Ele descreve o que cada slide já contém e o que deve conter nas próximas
 revisões. O roteiro integral e as notas de preservação continuam no arquivo
 canônico `roteiro.md`; este arquivo não o substitui.
 
+> **Nota sobre a contagem.** Este guia usa 55 slides porque essa foi a
+> versão de referência publicada e validada no estado anterior da apresentação.
+> A contagem futura não está garantida: qualquer edição que una, divida ou
+> remova telas deverá renumerar este guia e registrar a diferença. Este arquivo
+> descreve a referência; não fixa a quantidade final nem autoriza publicação.
+
 ## Arco 1 — Por que dá para adivinhar o que vem depois? (slides 1–4)
 
 ### Slide 1 — A pergunta de abertura
