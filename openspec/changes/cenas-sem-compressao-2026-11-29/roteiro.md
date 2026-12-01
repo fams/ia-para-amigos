@@ -168,3 +168,126 @@ Todos os visuais devem reutilizar exatamente esses cartões, com turma, data, ho
 **Revisão crítica.** A maior tentação é trocar compressão por excesso de telas. O critério não é imitar o tamanho do Papo Tech nem estourar uma meta: é dar tempo para o aluno observar um resultado, entender por que aquele resultado mudou e responder à checagem. Se a cena puder ser feita melhor em dois cliques sobre um mesmo desenho, faça dois cliques. Só não esconda uma etapa essencial numa legenda. Outra armadilha é fazer o catálogo de slides parecer um workshop pronto: até a oficina passar por ensaio com os três retornos previstos, descrevê-la como roteiro.
 
 Referências já usadas na preparação: Papo Tech (diagramas de pipeline, RAG/MCP e harness); Stanford CS224G, aulas 5–6 (contexto e execução de ferramentas); Stanford CS329T (integração MCP); Vaswani et al. (Figura 1 histórica); caso sintético da agenda e mapa visual de 29/11. Os desenhos da nova edição podem ser autorais: crédito para figuras reaproveitadas, posições ilustrativas rotuladas e nenhuma dependência de material privado do Papo Tech no Pages público.
+
+
+## IX. Notas didáticas incrementais — revisão sem compressão
+
+Estas notas acrescentam orientação editorial sem substituir, resumir ou remover
+qualquer cena, fala, interação ou recurso já descrito acima.
+
+### Títulos narrativos dos arcos e passagens
+
+1–4 — **Por que dá para adivinhar o que vem depois?**  
+Passagem: “Se o começo muda as chances do que vem depois, podemos medir essa dependência?”
+
+5–13 — **A língua tem regularidades que a gente consegue medir**  
+Passagem: “Agora que medimos padrões em letras e sequências, podemos perguntar como uma rede aprende a ajustar seus próprios pesos.”
+
+14–23 — **De escolher pesos a aprender com o erro**  
+Passagem: “Até aqui, a rede olhava uma imagem e escolhia um dígito. Agora ela vai olhar o que já foi escrito e prever o próximo pedaço de texto.”
+
+24–31 — **Do contexto ao texto novo**  
+Passagem: “Prever o próximo token produz uma continuação plausível; ainda precisamos separar plausibilidade de conhecimento sobre um fato novo.”
+
+32–36 — **O que o treino ensina e o que o chat ainda não sabe**  
+Passagem: “O modelo aprendeu a responder; de onde virá o dado da tarefa de hoje?”
+
+37–40 — **A resposta está num documento. Como encontrá-la?**  
+Passagem: “Encontrar um trecho ajuda, mas o resultado só é confiável quando voltamos ao texto, à data e à fonte.”
+
+41–47 — **E se a informação estiver em outro sistema?**  
+Passagem: “Quando a fonte não está num documento, precisamos distinguir uma ferramenta, o protocolo de conexão e o agente que decide o próximo passo.”
+
+48–52 — **Quando o próximo passo não está escrito**  
+Passagem: “Com várias fontes e decisões possíveis, o sistema precisa de estado, limites e uma regra clara para parar.”
+
+53–55 — **Que trabalho vale delegar?**  
+Passagem: “A escolha final não é usar mais tecnologia; é definir uma tarefa verificável, com fonte, permissão e revisão humana.”
+
+### Transições de alto impacto
+
+#### 4 → 5 — por que voltar no tempo
+
+Explicitar que a volta à história isola uma pergunta, em vez de abrir uma
+digressão:
+
+> O começo muda as chances do que vem depois. Podemos medir isso?
+
+A cena seguinte apresenta Markov como uma maneira de estudar dependência numa
+escala menor: uma letra ou uma pequena sequência pode alterar a próxima escolha.
+A disputa histórica permanece como contexto, sem dominar a narrativa.
+
+#### 23 → 24 — de imagem para texto
+
+Usar a ponte:
+
+> Até aqui, a rede olhava uma imagem e escolhia um dígito. Agora ela vai olhar
+> o que já foi escrito e prever o próximo pedaço de texto.
+
+#### 31 → 32 → 35 — treino e conhecimento novo
+
+Ligar o que o treino ensina ao caso Aurora:
+
+> O treino ensina regularidades gerais. Mas o chat ainda pode não saber um fato
+> novo, local ou atualizado.
+
+O caso Aurora deve introduzir essa limitação antes de RAG, ferramentas e agentes.
+
+### Diferenciação visual entre mecanismos
+
+Preservar Aurora e suas interações, mas separar visualmente:
+
+- **RAG:** mapa de trechos e documentos; pergunta, candidatos, trechos recuperados e conferência de data e fonte.
+- **Tool:** ida e volta estruturada; proposta de chamada, validação de permissão, execução e retorno como contexto.
+- **MCP:** fronteira entre host, cliente e servidor; distinguir tools, resources e prompts, sem sugerir que o servidor controla o agente.
+- **Agente:** loop de objetivo, proposta, verificação, ação, novo contexto e próxima decisão, com estado, orçamento, parada e revisão humana.
+
+Não misturar o mapa de RAG, o fluxo da ferramenta, a fronteira do MCP e o
+loop do agente. Eles respondem a perguntas diferentes.
+
+### Slide 27 — referência histórica
+
+Manter a figura histórica de Vaswani como referência, mas propor uma
+representação simplificada e maior para ensinar o encadeamento essencial
+encoder–decoder. Preservar a figura original e separar sua função histórica do
+desenho causal posterior com Q/K/V. Não transformar a figura em dissecação
+técnica completa.
+
+### Slide 39 — protótipo de embeddings
+
+A demo 3D entregue separadamente é uma proposta isolada, não uma publicação
+automática no deck. Pode mostrar pontos fixos do acervo Aurora, uma consulta
+movendo-se no espaço e duas consultas em português, por exemplo:
+
+- “Que horas é a aula da Aurora?”
+- “Qual turma teve a aula cancelada?”
+
+Destacar até dois vizinhos com rótulos claros. Usar eixos semânticos escolhidos
+apenas para explicar e exibir:
+
+> Eixos escolhidos para explicar; um embedding real usa muitas dimensões sem
+> rótulos.
+
+Não exibir scores falsos nem apresentar a projeção como medição real. A
+verificação da evidência continua no slide seguinte. A demo deve funcionar em
+tela pequena e não depender de download de modelo em sala.
+
+### Critérios de preservação e aceite
+
+- Preservar todas as cenas, falas, exemplos, controles e interações existentes.
+- Preservar o caso Aurora como fio condutor.
+- Não reintroduzir Monte Carlo.
+- Não trocar o corpus de Brás Cubas no vídeo ou na explicação de Markov.
+- Não substituir texto aprovado por uma versão condensada.
+- Não publicar esta proposta automaticamente no Pages.
+- Manter notas privadas fora do build público.
+- Registrar, em futuras edições, cada mudança intencional comparando títulos,
+  texto, imagens e interações com o snapshot publicado.
+- Validar imagens por decodificação e carregamento no navegador, não apenas por
+  HTTP 200.
+- Conferir o SHA do vídeo, manter Flappy, testar notebook e os casos positivos,
+  negativos, erro e permissão negada.
+- Testar desktop e telefone antes de qualquer publicação.
+
+Estas são notas incrementais do roteiro; não autorizam alterações em slides,
+vídeo, preview, produção ou branches além deste arquivo de documentação.
