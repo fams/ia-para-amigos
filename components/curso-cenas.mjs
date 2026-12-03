@@ -2,7 +2,7 @@ export const scenes = Object.fromEntries([
   [
     "USO-01",
     "Abra o chat",
-    "O modelo aprendeu a responder. Mas de onde virá o dado de hoje?",
+    "Volte à pergunta da abertura. O chat sabe responder, mas que fonte falta para confirmar o horário?",
     "chat",
     [
       "Minha turma é Aurora.",
@@ -30,7 +30,7 @@ export const scenes = Object.fromEntries([
   [
     "RAG-01",
     "Um aviso basta. E se houver mil?",
-    "Se a informação é particular ou recente, precisamos trazê-la para o contexto.",
+    "Encontre a informação sobre Aurora. Nos próximos slides, compare o que a busca trouxe com o aviso que você pode citar.",
     "manual",
     [
       "Coleção de avisos",
@@ -86,7 +86,7 @@ export const scenes = Object.fromEntries([
   [
     "TOOL-01",
     "O aviso não é a agenda",
-    "Ler um documento e consultar um sistema atual são ações diferentes.",
+    "O aviso sustenta 20h. Consulte a agenda para descobrir o que ela registra agora.",
     "tool-source",
     [
       "Aviso B: comunicado da coordenação",
@@ -171,7 +171,7 @@ export const scenes = Object.fromEntries([
   [
     "MCP-03",
     "Oficina: consulta a prontuário fictício",
-    "Construa uma consulta somente leitura. Não use prontuários reais.",
+    "Teste se o mesmo padrão conecta outro serviço. Use os três botões com dados fictícios.",
     "workshop",
     [
       "API local de teste: campo por identificador",
@@ -180,12 +180,12 @@ export const scenes = Object.fromEntries([
     ],
     "O conector pode diagnosticar ou gravar no prontuário?",
     "Não. Ele serve um campo sintético autorizado. O guia local separa os três retornos e não oferece operações de escrita.",
-    "Com as ferramentas prontas, quem escolhe o próximo passo?"
+    "Volte à Aurora agora. Depois do slide 55, use o guia para montar a consulta local."
   ],
   [
     "AG-01",
     "O que falta verificar?",
-    "A agenda mostra 19h. O aviso posterior diz 20h. A próxima consulta deve reduzir uma dúvida.",
+    "A agenda mostra 19h. O aviso posterior diz 20h. Em dupla, escolham o que verificar e digam por quê.",
     "conflict",
     [
       "Agenda A → 19h",
@@ -193,7 +193,7 @@ export const scenes = Object.fromEntries([
       "Aviso C → cancelada, mas é Horizonte"
     ],
     "Qual é a próxima verificação útil?",
-    "Conferir se existe aviso mais recente aplicável à mesma turma e ocorrência, sem mudar a agenda.",
+    "Consulte o quadro oficial da Aurora. Se ele falhar, cite 20h como o último horário verificado e encaminhe para revisão.",
     "Compare o mesmo caso em dois modos de execução."
   ],
   [
@@ -255,21 +255,21 @@ export const scenes = Object.fromEntries([
   [
     "PRAT-01",
     "Da necessidade à especificação",
-    "Antes do framework: defina o trabalho, o limite e o que provaria que funcionou.",
+    "Em duplas, uma pessoa conduz o teste e a outra confere a fonte. Troquem de papel na segunda rodada.",
     "spec",
     [
-      "Entrada: turma + ocorrência",
-      "Fontes: agenda e quadro; ler, não escrever",
-      "Aceite: fonte correta, falhas distintas, parada"
+      "Antes de começar, anotem a tarefa, a fonte permitida e quando parar.",
+      "Rodada 1. Usem a fonte disponível e indiquem o trecho que sustenta a resposta.",
+      "Rodada 2. Testem a falha. Registrem o que ainda sabem e quem deve revisar."
     ],
     "Qual teste falharia numa resposta que adivinha?",
     "O caso de fonte indisponível ou errada: o sistema deve indicar a lacuna em vez de dar certeza falsa.",
-    "Leve o mesmo método para três profissões."
+    "No próximo slide, escolham um caso e produzam as duas respostas."
   ],
   [
     "PRAT-02",
     "Três profissões, o mesmo método",
-    "A tarefa muda; verificação humana, limites e rastreabilidade permanecem.",
+    "Escolham um caso. Escrevam as duas respostas e indiquem a fonte, a permissão e a condição de parada.",
     "professions",
     [
       "Medicina · consulte um campo fictício, sem diagnóstico",
@@ -278,12 +278,12 @@ export const scenes = Object.fromEntries([
     ],
     "Qual é o revisor e o limite de cada caso?",
     "Profissional do domínio decide. A demo recupera, compara e apresenta evidência, não decide nem envia.",
-    "Volte à pergunta simples da abertura."
+    "Troquem as respostas com outra dupla. Ela precisa conseguir conferir o que vocês fizeram."
   ],
   [
     "PRAT-03",
     "Escolha o mecanismo antes da ferramenta",
-    "Complete o percurso distinguindo previsão, evidência, ação e decisão.",
+    "Em 6 minutos, outra dupla confere o seu teste. Depois respondam juntos à pergunta da abertura.",
     "quiz",
     [
       "Complete a frase",
@@ -293,6 +293,6 @@ export const scenes = Object.fromEntries([
     ],
     "O que faz o trabalho, e como você confere?",
     "Responda com o mecanismo, a fonte e o limite. MCP é uma forma de conectar, não uma resposta para todos os casos.",
-    "Projeto final: tarefa pequena, evidência, limite e teste que pode falhar."
+    "Aurora de novo. Que evidência nos permitiria dizer que a aula de amanhã mudou de horário?"
   ]
 ].map(([id,title,lead,visual,steps,question,answer,bridge])=>[id,{id,title,lead,visual,steps,question,answer,bridge}]))

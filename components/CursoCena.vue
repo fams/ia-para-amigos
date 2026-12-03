@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
 import { scenes } from './curso-cenas.mjs'
-import { scenario as a, toolStates, endings, catalogLookup, demoPatient } from './curso-cenario.mjs'
+import { scenario as a, toolStates, endings, catalogLookup, demoPatient, practiceCases } from './curso-cenario.mjs'
 
 const props = defineProps({ id:{type:String,required:true} })
 const scene = computed(()=>scenes[props.id])
@@ -32,11 +32,28 @@ const refs = {
  'AG-03':['Exemplo de harness · Addy Osmani, O’Reilly','https://www.oreilly.com/radar/agent-harness-engineering/#what-is-a-harness-really'],
 }
 const names=['Prever o próximo token','Buscar um aviso (RAG)','Usar ferramenta de leitura','Orquestrar e conferir o conflito']
+const practiceBlocks = {
+ 'RAG-01': '6 min · Conferir o aviso',
+ 'TOOL-01': '8 min · Consultar a agenda',
+ 'AG-01': '8 min · Decidir com fontes divergentes',
+ 'PRAT-01': '12 min · Testar em dupla',
+ 'PRAT-03': '6 min · Revisar em dupla',
+}
+const nextChecks = {
+ 'Citar a agenda': 'O registro das 13h mostra 19h, mas o aviso das 14h informa 20h. O conflito continua.',
+ 'Consultar o quadro oficial': 'O quadro oficial está fora do ar. Escrevam uma frase que separe o último horário verificado do status atual.',
+ 'Declarar cancelamento': 'O aviso de cancelamento é de Horizonte. Ainda falta confirmar o status da Aurora.',
+}
+const practiceCase = computed(() => practiceCases[choice.value || 'Medicina'])
+function selectPracticeCase(name) {
+  choice.value = name
+  phase.value = 0
+}
 </script>
 
 <template>
   <section v-if="scene" class="curso" :class="'scene-'+scene.visual" :data-scene-id="scene.id">
-    <header><span class="code">{{ scene.id }}</span><h1>{{ scene.title }}</h1><p>{{ scene.lead }}</p></header>
+    <header><span class="code">{{ scene.id }}</span><span v-if="practiceBlocks[id]" class="practice-time">{{ practiceBlocks[id] }}</span><h1>{{ scene.title }}</h1><p>{{ scene.lead }}</p></header>
     <div class="demo" :data-visual="scene.visual">
       <template v-if="scene.visual==='chat'||scene.visual==='oneshot'">
         <div class="chat-demo"><div class="bar">● &nbsp; Conversa de demonstração <small>{{ a.asOf }}</small></div>
@@ -67,7 +84,11 @@ const names=['Prever o próximo token','Buscar um aviso (RAG)','Usar ferramenta 
           <article v-for="(item,i) in (scene.visual==='rag-check'?[a.B,a.C]:scene.visual==='conflict'?[a.A,a.B,a.C]:[a.B,a.A])" :key="item.id" v-show="i===0||i<=phase" class="card" :class="item.group==='Horizonte'?'bad':'good'"><small>FONTE {{item.id}} · {{item.at}}</small><b>{{item.group}} · 08/12</b><p>{{item.source}}</p><strong>{{item.value}}</strong></article>
         </div>
         <div v-if="scene.visual==='rag-check'" class="actions state"><button @click="checkRag('B')">Citar aviso B</button><button @click="checkRag('C')">Citar aviso C</button><button @click="checkRag('empty')">Sem fonte aplicável</button></div>
+        <div v-else-if="scene.visual==='conflict'&&phase===2" class="actions state">
+          <button v-for="(_, action) in nextChecks" :key="action" :aria-pressed="choice===action" @click="choice=action">{{ action }}</button>
+        </div>
         <div v-else-if="scene.visual==='tool-source'&&phase>=1" class="output">Conector demonstrativo · somente leitura · nenhuma agenda real.</div>
+        <p v-if="scene.visual==='conflict'&&choice" class="output" role="status">{{nextChecks[choice]}}</p>
         <p v-if="verdict" class="output" role="status">{{verdict}}</p>
         <div v-if="scene.visual==='rag-check' && choice==='B'" class="rag-context">
           <b>Contexto da resposta</b>
@@ -136,11 +157,30 @@ const names=['Prever o próximo token','Buscar um aviso (RAG)','Usar ferramenta 
         <p v-else class="output">Use o mesmo ponto de partida para os dois: fontes A e B, nenhuma escrita e até três consultas.</p>
       </template>
       <template v-else-if="scene.visual==='professions'">
-        <div class="cards-visual pro-cards">
-          <article v-for="(s,i) in scene.steps" :key="s" class="card"><span class="glyph" aria-hidden="true">{{['✚','§','↔'][i]}}</span><b>{{s}}</b><p v-show="phase>=i">{{['Campo e data, com revisão clínica.','Tribunal, data e passagem que sustenta a tese.','Cláusula e fonte, sem aprovar nem enviar.'][i]}}</p></article>
+        <div class="actions" aria-label="Casos fictícios">
+          <button v-for="(_, name) in practiceCases" :key="name" :aria-pressed="(choice||'Medicina')===name" @click="selectPracticeCase(name)">{{name}}</button>
         </div>
+        <p class="practice-task">{{practiceCase.task}} <span>{{practiceCase.limit}}</span></p>
+        <div class="actions" aria-label="Rodadas">
+          <button :aria-pressed="phase===0" @click="phase=0">1 · Fonte disponível</button>
+          <button :aria-pressed="phase===1" @click="phase=1">2 · Testar a falha</button>
+        </div>
+        <article class="card result" role="status">
+          <small>{{phase===0?practiceCase.source:'RESULTADO DO TESTE DE FALHA'}}</small>
+          <b>{{phase===0?practiceCase.excerpt:practiceCase.failure}}</b>
+        </article>
+      </template>
+      <template v-else-if="scene.visual==='spec'">
+        <ol class="practice-steps">
+          <li v-for="step in scene.steps" :key="step">{{step}}</li>
+        </ol>
       </template>
       <template v-else-if="scene.visual==='quiz'">
+        <ul class="peer-check">
+          <li><b>Evidência</b> · O trecho sustenta a resposta?</li>
+          <li><b>Permissão</b> · A consulta respeitou o limite?</li>
+          <li><b>Parada</b> · A falha foi comunicada à pessoa certa?</li>
+        </ul>
         <div class="quiz"><button v-for="(s,i) in scene.steps" :key="s" @click="choice=String(i)" :aria-pressed="choice===String(i)">{{s}}</button></div>
         <p v-if="choice!==''" class="output" role="status">{{names[Number(choice)]}} · diga qual evidência e limite se aplicam.</p>
         <p v-else class="output">Escolha um cartão. Justifique antes de revelar.</p>
@@ -150,7 +190,7 @@ const names=['Prever o próximo token','Buscar um aviso (RAG)','Usar ferramenta 
       </template>
     </div>
     <footer>
-      <div class="actions"><button v-if="!['rag-check','tool-states','end-states','mcp-run','workshop','compare','quiz'].includes(scene.visual)&&phase<scene.steps.length-1" @click="openStage">Próximo passo</button><button v-if="scene.visual==='rag-check'&&phase===0" @click="openStage">Abrir os dois avisos</button><button @click="answer=!answer" :aria-expanded="answer">{{answer?'Ocultar resposta':'Conferir resposta'}}</button><button @click="reset">Reiniciar</button></div>
+      <div class="actions"><button v-if="scene.visual==='conflict'&&phase===0" @click="phase=2">Abrir as três fontes</button><button v-if="!['conflict','rag-check','tool-states','end-states','mcp-run','workshop','compare','quiz','spec','professions'].includes(scene.visual)&&phase<scene.steps.length-1" @click="openStage">Próximo passo</button><button v-if="scene.visual==='rag-check'&&phase===0" @click="openStage">Abrir os dois avisos</button><button @click="answer=!answer" :aria-expanded="answer">{{answer?'Ocultar resposta':'Conferir resposta'}}</button><button @click="reset">Reiniciar</button></div>
       <p class="check" :class="{answered:answer}" role="status">{{answer?scene.answer:scene.question}}</p>
       <div class="refs"><span>{{scene.bridge}}</span><a v-if="refs[scene.id]" :href="refs[scene.id][1]" target="_blank" rel="noopener noreferrer">{{refs[scene.id][0]}} ↗</a></div>
     </footer>
@@ -158,6 +198,12 @@ const names=['Prever o próximo token','Buscar um aviso (RAG)','Usar ferramenta 
 </template>
 
 <style scoped>
+.practice-time{margin-left:12px;color:#244d63;font-size:14px;font-weight:700}
+.practice-task{margin:0;font-size:18px}
+.practice-task span{display:block;color:#526577;font-size:15px}
+.practice-steps,.peer-check{display:grid;gap:10px;margin:0;padding-left:1.6em}
+.practice-steps{font-size:21px;line-height:1.35}
+.peer-check{gap:4px;margin-bottom:8px;font-size:17px}
 .rag-context{display:grid;grid-template-columns:max-content 1fr;gap:10px;align-items:center;padding:7px 10px;border-left:3px solid #08765a;background:#e5f5ef;font-size:14px}
 .tool-trip{display:grid;gap:10px}
 .tool-trip>div{display:grid;grid-template-columns:105px 1fr 19px 1.25fr 19px 1fr;gap:6px;align-items:center;text-align:center}

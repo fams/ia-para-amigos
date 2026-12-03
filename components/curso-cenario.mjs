@@ -22,6 +22,29 @@ export const endings = {
   C2: ['Cancelamento confirmado', 'Cancelada · cite o aviso C2', 'C2 é posterior, da coordenação, e refere-se à mesma ocorrência da Aurora.'],
   D: ['Quadro fora do ar', 'Último horário: 20h · status não verificado', 'D indica possível atualização e a fonte oficial falhou. Pare e peça revisão, sem alterar a agenda.'],
 }
+export const practiceCases = {
+  Medicina: {
+    task: 'Consulte a data de retorno registrada de DEMO-01. Encaminhe a confirmação à equipe.',
+    source: 'Prontuário fictício · DEMO-01',
+    excerpt: 'Data de retorno registrada: 15/12/2026.',
+    failure: 'A aplicação negou a leitura. O registro não foi consultado.',
+    limit: 'Leitura do campo autorizado.',
+  },
+  Direito: {
+    task: 'Localize o que consta sobre a vigência da decisão fictícia A-17 na região Alfa.',
+    source: 'Cadastro fictício · região Alfa · decisão A-17',
+    excerpt: 'Atualização de 02/12/2026: A-17 substituída por A-23, com vigência a partir de 05/12.',
+    failure: 'A busca devolveu apenas a decisão B-17, da região Beta.',
+    limit: 'Leitura e encaminhamento para revisão jurídica.',
+  },
+  Negócios: {
+    task: 'Compare o prazo previsto para a conta fictícia Ipê com o prazo no cadastro interno.',
+    source: 'Contrato fictício assinado, cláusula 4 · cadastro Ipê',
+    excerpt: 'Cláusula 4: 30 dias. Cadastro interno: 45 dias.',
+    failure: 'O contrato está indisponível. A consulta ao cadastro ainda retorna 45 dias.',
+    limit: 'Consulta e comparação com revisão comercial.',
+  },
+}
 export function demoPatient({id, scope}={}) {
   if (scope !== 'patient:read') return {state:'denied',status:403}
   if (id !== 'DEMO-01') return {state:'empty',status:404}
