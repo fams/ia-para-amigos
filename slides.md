@@ -475,7 +475,7 @@ RL é uma técnica distinta: o modelo produz uma resposta ou sequência de açõ
 
 <div class="phase-duo">
 <div><small>NO TREINO · PESOS PODEM MUDAR</small><h3>Ensinar um modo de agir</h3><div class="phase-flow"><span>SFT: exemplos de ações</span><i>ou</i><span>RL: tentativas com recompensa</span></div><p>Pode aprender quando buscar, ler o que voltou e mudar o próximo passo.</p></div>
-<div><small>EM USO · PESOS FIXOS</small><h3>Informação atual da tarefa</h3><div class="phase-flow"><span>Modelo</span><i>↔</i><span>Aplicação e ferramentas</span></div><p>A aplicação conduz o ciclo, checa permissões e inclui no contexto as respostas de ferramentas e os trechos que o RAG recuperou.</p></div>
+<div><small>EM USO · PESOS FIXOS</small><h3>Informação atual da tarefa</h3><div class="phase-flow"><span>Modelo</span><i>↔</i><span>Aplicação e ferramentas</span></div><p>A aplicação conduz o ciclo, checa permissões e acrescenta ao contexto as respostas de ferramentas e trechos encontrados em documentos.</p></div>
 </div>
 
 <div class="note"><b>É possível montar um agente sem retreinar.</b> Para ler os três artigos, o modelo precisa ter acesso aos arquivos agora. O treino não concede esse acesso.</div>
@@ -510,8 +510,8 @@ Mostre o fio inteiro: pedido → o modelo propõe buscar → a aplicação checa
 
 <!--
 **Fala.** “Aqui está o aviso que o modelo não tinha. Se eu colo apenas o aviso da Aurora, já dá para responder. Se tenho mil avisos, por que mandaria todos?”
-**Faça.** Mostre B como página de demonstração. Entregue o mesmo documento como cartão de texto ao chat. Tenha ao lado uma pilha de avisos. Mostre “20h, conforme B”. Diferencie anexar um documento à mão de recuperar automaticamente trechos antes da geração.
-**Cheque.** A turma aponta o que entrou no contexto e o que não mudou nos pesos. A descoberta é: não procure mais texto; procure o texto certo.
+**Faça.** Comece com o B escolhido à mão. Em seguida acompanhe a busca automática até a resposta “20h, conforme B”. Use a segunda opção para mostrar a variante em que o LLM pede para buscar e a aplicação executa. Só depois abra como o acervo foi preparado.
+**Cheque.** A turma identifica quem executou a busca, o que foi recuperado e o que o LLM recebeu para escrever a resposta.
 -->
 
 ---
@@ -519,7 +519,7 @@ Mostre o fio inteiro: pedido → o modelo propõe buscar → a aplicação checa
 <CursoCena id="RAG-02" />
 
 <!--
-**Fala.** “Se eu corto logo depois de ‘a aula foi remarcada’, perco para quem e para quando. Um bom trecho carrega a informação junto com o contexto que a torna utilizável.”
+**Fala.** “Um chunk é um trecho que a busca consegue devolver separadamente. Primeiro olhe o trecho que conserva a turma e a data. Agora tire o cabeçalho e veja o que se perde.”
 **Faça.** Com papel ou animação, parta a mesma página de duas formas: corte por tamanho que perde o cabeçalho; corte por seção que preserva turma, ocorrência, texto e metadados da fonte. Mostre que sobreposição ou repetição de metadados é outra solução possível, não uma regra universal.
 **Cheque.** Antes de revelar a resposta, peça que alguém aponte qual cartão pode ser citado e qual seria perigoso citar.
 -->

@@ -25,40 +25,42 @@ export const scenes = Object.fromEntries([
     ],
     "O exemplo trouxe alguma informação sobre Aurora?",
     "Não. Ele ensinou o formato; a fonte ainda falta.",
-    "Agora entregue um aviso à mão."
+    "Agora entregue um aviso à mão. Depois acompanhe como a aplicação pode encontrar o mesmo aviso."
   ],
   [
     "RAG-01",
-    "Um aviso basta. E se houver mil?",
-    "Encontre a informação sobre Aurora. Nos próximos slides, compare o que a busca trouxe com o aviso que você pode citar.",
-    "manual",
+    "Como a busca ajuda o modelo a responder?",
+    "Com mil avisos, a aplicação pode buscar o trecho certo e entregá-lo ao modelo de linguagem. Esse fluxo é o RAG.",
+    "rag-flow",
     [
-      "Coleção de avisos",
-      "Escolha manual: aviso B",
-      "Resposta: 20h, segundo o aviso B"
+      "À mão, a pessoa escolhe o aviso B e o cola junto da pergunta.",
+      "A aplicação envia a pergunta ao buscador de avisos.",
+      "A busca devolve o trecho do aviso B e a indicação da fonte.",
+      "A aplicação envia ao LLM a pergunta e o trecho do aviso.",
+      "A aula da Aurora foi remarcada para 20h, segundo o aviso B."
     ],
-    "Anexar manualmente é o mesmo que buscar automaticamente?",
-    "Não. Neste caso foi você quem escolheu o documento. Nenhum peso foi ajustado.",
-    "Para buscar na coleção, primeiro separe os trechos."
+    "Quem busca e o que chega ao modelo de linguagem?",
+    "A aplicação executa a busca. O LLM recebe a pergunta e o trecho com a fonte para gerar a resposta.",
+    "Antes de buscar, como preparamos o acervo para devolver trechos?"
   ],
   [
     "RAG-02",
-    "O corte preserva a informação?",
-    "Um trecho só funciona como evidência se conservar a informação que permite aplicá-lo.",
+    "Como um aviso vira trechos para busca?",
+    "Um chunk é um trecho do documento preparado para ser recuperado separadamente pela busca.",
     "chunks",
     [
       "Aviso B, inteiro",
-      "Corte automático que perde turma e data",
-      "Trecho com turma, data, conteúdo e fonte"
+      "Trecho que preserva turma, data e fonte",
+      "Corte que perde turma e data"
     ],
     "Qual trecho você poderia citar sem completar informação por conta própria?",
-    "O segundo tipo: o trecho que preserva turma, ocorrência e procedência.",
-    "Cada trecho pode ganhar uma representação para busca."
+    "O chunk que preserva turma, data e fonte permite conferir a que aula o horário se aplica.",
+    "Como a aplicação encontra um trecho entre os muitos que preparou?"
   ],
   [
     "RAG-03",
-    "De trechos a pontos. Da pergunta a vizinhos.",
-    "Embeddings de busca comparam pergunta e trechos; posição no desenho é ilustrativa.",
+    "Como a busca encontra os trechos?",
+    "O mesmo modelo de embeddings transforma trechos e pergunta em vetores que podem ser comparados.",
     "map",
     [
       "Trechos B e C no mapa",
@@ -67,12 +69,12 @@ export const scenes = Object.fromEntries([
     ],
     "O ponto mais próximo comprova a resposta?",
     "Não. Proximidade sugere candidatos; não prova pertinência. O embedding do Transformer representa tokens já recebidos; este ajuda a localizar texto ainda ausente.",
-    "Abra os cartões e confira turma, data e origem."
+    "O buscador devolve o texto dos trechos. Abra os cartões para conferir turma, data e origem."
   ],
   [
     "RAG-04",
-    "O ponto vira texto outra vez",
-    "Trechos recuperados só ajudam se sustentarem a resposta.",
+    "Do trecho encontrado à resposta com fonte",
+    "Confira os avisos recuperados e veja o que o modelo de linguagem recebe antes de responder.",
     "rag-check",
     [
       "Recupere B e C",

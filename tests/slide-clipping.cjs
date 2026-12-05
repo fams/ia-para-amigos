@@ -14,10 +14,35 @@ await Promise.all(widths.map(async ([width,height])=>{const p=await b.newPage({v
 await p.route('**/*',async r=>{let u=new URL(r.request().url());if(u.origin!=='https://deck-test.invalid')return r.abort();let rel=decodeURIComponent(u.pathname.slice(new URL(base).pathname.length));let f=path.resolve(root,rel||'index.html');if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,'index.html');if(fs.existsSync(f)&&fs.statSync(f).isFile())await r.fulfill({path:f});else if(r.request().isNavigationRequest())await r.fulfill({path:path.join(root,'index.html')});else await r.fulfill({status:404,body:'not found'});});
 for(let n=1;n<=55;n++){await p.goto(base+(n===1?'':n),{waitUntil:'domcontentloaded'});const loc=p.locator('.slidev-page-'+n+' .slidev-layout').first();await loc.waitFor();await loc.locator('h1').first().waitFor();await p.evaluate(()=>document.fonts.ready);const d=await loc.evaluate(scan);results.push({width,n,state:'initial',...d});const sequence={7:['Ver tudo'],27:['2 · Consulta, chave e valor'],40:['Abrir os dois avisos','Citar aviso C'],43:['Sem permissão'],46:['1 · Descobrir ferramentas','2 · Chamar consulta'],47:['ID válido'],49:['Fonte indisponível'],52:['Quadro fora do ar']}[n]||[];
 for(const name of sequence)await loc.getByRole('button',{name,exact:true}).click();
+if(n===37){
+  const advance=loc.getByRole('button',{name:'Próxima etapa do RAG',exact:true});
+  const output=loc.locator('.rag-run-output');
+  for(const [label,first] of [['Aplicação inicia a busca',/aplicação envia/],['LLM pede a busca',/LLM pede.*aplicação valida/]]){
+    await loc.getByRole('button',{name:label,exact:true}).click();
+    if(!first.test(await output.innerText()))throw Error('Quem inicia a busca não ficou explícito');
+    await advance.click();
+    if(!/trecho do aviso B/.test(await output.innerText()))throw Error('A busca precisa devolver o trecho');
+    await advance.click();
+    if(!/LLM a pergunta e o trecho/.test(await output.innerText()))throw Error('O contexto não chegou ao modelo');
+    await advance.click();
+    if(!/20h, segundo o aviso B/.test(await output.innerText()))throw Error('Faltou resposta com fonte');
+    results.push({width,n,state:label,...await loc.evaluate(scan)});
+  }
+}
+if(n===38){
+  if(await loc.locator('.rag-bad-chunk').count())throw Error('O corte ruim apareceu antes da definição de chunk');
+  await loc.getByRole('button',{name:'Ver o corte incompleto',exact:true}).click();
+  if(!await loc.locator('.rag-bad-chunk').isVisible())throw Error('O exemplo de corte ficou oculto');
+  results.push({width,n,state:'corte incompleto',...await loc.evaluate(scan)});
+}
 if(n===40){
   if(await loc.locator('.rag-context').count())throw Error('Horizonte entrou no contexto de Aurora');
+  if(!/Horizonte.*não dá para confirmar/.test(await loc.locator('.rag-output').innerText()))throw Error('O erro de turma não ficou explícito');
+  await loc.getByRole('button',{name:'Sem fonte aplicável',exact:true}).click();
+  if(await loc.locator('.rag-context').count()||!/Não posso confirmar/.test(await loc.locator('.rag-output').innerText()))throw Error('A falta de fonte precisa ficar como incerteza');
   await loc.getByRole('button',{name:'Citar aviso B',exact:true}).click();
   if(!/20h.*Aurora/.test(await loc.locator('.rag-context').innerText()))throw Error('O aviso aprovado não entrou no contexto');
+  if(!/Resposta do LLM.*20h, segundo o aviso B/.test(await loc.locator('.rag-output').innerText()))throw Error('Faltou separar a resposta da entrada');
 }
 if(n===45||n===46){
   if(await loc.locator('.mcp-host').getByText('Cliente MCP',{exact:true}).count()!==1)throw Error('Cliente MCP fora do host');

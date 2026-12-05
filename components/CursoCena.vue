@@ -11,10 +11,23 @@ const mcpStage = computed(() => props.id === 'MCP-02' ? catalogPhase.value : pha
 function reset() {phase.value=0;answer.value=false;choice.value='';verdict.value='';catalogPhase.value=0;catalogSelection.value='Aurora';catalog.value=null;patient.value=null}
 watch(()=>props.id,reset)
 function openStage(){phase.value=Math.min(scene.value.steps.length-1,phase.value+1)}
+function startRag(mode) {
+  choice.value = mode
+  phase.value = 1
+}
+const ragSteps = computed(() => [
+  ['Acionar a busca', choice.value === 'model' ? 'O LLM pede. A aplicação executa.' : 'A aplicação inicia com a pergunta.'],
+  ['Recuperar o trecho', 'A busca devolve o texto e a fonte.'],
+  ['Enviar ao LLM', 'Entram a pergunta e o trecho.'],
+  ['Responder com fonte', 'O modelo escreve a resposta.'],
+])
+const ragRunMessage = computed(() => choice.value === 'model' && phase.value === 1
+  ? 'O LLM pede para buscar o aviso da Aurora. A aplicação valida a chamada e consulta o acervo.'
+  : scene.value.steps[phase.value])
 function callCatalog(){catalog.value=catalogLookup({group:catalogSelection.value,date:a.occurrence});catalogPhase.value=2;}
 function checkRag(id){
  choice.value=id
- verdict.value=({ B:'B sustenta 20h para Aurora. Seu texto e sua fonte entram no contexto.',C:'C é da turma Horizonte. Não entre com esse trecho como prova sobre Aurora.',empty:'Não encontrei fonte aplicável. Não posso confirmar mudança nem cancelamento.' })[id]
+ verdict.value=({ B:'A aula da Aurora foi remarcada para 20h, segundo o aviso B.', C:'O aviso C é da turma Horizonte. Ainda não dá para confirmar se a aula da Aurora mudou.', empty:'Não encontrei fonte aplicável. Não posso confirmar mudança nem cancelamento.' })[id]
 }
 function runPatient(state){
  choice.value=state;
@@ -60,15 +73,38 @@ function selectPracticeCase(name) {
           <div v-for="(s,i) in scene.steps" v-show="i<=phase" :key="s" class="bubble" :class="{reply:i===2}"><small>{{ i===2?'Chat · resposta ilustrativa':i===1?'Pessoa · contexto ou exemplo':'Pessoa' }}</small>{{s}}</div>
         </div>
       </template>
-      <template v-else-if="scene.visual==='manual'||scene.visual==='chunks'">
+      <template v-else-if="scene.visual==='rag-flow'">
+        <p class="rag-question"><b>{{ a.group }}</b> · {{ a.question }}</p>
+        <div class="actions" aria-label="Quem aciona a busca">
+          <button :aria-pressed="choice==='application'" @click="startRag('application')">Aplicação inicia a busca</button>
+          <button :aria-pressed="choice==='model'" @click="startRag('model')">LLM pede a busca</button>
+        </div>
+        <ol class="rag-steps" aria-label="Etapas da busca com geração">
+          <li v-for="([title,detail], i) in ragSteps" :key="title" :aria-current="phase===i+1?'step':undefined">
+            <b>{{ title }}</b><span>{{ detail }}</span>
+          </li>
+        </ol>
+        <p class="output rag-run-output" role="status">{{ragRunMessage}}</p>
+      </template>
+      <template v-else-if="scene.visual==='chunks'">
         <div class="cards-visual">
-          <article class="card report"><small>{{scene.visual==='manual'?'PILHA DE AVISOS · A, B, C':'AVISO B · INTEIRO'}}</small><b>{{a.B.source}}</b><p>{{a.B.group}} · {{a.dateLabel}} · {{a.B.at}}</p><strong>{{a.B.value}}</strong></article>
-          <span class="arrow">→</span>
-          <article class="card" v-show="phase>=1" :class="{bad:scene.visual==='chunks'}"><small>{{scene.visual==='chunks'?'CORTE RUIM · SEM CABEÇALHO':'AVISO ESCOLHIDO À MÃO'}}</small><b>{{a.B.value}}</b><p>{{scene.visual==='chunks'?'Qual turma? Qual data?':'Coordenação · Aurora · 08/12'}}</p></article>
-          <article class="card good" v-show="phase>=2"><small>{{scene.visual==='chunks'?'CORTE POR SEÇÃO':'TEXTO NO CONTEXTO'}}</small><b>Aurora · 08/12</b><p>{{a.B.value}}. Fonte: {{ a.B.source }}, às {{a.B.at}}.</p></article>
+          <article class="card report">
+            <small>DOCUMENTO</small><b>Aviso B da coordenação</b>
+            <p>{{a.B.group}} · {{a.dateLabel}} · {{a.B.at}}</p><strong>{{a.B.value}}</strong>
+          </article>
+          <span class="arrow" aria-hidden="true">→</span>
+          <article class="card good">
+            <small>CHUNK PRONTO PARA A BUSCA</small><b>{{a.B.group}} · {{a.dateLabel}}</b>
+            <p>{{a.B.value}}.</p><strong>Aviso B da coordenação · {{a.B.at}}</strong>
+          </article>
+        </div>
+        <div v-if="phase>0" class="card bad rag-bad-chunk">
+          <small>SE O CORTE PERDER O CABEÇALHO</small>
+          <p>“Remarcada para 20h.” <b>Qual turma? Qual data?</b></p>
         </div>
       </template>
       <template v-else-if="scene.visual==='map'">
+        <div class="rag-index"><b>Antes da pergunta</b><span>O índice guarda o vetor, o texto e a fonte de cada trecho.</span></div>
         <svg class="search-map" width="650" height="214" viewBox="0 0 650 214" role="img" aria-label="Mapa ilustrativo: pergunta próxima dos avisos B e C; semelhança não comprova pertinência.">
           <rect x="9" y="9" width="632" height="196" rx="10" fill="#f4f7fa" stroke="#a9b8c6"/><path d="M70 174 H590 M70 174 V35" stroke="#889bb0"/>
           <circle cx="335" cy="80" r="10" fill="#086d53"/><text x="351" y="85">B · Aurora, remarcada</text>
@@ -77,23 +113,27 @@ function selectPracticeCase(name) {
           <g v-show="phase>=1"><path d="M390 105 L335 80 M390 105 L460 130" stroke="#254e86" stroke-width="2" stroke-dasharray="5 5"/><circle cx="390" cy="105" r="8" fill="#254e86"/><text x="404" y="107">?</text></g>
           <text x="75" y="196">Projeção ilustrativa · não é ranking calculado</text>
         </svg>
-        <p v-show="phase>=2" class="output">Dois candidatos recuperados: B e C. Abra os avisos para conferir turma, data e fonte.</p>
+        <p v-if="phase>=1" class="output">{{phase===1 ? 'A busca compara o vetor da pergunta com os vetores do índice.' : 'A busca devolve os textos de B e C com suas fontes. Agora confira a turma e a data.'}}</p>
       </template>
       <template v-else-if="scene.visual==='rag-check'||scene.visual==='conflict'||scene.visual==='tool-source'">
         <div class="cards-visual evidence">
           <article v-for="(item,i) in (scene.visual==='rag-check'?[a.B,a.C]:scene.visual==='conflict'?[a.A,a.B,a.C]:[a.B,a.A])" :key="item.id" v-show="i===0||i<=phase" class="card" :class="item.group==='Horizonte'?'bad':'good'"><small>FONTE {{item.id}} · {{item.at}}</small><b>{{item.group}} · 08/12</b><p>{{item.source}}</p><strong>{{item.value}}</strong></article>
         </div>
-        <div v-if="scene.visual==='rag-check'" class="actions state"><button @click="checkRag('B')">Citar aviso B</button><button @click="checkRag('C')">Citar aviso C</button><button @click="checkRag('empty')">Sem fonte aplicável</button></div>
+        <div v-if="scene.visual==='rag-check'&&phase>0" class="actions state">
+          <button :aria-pressed="choice==='B'" @click="checkRag('B')">Citar aviso B</button>
+          <button :aria-pressed="choice==='C'" @click="checkRag('C')">Citar aviso C</button>
+          <button :aria-pressed="choice==='empty'" @click="checkRag('empty')">Sem fonte aplicável</button>
+        </div>
         <div v-else-if="scene.visual==='conflict'&&phase===2" class="actions state">
           <button v-for="(_, action) in nextChecks" :key="action" :aria-pressed="choice===action" @click="choice=action">{{ action }}</button>
         </div>
         <div v-else-if="scene.visual==='tool-source'&&phase>=1" class="output">Conector demonstrativo · somente leitura · nenhuma agenda real.</div>
         <p v-if="scene.visual==='conflict'&&choice" class="output" role="status">{{nextChecks[choice]}}</p>
-        <p v-if="verdict" class="output" role="status">{{verdict}}</p>
         <div v-if="scene.visual==='rag-check' && choice==='B'" class="rag-context">
-          <b>Contexto da resposta</b>
-          <span>“{{a.B.value}}” · {{a.B.source}} · {{a.B.group}} · {{a.dateLabel}} · {{a.B.at}}</span>
+          <b>Entrada do LLM</b>
+          <span>{{a.question}} + “{{a.B.value}}” · {{a.B.group}} · {{a.dateLabel}} · aviso B</span>
         </div>
+        <p v-if="verdict" class="output rag-output" role="status"><b v-if="choice!=='C'">Resposta do LLM · </b>{{verdict}}</p>
       </template>
       <template v-else-if="scene.visual==='tool-states'||scene.visual==='end-states'">
         <div class="state-grid"><button v-for="(entry,key) in (scene.visual==='tool-states'?toolStates:endings)" :key="key" :aria-pressed="choice===key" @click="choice=key">{{entry[0]}}</button></div>
@@ -190,7 +230,15 @@ function selectPracticeCase(name) {
       </template>
     </div>
     <footer>
-      <div class="actions"><button v-if="scene.visual==='conflict'&&phase===0" @click="phase=2">Abrir as três fontes</button><button v-if="!['conflict','rag-check','tool-states','end-states','mcp-run','workshop','compare','quiz','spec','professions'].includes(scene.visual)&&phase<scene.steps.length-1" @click="openStage">Próximo passo</button><button v-if="scene.visual==='rag-check'&&phase===0" @click="openStage">Abrir os dois avisos</button><button @click="answer=!answer" :aria-expanded="answer">{{answer?'Ocultar resposta':'Conferir resposta'}}</button><button @click="reset">Reiniciar</button></div>
+      <div class="actions">
+        <button v-if="scene.visual==='conflict'&&phase===0" @click="phase=2">Abrir as três fontes</button>
+        <button v-if="scene.visual==='rag-flow'&&phase>0&&phase<scene.steps.length-1" @click="openStage">Próxima etapa do RAG</button>
+        <button v-if="scene.visual==='chunks'&&phase===0" @click="phase=2">Ver o corte incompleto</button>
+        <button v-if="!['conflict','rag-flow','chunks','rag-check','tool-states','end-states','mcp-run','workshop','compare','quiz','spec','professions'].includes(scene.visual)&&phase<scene.steps.length-1" @click="openStage">Próximo passo</button>
+        <button v-if="scene.visual==='rag-check'&&phase===0" @click="openStage">Abrir os dois avisos</button>
+        <button @click="answer=!answer" :aria-expanded="answer">{{answer?'Ocultar resposta':'Conferir resposta'}}</button>
+        <button @click="reset">Reiniciar</button>
+      </div>
       <p class="check" :class="{answered:answer}" role="status">{{answer?scene.answer:scene.question}}</p>
       <div class="refs"><span>{{scene.bridge}}</span><a v-if="refs[scene.id]" :href="refs[scene.id][1]" target="_blank" rel="noopener noreferrer">{{refs[scene.id][0]}} ↗</a></div>
     </footer>
@@ -205,6 +253,17 @@ function selectPracticeCase(name) {
 .practice-steps{font-size:21px;line-height:1.35}
 .peer-check{gap:4px;margin-bottom:8px;font-size:17px}
 .rag-context{display:grid;grid-template-columns:max-content 1fr;gap:10px;align-items:center;padding:7px 10px;border-left:3px solid #08765a;background:#e5f5ef;font-size:14px}
+.rag-question{margin:0;font-size:18px}
+.rag-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
+.rag-steps li{position:relative;padding:10px;border:1px solid #aebdcb;border-radius:6px;background:#fff;font-size:14px;line-height:1.25}
+.rag-steps li+li::before{content:'→';position:absolute;left:-12px;top:13px;color:#31596e}
+.rag-steps b,.rag-steps span{display:block}
+.rag-steps b{font-size:16px;margin-bottom:4px}
+.rag-steps li[aria-current=step]{border-color:#08765a;background:#e5f5ef}
+.rag-bad-chunk{flex:none}
+.rag-bad-chunk p b{display:inline;font-size:15px}
+.rag-index{display:flex;justify-content:center;gap:10px;font-size:15px}
+.scene-map .search-map{max-height:174px}
 .tool-trip{display:grid;gap:10px}
 .tool-trip>div{display:grid;grid-template-columns:105px 1fr 19px 1.25fr 19px 1fr;gap:6px;align-items:center;text-align:center}
 .tool-trip small{font-size:11px;font-weight:800;color:#415c74;text-align:left}
