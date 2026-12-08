@@ -1,0 +1,22 @@
+name: Solicitar prévia no Pages
+run-name: '${{ contains(github.event.head_commit.message, ''#publish'') && ''Solicitação #publish'' || ''Push sem publicação'' }}'
+
+on:
+  push:
+    branches-ignore: [main]
+
+permissions: {}
+
+jobs:
+  verificar:
+    if: ${{ !github.event.deleted && contains(github.event.head_commit.message, '#publish') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Conferir marcador no commit do push
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          if ! printf '%s\n' "$MESSAGE" | grep -Eq '(^|[[:space:]])#publish([[:space:]]|$)'; then
+            exit 1
+          fi
