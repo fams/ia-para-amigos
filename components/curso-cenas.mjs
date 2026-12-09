@@ -182,7 +182,7 @@ export const scenes = Object.fromEntries([
     ],
     "O conector pode diagnosticar ou gravar no prontuário?",
     "Não. Ele serve um campo sintético autorizado. O guia local separa os três retornos e não oferece operações de escrita.",
-    "Volte à Aurora agora. Depois do slide 55, use o guia para montar a consulta local."
+    "Volte à Aurora agora. Depois da oficina de agentes, use o guia para montar a consulta local."
   ],
   [
     "AG-01",
@@ -210,7 +210,21 @@ export const scenes = Object.fromEntries([
     ],
     "O workflow deve perder para o agente parecer melhor?",
     "Não. Ambos devem acertar o caso simples; o fluxo fixo pode ter condições e ser preferível quando é suficiente.",
-    "Abra o programa que controla a execução."
+    "Vamos projetar o agente que investiga esse conflito."
+  ],
+  [
+    "AG-06",
+    "Especifique o agente antes de programar",
+    "Tarefa da Aurora. Descobrir o horário indicado pelas fontes e sinalizar o que ficou sem confirmação.",
+    "spec",
+    [
+      "Entrada · turma e data da aula.",
+      "Ferramentas · consultar agenda e quadro oficial, em modo de leitura.",
+      "Saída · resposta, fonte e condição de parada. Até duas consultas."
+    ],
+    "Qual lacuna exige revisão humana?",
+    "Se a agenda divergir do aviso e o quadro não puder confirmar, a coordenação recebe a pendência.",
+    "Vamos ver como o programa garante esses limites durante a execução."
   ],
   [
     "AG-03",
@@ -224,7 +238,35 @@ export const scenes = Object.fromEntries([
     ],
     "Quem pode barrar uma chamada?",
     "O harness, camada de software ao redor do modelo. Ele aplica as regras de execução e registra o resultado.",
-    "Nem tudo que aconteceu deve virar memória permanente."
+    "Siga o programa completo no próximo slide, da primeira consulta à decisão."
+  ],
+  [
+    "AG-07",
+    "Execute o agente, passo a passo",
+    "Preveja a decisão antes de avançar. Depois troque o resultado e veja se o agente toma outro caminho.",
+    "agent-run",
+    [
+      "Proposta da ação",
+      "Validação e retorno da ferramenta",
+      "Nova consulta ou resposta"
+    ],
+    "Quando o agente faz uma segunda consulta?",
+    "Quando a agenda diverge do aviso B. Se as fontes já indicam o mesmo horário, uma consulta basta neste exercício.",
+    "Agora deixe o objetivo igual e mude a permissão ou o orçamento."
+  ],
+  [
+    "AG-08",
+    "O agente pede. A aplicação pode barrar.",
+    "A primeira consulta devolve a agenda. Teste dois motivos pelos quais a segunda pode ser bloqueada.",
+    "agent-limits",
+    [
+      "Proposta de ler o quadro oficial",
+      "Bloqueio antes da execução",
+      "Resposta com a pendência e o revisor"
+    ],
+    "Uma consulta bloqueada conta como executada?",
+    "O rastro registra a proposta e o motivo do bloqueio. A ferramenta ficou sem execução.",
+    "O rastro da execução também ajuda a decidir o que guardar."
   ],
   [
     "AG-04",
@@ -252,21 +294,49 @@ export const scenes = Object.fromEntries([
     ],
     "Se o quadro oficial estiver fora do ar, a aula está mantida?",
     "Não sabemos. 20h é o último horário verificado, não confirmação do status atual.",
-    "Transforme o teste em especificação."
+    "Transforme essas saídas esperadas em testes repetíveis."
+  ],
+  [
+    "AG-09",
+    "Escreva o teste antes de mudar a regra",
+    "Dê ao agente a mesma tarefa e altere apenas o que uma fonte retorna ou o que ele tem permissão para fazer.",
+    "spec",
+    [
+      "Quadro confirma B → responda 20h e cite B.",
+      "Quadro cancela a Aurora → cite C2 e pare.",
+      "Fonte indisponível, leitura negada ou limite atingido → registre a lacuna e peça revisão."
+    ],
+    "O que você verifica além da resposta?",
+    "A fonte citada, o motivo de parada e as consultas que realmente foram executadas.",
+    "Agora vamos preencher uma execução exemplar, antes de abrir o laboratório."
   ],
   [
     "PRAT-01",
-    "Da necessidade à especificação",
-    "Em duplas, uma pessoa conduz o teste e a outra confere a fonte. Troquem de papel na segunda rodada.",
+    "Uma entrega completa para a Aurora",
+    "Use esta ficha como modelo para as duas rodadas da oficina.",
     "spec",
     [
-      "Antes de começar, anotem a tarefa, a fonte permitida e quando parar.",
-      "Rodada 1. Usem a fonte disponível e indiquem o trecho que sustenta a resposta.",
-      "Rodada 2. Testem a falha. Registrem o que ainda sabem e quem deve revisar."
+      "Entrada · Aurora, 08/12. A agenda A diz 19h. O aviso B diz 20h.",
+      "Ação permitida · ler o quadro oficial para resolver a divergência. O quadro ficou fora do ar.",
+      "Entrega · “O aviso B indica 20h. O horário atual segue sem confirmação.” Encaminhe à coordenação."
     ],
-    "Qual teste falharia numa resposta que adivinha?",
-    "O caso de fonte indisponível ou errada: o sistema deve indicar a lacuna em vez de dar certeza falsa.",
-    "No próximo slide, escolham um caso e produzam as duas respostas."
+    "O que a outra dupla precisa conseguir conferir?",
+    "Que B é da Aurora naquela data, que a consulta respeitou a permissão e que a pendência foi encaminhada.",
+    "Abra o notebook para reproduzir a ficha e alterar uma regra."
+  ],
+  [
+    "PRAT-04",
+    "Oficina Jupyter · rode, mude, teste",
+    "O notebook usa dados fictícios, Python padrão e uma política local no lugar do modelo.",
+    "spec",
+    [
+      "Rode a Aurora com o quadro disponível. Leia o rastro de uma ação por vez.",
+      "Troque o quadro para indisponível. Preveja a resposta antes de rodar.",
+      "Mude a quantidade de consultas permitidas e rode os testes de evidência e parada."
+    ],
+    "Que parte do código um LLM poderia substituir?",
+    "A proposta da próxima ação. A aplicação continua verificando acesso, orçamento e resultados.",
+    "Escolha um caso para aplicar a mesma estrutura fora da agenda."
   ],
   [
     "PRAT-02",
@@ -280,12 +350,26 @@ export const scenes = Object.fromEntries([
     ],
     "Qual é o revisor e o limite de cada caso?",
     "Profissional do domínio decide. A demo recupera, compara e apresenta evidência, não decide nem envia.",
-    "Troquem as respostas com outra dupla. Ela precisa conseguir conferir o que vocês fizeram."
+    "Use o caso escolhido para montar a entrada, a ferramenta e a regra de parada."
+  ],
+  [
+    "PRAT-05",
+    "Adapte o agente em dupla",
+    "Uma pessoa monta e a outra confere a fonte. Troquem os papéis no teste com falha.",
+    "spec",
+    [
+      "Definam a entrada e o que seria uma resposta verificável para o caso escolhido.",
+      "Descrevam uma ferramenta de leitura. Digam quais dados ela recebe e quais devolve.",
+      "Rodem um caso com fonte e um com falha. Registrem consulta, evidência, resposta e parada."
+    ],
+    "Que condição deve fazer o agente pedir revisão?",
+    "A tarefa, a fonte ou a autorização ainda deixam uma lacuna que a aplicação não consegue resolver.",
+    "Passe a ficha e as duas saídas para outra dupla revisar."
   ],
   [
     "PRAT-03",
     "Escolha o mecanismo antes da ferramenta",
-    "Em 6 minutos, outra dupla confere o seu teste. Depois respondam juntos à pergunta da abertura.",
+    "Em 8 minutos, outra dupla confere os dois testes. Depois respondam juntos à pergunta da abertura.",
     "quiz",
     [
       "Complete a frase",

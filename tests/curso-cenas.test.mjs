@@ -5,9 +5,10 @@ import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { scenes } from '../components/curso-cenas.mjs'
 import { catalogLookup, demoPatient, endings, scenario } from '../components/curso-cenario.mjs'
+import { runAuroraAgent } from '../components/aurora-agent.mjs'
 
-test('21 cenas com visual próprio, fonte sintética coerente e resposta verificável',()=>{
-  assert.equal(Object.keys(scenes).length,21);
+test('27 cenas com visual próprio, fonte sintética coerente e resposta verificável',()=>{
+  assert.equal(Object.keys(scenes).length,27);
   const source=readFileSync(new URL('../slides.md',import.meta.url),'utf8');
   const fixture=readFileSync(new URL('../public/data/aviso-aula.md',import.meta.url),'utf8');
   assert.equal(new Date(scenario.occurrence+'T12:00:00Z').getUTCDay(),2);
@@ -21,6 +22,19 @@ test('21 cenas com visual próprio, fonte sintética coerente e resposta verific
   assert.equal(demoPatient({id:'DEMO-99',scope:'patient:read'}).status,404);
   assert.equal(demoPatient({id:'DEMO-01',scope:'none'}).status,403);
   assert.equal(new Set(Object.values(endings).map(v=>v[1])).size,3);
+});
+
+test('a política do agente usa o retorno e respeita as consultas permitidas',()=>{
+  assert.equal(runAuroraAgent('confirmed').reply,endings.B[1]);
+  assert.equal(runAuroraAgent('cancelled').reply,endings.C2[1]);
+  assert.equal(runAuroraAgent('unavailable').reply,endings.D[1]);
+  assert.equal(runAuroraAgent('aligned').calls,1);
+  for(const key of ['denied','limit']){
+    const result=runAuroraAgent(key);
+    assert.equal(result.calls,1);
+    assert.equal(result.reply,endings.D[1]);
+    assert.match(result.history.at(-1).observation,/ficou sem consulta/);
+  }
 });
 
 test('oficina real local: inicializa, descobre, consulta e separa 200/404/403/503',async ()=>{

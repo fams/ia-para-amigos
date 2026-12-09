@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
+import AuroraAgentLab from './AuroraAgentLab.vue'
 import { scenes } from './curso-cenas.mjs'
 import { scenario as a, toolStates, endings, catalogLookup, demoPatient, practiceCases } from './curso-cenario.mjs'
 
@@ -43,14 +44,15 @@ const refs = {
  'MCP-02':['Stanford Law · conhecer o catálogo','https://ailearninghub.law.stanford.edu/mcp-without-the-mystery/meet-mcp/'],
  'MCP-03':['Oficina local · guia, REST e servidor MCP',import.meta.env.BASE_URL+'oficina-mcp/'],
  'AG-03':['Exemplo de harness · Addy Osmani, O’Reilly','https://www.oreilly.com/radar/agent-harness-engineering/#what-is-a-harness-really'],
+ 'PRAT-04':['Baixar notebook Jupyter',import.meta.env.BASE_URL+'oficina-agentes/aurora.ipynb'],
 }
 const names=['Prever o próximo token','Buscar um aviso (RAG)','Usar ferramenta de leitura','Orquestrar e conferir o conflito']
 const practiceBlocks = {
  'RAG-01': '6 min · Conferir o aviso',
  'TOOL-01': '8 min · Consultar a agenda',
- 'AG-01': '8 min · Decidir com fontes divergentes',
- 'PRAT-01': '12 min · Testar em dupla',
- 'PRAT-03': '6 min · Revisar em dupla',
+ 'AG-01': '15 min · Acompanhar o agente',
+ 'PRAT-01': '20 min · Montar e testar em dupla',
+ 'PRAT-03': '8 min · Revisar em dupla',
 }
 const nextChecks = {
  'Citar a agenda': 'O registro das 13h mostra 19h, mas o aviso das 14h informa 20h. O conflito continua.',
@@ -194,7 +196,10 @@ function selectPracticeCase(name) {
           <article class="card"><small>WORKFLOW · REGRAS DEFINIDAS ANTES</small><b>Agenda → quadro → regra de autoridade</b><p>{{choice==='normal'?'20h · cita B':'Último horário: 20h · quadro indisponível · pede revisão'}}</p></article>
           <article class="card good"><small>AGENTE · ESCOLHE A PRÓXIMA CONSULTA</small><b>Agenda → falta confirmar → consulta o quadro</b><p>{{choice==='normal'?'20h · cita B':'Não há outra fonte permitida · pede revisão, cita B como último aviso'}}</p></article>
         </div>
-        <p v-else class="output">Use o mesmo ponto de partida para os dois: fontes A e B, nenhuma escrita e até três consultas.</p>
+        <p v-else class="output">Use o mesmo ponto de partida para os dois: fontes A e B, nenhuma escrita e até duas consultas.</p>
+      </template>
+      <template v-else-if="scene.visual==='agent-run'||scene.visual==='agent-limits'">
+        <AuroraAgentLab :key="scene.id" :limits="scene.visual==='agent-limits'" />
       </template>
       <template v-else-if="scene.visual==='professions'">
         <div class="actions" aria-label="Casos fictícios">
@@ -234,13 +239,13 @@ function selectPracticeCase(name) {
         <button v-if="scene.visual==='conflict'&&phase===0" @click="phase=2">Abrir as três fontes</button>
         <button v-if="scene.visual==='rag-flow'&&phase>0&&phase<scene.steps.length-1" @click="openStage">Próxima etapa do RAG</button>
         <button v-if="scene.visual==='chunks'&&phase===0" @click="phase=2">Ver o corte incompleto</button>
-        <button v-if="!['conflict','rag-flow','chunks','rag-check','tool-states','end-states','mcp-run','workshop','compare','quiz','spec','professions'].includes(scene.visual)&&phase<scene.steps.length-1" @click="openStage">Próximo passo</button>
+        <button v-if="!['conflict','rag-flow','chunks','rag-check','tool-states','end-states','mcp-run','workshop','compare','quiz','spec','professions','agent-run','agent-limits'].includes(scene.visual)&&phase<scene.steps.length-1" @click="openStage">Próximo passo</button>
         <button v-if="scene.visual==='rag-check'&&phase===0" @click="openStage">Abrir os dois avisos</button>
         <button @click="answer=!answer" :aria-expanded="answer">{{answer?'Ocultar resposta':'Conferir resposta'}}</button>
-        <button @click="reset">Reiniciar</button>
+        <button v-if="scene.visual!=='agent-run'&&scene.visual!=='agent-limits'" @click="reset">Reiniciar</button>
       </div>
       <p class="check" :class="{answered:answer}" role="status">{{answer?scene.answer:scene.question}}</p>
-      <div class="refs"><span>{{scene.bridge}}</span><a v-if="refs[scene.id]" :href="refs[scene.id][1]" target="_blank" rel="noopener noreferrer">{{refs[scene.id][0]}} ↗</a></div>
+      <div class="refs"><span>{{scene.bridge}}</span><a v-if="refs[scene.id]" :href="refs[scene.id][1]" :download="scene.id==='PRAT-04'?'aurora.ipynb':undefined" target="_blank" rel="noopener noreferrer">{{refs[scene.id][0]}} ↗</a></div>
     </footer>
   </section>
 </template>

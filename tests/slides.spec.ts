@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test'
 test('all principal slides render without runtime errors or overflow', async ({page}) => {
   const errors: string[] = []
   page.on('pageerror', e => errors.push(e.message))
-  for(let n=1;n<=55;n++){
+  for(let n=1;n<=61;n++){
     await page.goto('/ia-para-amigos/'+n)
     const slide=page.locator('.slidev-page:visible .slidev-layout')
     await expect(slide.locator('h1')).toBeVisible()

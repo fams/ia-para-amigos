@@ -20,7 +20,7 @@ export const toolStates = {
 export const endings = {
   B: ['Aviso aplicável', '20h · cite o aviso B', 'A fonte mais recente aplicável à Aurora remarca para 20h. C é de outra turma.'],
   C2: ['Cancelamento confirmado', 'Cancelada · cite o aviso C2', 'C2 é posterior, da coordenação, e refere-se à mesma ocorrência da Aurora.'],
-  D: ['Quadro fora do ar', 'Último horário: 20h · status não verificado', 'D indica possível atualização e a fonte oficial falhou. Pare e peça revisão, sem alterar a agenda.'],
+  D: ['Quadro fora do ar', 'Último horário: 20h · status não verificado', 'O aviso B ainda registra 20h. A fonte oficial está indisponível. Pare e encaminhe para revisão.'],
 }
 export const practiceCases = {
   Medicina: {

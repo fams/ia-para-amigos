@@ -630,8 +630,17 @@ Mostre o fio inteiro: pedido → o modelo propõe buscar → a aplicação checa
 
 <!--
 **Fala.** “No workflow, nós definimos antes as etapas e as condições. No agente, dentro das regras, o modelo também pode escolher o próximo passo com base no que voltou. Isso não faz dele a melhor opção em todo caso.”
-**Faça.** Desenhe os dois caminhos, lado a lado. Dê a ambos a mesma agenda, o mesmo quadro de avisos, a mesma regra de autoridade e até três consultas. Rode um caso simples em que os dois acertam e um caso que exige escolher como verificar uma lacuna. O workflow pode ter ramificações bem programadas.
+**Faça.** Desenhe os dois caminhos, lado a lado. Dê a ambos a mesma agenda, o mesmo quadro de avisos, a mesma regra de autoridade e até duas consultas. Rode um caso simples em que os dois acertam e um caso que exige escolher como verificar uma lacuna. O workflow pode ter ramificações bem programadas.
 **Cheque.** A turma escolhe a solução mais simples que dá conta de cada caso. Não faça o workflow perder de propósito só para justificar o agente.
+-->
+
+---
+
+<CursoCena id="AG-06" />
+
+<!--
+**Fala.** “Vamos escrever a tarefa que o agente de fato vai resolver. Para qual turma e qual aula? Quais fontes ele pode ler? O que ele deve devolver se a fonte oficial estiver fora do ar?”
+**Faça.** Preencha o contrato com Aurora e 08/12. Peça à turma para definir a condição que exige revisão.
 -->
 
 ---
@@ -642,6 +651,24 @@ Mostre o fio inteiro: pedido → o modelo propõe buscar → a aplicação checa
 **Fala.** “Por dentro, o modelo prevê e acrescenta um token. Por fora, a aplicação recebe uma proposta, controla a ferramenta e devolve o resultado para uma nova decisão. É esse programa ao redor que chamamos de harness.”
 **Faça.** Comece no loop externo e abra o interno depois. No desenho do harness, marque quem guarda o objetivo e o estado, quem valida permissões e chamadas, e quem aplica orçamento, registros e parada. Faça a turma seguir uma volta completa com um resultado visível.
 **Cheque.** Pergunte quem executa e quem pode impedir a execução. Não confundir geração de texto com execução de ferramentas.
+-->
+
+---
+
+<CursoCena id="AG-07" />
+
+<!--
+**Fala.** “Aqui o código simula a decisão que o modelo proporia. Antes de clicar, digam o que faria o agente consultar de novo.”
+**Faça.** Rode a confirmação e depois “Agenda já atualizada”. Conte as consultas. Compare com o quadro indisponível.
+-->
+
+---
+
+<CursoCena id="AG-08" />
+
+<!--
+**Fala.** “A decisão parece útil, mas a aplicação pode barrá-la. Como isso aparece no rastro?”
+**Faça.** Compare falta de acesso e orçamento de uma consulta. A agenda foi lida e o quadro ficou sem consulta.
 -->
 
 ---
@@ -666,6 +693,15 @@ Mostre o fio inteiro: pedido → o modelo propõe buscar → a aplicação checa
 
 ---
 
+<CursoCena id="AG-09" />
+
+<!--
+**Fala.** “Antes de executar, vamos escrever o que deveria acontecer em cada cenário.”
+**Faça.** Compare fonte, motivo da parada e consultas realmente executadas.
+-->
+
+---
+
 <CursoCena id="PRAT-01" />
 
 <!--
@@ -676,12 +712,30 @@ Mostre o fio inteiro: pedido → o modelo propõe buscar → a aplicação checa
 
 ---
 
+<CursoCena id="PRAT-04" />
+
+<!--
+**Fala.** “Agora vocês vão mudar uma condição e verificar o efeito.”
+**Faça.** Execute a Aurora, mude o cenário para quadro indisponível e rode os testes. Faça a turma prever o rastro com uma consulta disponível.
+-->
+
+---
+
 <CursoCena id="PRAT-02" />
 
 <!--
 **Fala.** “O mecanismo se mantém; muda o trabalho que exigirá verificação humana.”
 **Faça.** Entregue três fichas: **medicina**, localizar um dado em prontuário sintético e citar campo e data, sem diagnóstico; **direito**, recuperar um precedente e conferir tribunal, data, tese e vigência, sem inventar citação; **negócios**, comparar duas propostas, citar a cláusula que sustenta a diferença e não aprovar contrato ou enviar nada. Cada grupo nomeia fonte, ferramenta, risco e revisor.
 **Cheque.** Uma tarefa só vira demo se os limites, dados de ensaio e gabarito estiverem visíveis. Não chamar o exemplo de validação clínica ou jurídica.
+-->
+
+---
+
+<CursoCena id="PRAT-05" />
+
+<!--
+**Fala.** “Vamos trocar o assunto e manter a estrutura da solução.”
+**Faça.** Cada dupla monta duas saídas e entrega a ficha a outra dupla. Com os slides, representem a ferramenta com um cartão de retorno e simulem as ações no papel.
 -->
 
 ---

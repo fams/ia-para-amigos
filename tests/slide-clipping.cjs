@@ -12,7 +12,7 @@ function scan(el) {
 (async()=>{const exe=process.env.CHROME_PATH || (process.platform==='win32' && fs.existsSync('C:/Program Files/Google/Chrome/Application/chrome.exe') ? 'C:/Program Files/Google/Chrome/Application/chrome.exe' : undefined);const b=await chromium.launch({executablePath:exe});try{const results=[];const widths=[[1280,800],[390,844],[844,390],[320,568]];
 await Promise.all(widths.map(async ([width,height])=>{const p=await b.newPage({viewport:{width,height},deviceScaleFactor:width<500?3:1, isMobile:width!==1280,hasTouch:width!==1280});
 await p.route('**/*',async r=>{let u=new URL(r.request().url());if(u.origin!=='https://deck-test.invalid')return r.abort();let rel=decodeURIComponent(u.pathname.slice(new URL(base).pathname.length));let f=path.resolve(root,rel||'index.html');if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,'index.html');if(fs.existsSync(f)&&fs.statSync(f).isFile())await r.fulfill({path:f});else if(r.request().isNavigationRequest())await r.fulfill({path:path.join(root,'index.html')});else await r.fulfill({status:404,body:'not found'});});
-for(let n=1;n<=55;n++){await p.goto(base+(n===1?'':n),{waitUntil:'domcontentloaded'});const loc=p.locator('.slidev-page-'+n+' .slidev-layout').first();await loc.waitFor();await loc.locator('h1').first().waitFor();await p.evaluate(()=>document.fonts.ready);const d=await loc.evaluate(scan);results.push({width,n,state:'initial',...d});const sequence={7:['Ver tudo'],27:['2 · Consulta, chave e valor'],40:['Abrir os dois avisos','Citar aviso C'],43:['Sem permissão'],46:['1 · Descobrir ferramentas','2 · Chamar consulta'],47:['ID válido'],49:['Fonte indisponível'],52:['Quadro fora do ar']}[n]||[];
+for(let n=1;n<=61;n++){await p.goto(base+(n===1?'':n),{waitUntil:'domcontentloaded'});const loc=p.locator('.slidev-page-'+n+' .slidev-layout').first();await loc.waitFor();await loc.locator('h1').first().waitFor();await p.evaluate(()=>document.fonts.ready);const d=await loc.evaluate(scan);results.push({width,n,state:'initial',...d});const sequence={7:['Ver tudo'],27:['2 · Consulta, chave e valor'],40:['Abrir os dois avisos','Citar aviso C'],43:['Sem permissão'],46:['1 · Descobrir ferramentas','2 · Chamar consulta'],47:['ID válido'],49:['Fonte indisponível'],55:['Quadro fora do ar']}[n]||[];
 for(const name of sequence)await loc.getByRole('button',{name,exact:true}).click();
 if(n===37){
   const advance=loc.getByRole('button',{name:'Próxima etapa do RAG',exact:true});
@@ -54,6 +54,32 @@ if(n===46){
   await loc.getByRole('button',{name:'2 · Chamar consulta',exact:true}).click();
   if(!/Nenhuma ocorrência/.test(await output.innerText()))throw Error('O catálogo vazio devolveu dados');
   results.push({width,n,state:'empty',...await loc.evaluate(scan)});
+}
+if(n===52||n===53){
+  const cases=n===52?[
+    ['Quadro confirma 20h',/20h · cite o aviso B/,/2 de 2/],
+    ['Cancelamento oficial',/Cancelada · cite o aviso C2/,/2 de 2/],
+    ['Quadro fora do ar',/status não verificado/,/2 de 2/],
+    ['Agenda já atualizada',/Agenda e aviso B coincidem/,/1 de 2/]
+  ]:[
+    ['Sem acesso ao quadro',/falta de permissão/,/1 de 2/],
+    ['Apenas uma consulta',/limite de consultas/,/1 de 1/]
+  ];
+  for(const [choice,decision,count] of cases){
+    await loc.getByRole('button',{name:choice,exact:true}).click();
+    await loc.getByRole('button',{name:'Iniciar execução',exact:true}).click();
+    const advance=loc.getByRole('button',{name:'Próxima decisão',exact:true});
+    for(let i=0;i<2&&await advance.count();i++)await advance.click();
+    const outcome=await loc.locator('.agent-state').innerText();
+    if(!decision.test(outcome)||!count.test(outcome))throw Error('Agente apresentou decisão ou número de consultas incorreto: '+choice);
+    results.push({width,n,state:choice,...await loc.evaluate(scan)});
+  }
+}
+if(n===58){
+  const notebook=loc.getByRole('link',{name:/Baixar notebook Jupyter/});
+  if(!/oficina-agentes\/aurora\.ipynb$/.test(await notebook.getAttribute('href')))
+    throw Error('O notebook da oficina não está acessível a partir do slide');
+  if(!fs.existsSync(path.join(root,'oficina-agentes','aurora.ipynb')))throw Error('O build não contém o notebook');
 }
 const next=loc.getByRole('button',{name:'Próximo passo',exact:true});if(n>=35)for(let i=0;i<6&&await next.count();i++)await next.click();
 if(n===44){
