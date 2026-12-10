@@ -471,17 +471,20 @@ RL é uma técnica distinta: o modelo produz uma resposta ou sequência de açõ
 
 ---
 
-# Onde se ensina um agente a agir?
+# Como o modelo saberia o horário de amanhã?
+
+<div class="phase-task"><b>Turma Aurora</b><span>A aula de amanhã mudou de horário?</span></div>
 
 <div class="phase-duo">
-<div><small>NO TREINO · PESOS PODEM MUDAR</small><h3>Ensinar um modo de agir</h3><div class="phase-flow"><span>SFT: exemplos de ações</span><i>ou</i><span>RL: tentativas com recompensa</span></div><p>Pode aprender quando buscar, ler o que voltou e mudar o próximo passo.</p></div>
-<div><small>EM USO · PESOS FIXOS</small><h3>Informação atual da tarefa</h3><div class="phase-flow"><span>Modelo</span><i>↔</i><span>Aplicação e ferramentas</span></div><p>A aplicação conduz o ciclo, checa permissões e acrescenta ao contexto as respostas de ferramentas e trechos encontrados em documentos.</p></div>
+<div><small>O QUE O MODELO APRENDEU</small><h3>Entender o pedido</h3><p>O treino ajuda o modelo a compreender a pergunta e seguir instruções.</p></div>
+<div><small>O QUE PRECISAMOS AGORA</small><h3>O aviso da turma</h3><p>Para confirmar uma mudança recente, precisamos fornecer uma fonte apropriada.</p></div>
 </div>
 
-<div class="note"><b>É possível montar um agente sem retreinar.</b> Para ler os três artigos, o modelo precisa ter acesso aos arquivos agora. O treino não concede esse acesso.</div>
+<div class="note">Vamos abrir um chat e fazer a pergunta.</div>
 
 <!--
-Mostre o fio inteiro: pedido → o modelo propõe buscar → a aplicação checa permissão → a ferramenta devolve um resultado → entra no contexto → o modelo decide de novo. A busca é recuperada em tempo de execução (RAG quando serve evidência ao modelo), não um ajuste de pesos. Um produto pode atualizar o modelo em outra etapa, mas uma conversa comum não treina os pesos enquanto o agente atua. Checagem: qual parte muda se um arquivo é bloqueado? O que o agente pode fazer nesse contexto e nessa aplicação, não os pesos. AgentGym-RL é um exemplo de pesquisa em RL interativo com vários turnos, https://arxiv.org/abs/2509.08755; o slide não executa esse treinamento.
+**Fala.** “O modelo aprendeu a responder. Como ele vai saber se a aula de amanhã mudou de horário? Vamos abrir o chat e ver o que ele recebeu.”
+**Faça.** Passe da distinção entre treino e contexto para o caso Aurora. Retome a ideia de que uso e treino operam em momentos diferentes quando a turma vir o agente escolher uma consulta.
 -->
 
 ---
@@ -579,9 +582,9 @@ Mostre o fio inteiro: pedido → o modelo propõe buscar → a aplicação checa
 <CursoCena id="SKILL-01" />
 
 <!--
-**Fala.** “O prompt é o pedido desta vez. O que vale reaproveitar é o método: confirmar turma e data, ler o aviso aplicável, citar a fonte e falar da lacuna. Uma skill pode empacotar instruções, exemplos e recursos, não é só uma frase salva.”
-**Faça.** Mostre o conector pronto antes da construção. Transforme o texto livre em uma pequena ficha de procedimento. Reaplique a ficha a um aviso de outra turma: os dados mudam, o procedimento não.
-**Cheque.** Não salvar dados sensíveis na skill nem confundir instrução reutilizável com autorização para chamar ferramentas.
+**Fala.** “O pedido desta vez tem a turma e a data. A skill guarda o procedimento que queremos repetir. A descrição diz quando usá-lo.”
+**Faça.** Abra o SKILL.md e compare uma descrição ampla, ‘ajude com aulas’, com um gatilho específico para confirmar avisos. Escreva com a turma os passos e três campos da saída. Mostre o exemplo separado e rode um pedido válido, um de outra turma e um de outro assunto. Em contas habilitadas, use uma conversa nova a cada rodada. Se a skill entrar fora de hora, revise a descrição. Se entrar na hora certa mas citar o aviso errado, revise os passos.
+**Cheque.** A dupla distingue acionamento, resposta e acesso a ferramentas. A skill usa dados de teste fictícios e não confere acesso à agenda.
 -->
 
 ---
@@ -609,9 +612,9 @@ Mostre o fio inteiro: pedido → o modelo propõe buscar → a aplicação checa
 <CursoCena id="MCP-03" />
 
 <!--
-**Fala.** “Vamos trocar só o serviço. O padrão de conexão fica; a API agora retorna um campo de um prontuário inventado. Primeiro peçam uma leitura, não um diagnóstico.”
-**Faça.** Mostre a REST de teste com um ID inventado, descreva entradas/saídas e aplique a skill de construção de MCP. Inspecione o catálogo antes de chamar. Ensaie um ID válido, um inexistente e uma consulta fora do escopo. Use dados sintéticos, sem rede clínica e sem escrita; se a oficina não estiver pronta, mostre o contrato, mas diga que foi apenas demonstração.
-**Cheque.** O ID válido devolve o campo correto; inexistência e falta de permissão são distintas; nenhuma alteração é feita. Grafos ficam depois desse arco, como extensão, não como pré-requisito.
+**Fala.** “Vamos conectar uma ferramenta de leitura. Nos dois produtos, eu aponto para o mesmo servidor MCP, reviso a autenticação e confiro o catálogo. O lugar onde configuro muda.”
+**Faça.** Alterne ChatGPT e Claude para mostrar os caminhos. Para a demonstração em conta elegível, prepare antes o endpoint HTTPS e um catálogo de teste de leitura. Verifique nome e entradas da ferramenta, faça uma chamada e confira o retorno. Use o ensaio local com prontuário fictício para mostrar ID válido, ID ausente e acesso negado. O ensaio do slide é uma simulação e o servidor local usa stdio.
+**Cheque.** A dupla identifica quem autoriza, quais parâmetros foram enviados e como o resultado chegou. Confira a diferença entre não encontrar um registro e não poder consultar.
 -->
 
 ---
@@ -735,7 +738,7 @@ Mostre o fio inteiro: pedido → o modelo propõe buscar → a aplicação checa
 
 <!--
 **Fala.** “Vamos trocar o assunto e manter a estrutura da solução.”
-**Faça.** Cada dupla monta duas saídas e entrega a ficha a outra dupla. Com os slides, representem a ferramenta com um cartão de retorno e simulem as ações no papel.
+**Faça.** Cada dupla escreve o gatilho e três passos de uma skill, testa um pedido correto e outro fora do escopo e executa uma consulta separada. Em seguida combina os dois resultados e entrega à próxima dupla a resposta com fonte e lacuna. Se não houver integração habilitada, use o retorno do ensaio local como entrada da simulação.
 -->
 
 ---

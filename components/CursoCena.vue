@@ -8,8 +8,9 @@ const props = defineProps({ id:{type:String,required:true} })
 const scene = computed(()=>scenes[props.id])
 const phase=ref(0), answer=ref(false), choice=ref(''), verdict=ref('')
 const catalogPhase=ref(0), catalogSelection=ref('Aurora'), catalog=ref(null), patient=ref(null)
+const integrationPlatform = ref('chatgpt')
 const mcpStage = computed(() => props.id === 'MCP-02' ? catalogPhase.value : phase.value)
-function reset() {phase.value=0;answer.value=false;choice.value='';verdict.value='';catalogPhase.value=0;catalogSelection.value='Aurora';catalog.value=null;patient.value=null}
+function reset() {phase.value=0;answer.value=false;choice.value='';verdict.value='';catalogPhase.value=0;catalogSelection.value='Aurora';catalog.value=null;patient.value=null;integrationPlatform.value='chatgpt'}
 watch(()=>props.id,reset)
 function openStage(){phase.value=Math.min(scene.value.steps.length-1,phase.value+1)}
 function startRag(mode) {
@@ -42,7 +43,8 @@ const refs = {
  'TOOL-02':['Stanford CS224G · execução de ferramentas','https://web.stanford.edu/class/cs224g/lectures/CS%20224G%202026%20Lecture%206%20-%20More%20Context%20Engineering.pdf#page=11'],
  'MCP-01':['Stanford CS329T · conexão MCP','https://web.stanford.edu/class/cs329t/slides/ishita-mcp.pdf'],
  'MCP-02':['Stanford Law · conhecer o catálogo','https://ailearninghub.law.stanford.edu/mcp-without-the-mystery/meet-mcp/'],
- 'MCP-03':['Oficina local · guia, REST e servidor MCP',import.meta.env.BASE_URL+'oficina-mcp/'],
+ 'SKILL-01':['Abrir modelo de skill e testes',import.meta.env.BASE_URL+'oficina-skills/#escrever'],
+ 'MCP-03':['Abrir guia e ensaio local',import.meta.env.BASE_URL+'oficina-skills/#conectar'],
  'AG-03':['Exemplo de harness · Addy Osmani, O’Reilly','https://www.oreilly.com/radar/agent-harness-engineering/#what-is-a-harness-really'],
  'PRAT-04':['Baixar notebook Jupyter',import.meta.env.BASE_URL+'oficina-agentes/aurora.ipynb'],
 }
@@ -166,21 +168,27 @@ function selectPracticeCase(name) {
       <template v-else-if="scene.visual==='skill'">
         <div class="skill-example">
           <div class="skill-sheet">
-            <b>Skill · conferir um aviso</b>
-            <ol><li>Confirme a turma.</li><li>Confira a data da aula.</li><li>Identifique a fonte e diga o que falta.</li></ol>
+            <b>SKILL.md · conferir-aviso</b>
+            <p><code>description</code> · Use para verificar horário, remarcação ou cancelamento em avisos de aula.</p>
+            <ol><li>Confirme a turma e a data.</li><li>Leia o aviso aplicável.</li><li>Entregue resposta, fonte e lacuna.</li></ol>
           </div>
           <div class="skill-cases">
-            <p v-if="phase===0">Aplique a mesma ficha a cada aviso.</p>
+            <p v-if="phase===0">Em duplas, escrevam o gatilho. Em seguida, testem o procedimento.</p>
             <p v-if="phase>=1"><b>Aviso B · Aurora</b><br>{{a.B.value}}. Vale para esta turma e data.</p>
             <p v-if="phase>=2"><b>Aviso C · Horizonte</b><br>{{a.C.value}}. O aviso se refere a outra turma.</p>
           </div>
         </div>
       </template>
       <template v-else-if="scene.visual==='workshop'">
-        <div class="diagram"><span>Cliente MCP</span><b>⇄</b><span>Servidor MCP</span><b>→ GET →</b><span>REST fictícia</span></div>
-        <div class="actions state"><button @click="runPatient('valid')">ID válido</button><button @click="runPatient('missing')">ID inexistente</button><button @click="runPatient('denied')">Fora do escopo</button></div>
+        <div class="actions state" aria-label="Escolher plataforma">
+          <button :aria-pressed="integrationPlatform==='chatgpt'" @click="integrationPlatform='chatgpt'">ChatGPT</button>
+          <button :aria-pressed="integrationPlatform==='claude'" @click="integrationPlatform='claude'">Claude</button>
+        </div>
+        <p class="output integration-path" role="status" v-if="integrationPlatform==='chatgpt'"><b>Plugins → Adicionar servidor MCP</b><br>Informe a URL HTTPS e a autenticação. Confira o catálogo e selecione o plugin em uma conversa nova.</p>
+        <p class="output integration-path" role="status" v-else><b>Customize → Connectors → Add → Custom → Web</b><br>Informe a mesma URL, revise a autenticação e habilite o conector na conversa.</p>
+        <div class="actions state" aria-label="Ensaio local com prontuário fictício"><button @click="runPatient('valid')">ID válido</button><button @click="runPatient('missing')">ID inexistente</button><button @click="runPatient('denied')">Fora do escopo</button></div>
         <p v-if="patient" class="output" role="status">{{patient.status}} · {{patient.state==='ok'?'data_retorno: 15/12/2026 (sintético)':patient.state==='empty'?'registro fictício não encontrado':'leitura negada'}}</p>
-        <p v-else class="output">Ensaio no slide. Abra a oficina para montar e executar localmente.</p>
+        <p v-else class="output">Ensaio local · use os botões para conferir os retornos da ferramenta.</p>
       </template>
       <template v-else-if="scene.visual==='flow'||scene.visual==='harness'">
         <div v-if="scene.visual==='flow'" class="tool-trip">

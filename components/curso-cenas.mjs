@@ -130,17 +130,17 @@ export const scenes = Object.fromEntries([
   ],
   [
     "SKILL-01",
-    "De um prompt a um procedimento reutilizável",
-    "Uma skill pode reunir instruções, exemplos e recursos; não concede permissões.",
+    "Como escrever uma skill que entra na hora certa?",
+    "Escreva o gatilho, o procedimento e a saída. Teste com avisos diferentes.",
     "skill",
     [
       "Pedido: confira o horário",
       "Procedimento: turma → data → fonte → lacuna",
-      "Reaplique a outro aviso; não memorize a resposta"
+      "Teste outro aviso e um pedido fora do escopo"
     ],
-    "O que se reaproveita: 20h ou o modo de conferir?",
-    "O modo de conferir. Horário, fonte aplicável e autorização precisam ser verificados em cada caso.",
-    "E se a aplicação ainda não tiver como se conectar ao serviço?"
+    "A skill deve entrar se o pedido for apenas reescrever um convite?",
+    "A descrição deve acionar a verificação de avisos. Um pedido de estilo fica fora desse escopo.",
+    "Para descobrir o horário atual, ainda precisamos de acesso à agenda."
   ],
   [
     "MCP-01",
@@ -172,17 +172,17 @@ export const scenes = Object.fromEntries([
   ],
   [
     "MCP-03",
-    "Oficina: consulta a prontuário fictício",
-    "Teste se o mesmo padrão conecta outro serviço. Use os três botões com dados fictícios.",
+    "Integre uma ferramenta no ChatGPT e no Claude",
+    "Compare como conectar o mesmo servidor MCP de leitura nas duas aplicações.",
     "workshop",
     [
-      "API local de teste: campo por identificador",
-      "Descrição da ferramenta: entrada, saída, erros",
-      "Ensaie válido, inexistente e fora do escopo"
+      "Configure o endereço e a autenticação",
+      "Confira a ferramenta, os parâmetros e as permissões",
+      "Teste um retorno válido, um vazio e uma leitura negada"
     ],
-    "O conector pode diagnosticar ou gravar no prontuário?",
-    "Não. Ele serve um campo sintético autorizado. O guia local separa os três retornos e não oferece operações de escrita.",
-    "Volte à Aurora agora. Depois da oficina de agentes, use o guia para montar a consulta local."
+    "O que você verifica além do texto da resposta?",
+    "Confira se houve chamada permitida, quais parâmetros foram enviados e o que a ferramenta devolveu.",
+    "O ensaio usa um prontuário fictício. Na Aurora, voltamos à consulta de agenda."
   ],
   [
     "AG-01",
@@ -313,7 +313,7 @@ export const scenes = Object.fromEntries([
   [
     "PRAT-01",
     "Uma entrega completa para a Aurora",
-    "Use esta ficha como modelo para as duas rodadas da oficina.",
+    "Teste a skill e a ferramenta separadamente. Depois combine as duas.",
     "spec",
     [
       "Entrada · Aurora, 08/12. A agenda A diz 19h. O aviso B diz 20h.",
@@ -322,7 +322,7 @@ export const scenes = Object.fromEntries([
     ],
     "O que a outra dupla precisa conseguir conferir?",
     "Que B é da Aurora naquela data, que a consulta respeitou a permissão e que a pendência foi encaminhada.",
-    "Abra o notebook para reproduzir a ficha e alterar uma regra."
+    "Abra o notebook para observar o que o agente faz com o retorno."
   ],
   [
     "PRAT-04",
@@ -354,13 +354,13 @@ export const scenes = Object.fromEntries([
   ],
   [
     "PRAT-05",
-    "Adapte o agente em dupla",
+    "Monte a skill, conecte e teste em dupla",
     "Uma pessoa monta e a outra confere a fonte. Troquem os papéis no teste com falha.",
     "spec",
     [
-      "Definam a entrada e o que seria uma resposta verificável para o caso escolhido.",
-      "Descrevam uma ferramenta de leitura. Digam quais dados ela recebe e quais devolve.",
-      "Rodem um caso com fonte e um com falha. Registrem consulta, evidência, resposta e parada."
+      "Escrevam quando a skill entra, quais passos segue e que evidência precisa citar.",
+      "Conectem uma ferramenta de leitura ou rodem o ensaio. Confiram entrada e retorno.",
+      "Juntem skill e ferramenta. Testem com fonte e com falha. Registrem por que o agente parou."
     ],
     "Que condição deve fazer o agente pedir revisão?",
     "A tarefa, a fonte ou a autorização ainda deixam uma lacuna que a aplicação não consegue resolver.",

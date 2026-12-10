@@ -55,6 +55,22 @@ if(n===46){
   if(!/Nenhuma ocorrência/.test(await output.innerText()))throw Error('O catálogo vazio devolveu dados');
   results.push({width,n,state:'empty',...await loc.evaluate(scan)});
 }
+if(n===47){
+  const platform=loc.getByRole('button',{name:'Claude',exact:true});
+  await platform.click();
+  if(!/Customize.*Connectors/.test(await loc.locator('.integration-path').innerText()))throw Error('O caminho Claude não foi apresentado');
+  results.push({width,n,state:'claude',...await loc.evaluate(scan)});
+  await loc.getByRole('button',{name:'ChatGPT',exact:true}).click();
+  if(!/Plugins.*MCP/.test(await loc.locator('.integration-path').innerText()))throw Error('O caminho ChatGPT não foi apresentado');
+  await loc.getByRole('button',{name:'Fora do escopo',exact:true}).click();
+  if(!/403.*negada/.test(await loc.innerText()))throw Error('O ensaio confundiu negação com ausência de registro');
+  const guide=await loc.getByRole('link',{name:/Abrir guia e ensaio local/}).getAttribute('href');
+  if(!guide.endsWith('oficina-skills/#conectar'))throw Error('O exercício de integração não abre no guia');
+  for(const file of ['index.html','conferir-aviso.zip','conferir-aviso/SKILL.md']){
+    if(!fs.existsSync(path.join(root,'oficina-skills',file)))throw Error('O build não contém '+file);
+  }
+  results.push({width,n,state:'integração e limite',...await loc.evaluate(scan)});
+}
 if(n===52||n===53){
   const cases=n===52?[
     ['Quadro confirma 20h',/20h · cite o aviso B/,/2 de 2/],
