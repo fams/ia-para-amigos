@@ -4,7 +4,7 @@ import { useIsSlideActive } from '@slidev/client/logic/slides.ts'
 
 const active = useIsSlideActive()
 const video = ref(null)
-const approvedVideo = 'https://fams.github.io/ia-para-amigos-preview/videos/bras-markov.mp4?v=0d67e869'
+const approvedVideo = 'https://fams.github.io/ia-para-amigos-preview/videos/markov-quatro-livros-revisado.mp4?v=4422dff'
 const approvedPoster = 'https://fams.github.io/ia-para-amigos-preview/videos/bras-markov-poster.jpg'
 watch(active, (isActive) => { if (!isActive) video.value?.pause() })
 </script>
@@ -14,12 +14,12 @@ watch(active, (isActive) => { if (!isActive) video.value?.pause() })
     <video ref="video" controls playsinline preload="none"
       :poster="approvedPoster"
       :src="approvedVideo"
-      aria-label="Animação: a distribuição da próxima letra muda conforme o texto passa"
+      aria-label="Animação: quatro livros, a distribuição da próxima letra e uma sequência formada letra por letra"
       @keydown.stop>
       Seu navegador não conseguiu reproduzir o vídeo.
     </video>
     <figcaption><span class="media-note">Fonte remota fixada; dependência de internet registrada em data/VIDEO-PROVENANCE.md.</span>
-      <span><i>Memórias Póstumas de Brás Cubas</i> · livro integral, <a href="https://digital.bbm.usp.br/handle/bbm/4826?locale=pt_BR" target="_blank" rel="noopener noreferrer">edição de 1881</a>. Q → U: 3.392/3.392 nesta edição.</span>
+      <span><i>Memórias Póstumas de Brás Cubas</i> · livro integral, <a href="https://digital.bbm.usp.br/handle/bbm/4826?locale=pt_BR" target="_blank" rel="noopener noreferrer">edição de 1881</a>. Q → U: 3.392/3.392 nesta edição. Em seguida, compare quatro livros.</span>
       <a :href="approvedVideo" target="_blank" rel="noopener noreferrer">Abrir vídeo</a>
     </figcaption>
   </figure>

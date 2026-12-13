@@ -1,45 +1,43 @@
 import { test, expect } from '@playwright/test'
 
-test('a turma fornece o número e a faixa determina a letra', async ({ page }) => {
+test('sortear propõe um digrama e usar muda a sequência e a régua', async ({ page }) => {
   await page.goto('/ia-para-amigos/9')
   const slide = page.locator('.slidev-page:visible')
-  const readout = slide.getByRole('status')
-  const input = slide.getByRole('textbox', {name:'Número da turma'})
-  const apply = slide.getByRole('button', {name:'Aplicar número'})
-  const advance = slide.getByRole('button', {name:'Usar a letra sorteada'})
-  const reset = slide.getByRole('button', {name:'Reiniciar',exact:true})
-  await expect(slide.getByRole('heading', {name:'Que letra cai na faixa?'})).toBeVisible()
-  await expect(slide.locator('.major-ranges')).toContainText('452–573')
-  await expect(advance).toBeDisabled()
-  for (const invalid of ['0','1001','1.5','foo']) {
-    await input.fill(invalid)
-    await apply.click()
-    await expect(readout).toContainText('Digite um número inteiro')
-  }
-  for (const [n, letter] of [['1','B'],['1000','Z']]) {
-    await input.fill(n)
-    await apply.click()
-    await expect(slide.locator('.letter-result')).toHaveText(letter)
-  }
+  const draw = slide.getByRole('button', { name: 'Sortear próxima letra', exact: true })
+  const use = slide.getByRole('button', { name: 'Usar letra sorteada', exact: true })
+  const reset = slide.getByRole('button', { name: 'Reiniciar', exact: true })
+  const series = slide.getByTestId('markov-history')
+  const context = slide.getByTestId('markov-context')
+  const digram = slide.getByTestId('markov-digram')
+  await expect(slide.getByRole('button')).toHaveCount(3)
+  await expect(series).toHaveText('A')
+  await expect(digram).toHaveText('A → ?')
+  await expect(use).toBeDisabled()
+
+  await page.evaluate(() => { Math.random = () => 0.4995 })
+  await draw.click()
+  await expect(slide.getByRole('status')).toContainText('Número 500 · faixa 452–573')
+  await expect(digram).toHaveText('A → O')
+  await expect(context).toHaveText('A')
+  await expect(series).toHaveText('A')
+  await expect(draw).toBeDisabled()
+  await expect(slide.locator('.segment.active')).toHaveAttribute('title', 'O: 452–573')
+
+  await use.click()
+  await expect(series).toHaveText('AO')
+  await expect(context).toHaveText('O')
+  await expect(digram).toHaveText('O → ?')
+  await expect(draw).toBeEnabled()
+  await expect(use).toBeDisabled()
+
+  await draw.click()
+  await expect(digram).not.toHaveText('O → ?')
   await reset.click()
-  await input.fill('500')
-  await input.press('Enter')
-  await expect(readout).toContainText('500 caiu na faixa 452–573')
-  await expect(slide.locator('.letter-result')).toHaveText('O')
-  await expect(slide.locator('.segment.active')).toHaveAttribute('title','O: 452–573')
-  await expect(slide.locator('.draw-pin')).toBeVisible()
-  await page.screenshot({path:'test-results/markov-sorteio.png'})
-  for (const n of ['854','147','868']) {
-    await advance.click()
-    await input.fill(n)
-    await apply.click()
-  }
-  await expect(slide.getByTestId('markov-history')).toHaveText('AOTAS')
-  await reset.click()
-  await expect(slide.getByRole('combobox')).toHaveValue('A')
-  await expect(slide.getByTestId('markov-history')).toHaveText('A')
-  await slide.getByRole('button',{name:'Rever 500 → O'}).click()
-  await expect(slide.getByTestId('markov-history')).toHaveText('AO')
+  await expect(series).toHaveText('A')
+  await expect(context).toHaveText('A')
+  await expect(digram).toHaveText('A → ?')
+  await expect(use).toBeDisabled()
+  await expect(draw).toBeEnabled()
 })
 
 test('dois antecedentes mudam a faixa; sem evidência não há sorteio', async ({page}) => {
@@ -81,27 +79,43 @@ test('dois antecedentes mudam a faixa; sem evidência não há sorteio', async (
   await expect(slide.getByTestId('markov-history')).toHaveText('QUE')
 })
 
-test('Sortear usa a mesma régua que o modo manual, no celular', async ({page}) => {
-  await page.setViewportSize({width:390,height:844})
-  for (const slideNumber of [9, 10]) {
-    await page.goto('/ia-para-amigos/' + slideNumber)
-    const slide = page.locator('.slidev-page:visible')
-    const input = slide.getByRole('textbox',{name:'Número da turma'})
-    const draw = slide.getByRole('button',{name:'Sortear',exact:true})
-    for (const [stub, number] of [[0,'1'], [0.999999,'1000'], [slideNumber===9 ? 0.7865 : 0.4995,slideNumber===9?'787':'500']] as const) {
-      await page.evaluate(value => { Math.random = () => value }, stub)
-      await draw.click()
-      await expect(input).toHaveValue(number)
-      const randomMessage = await slide.getByRole('status').textContent()
-      await expect(slide.locator('.draw-pin')).toBeVisible()
-      await input.fill(number)
-      await input.press('Enter')
-      expect(await slide.getByRole('status').textContent()).toBe(randomMessage)
-    }
-    await expect(slide.locator('.letter-result')).toHaveText(slideNumber===9?'S':'E')
-    if (slideNumber===10) {
-      await slide.getByRole('textbox',{name:'Duas letras anteriores'}).fill('QQ')
-      await expect(draw).toBeDisabled()
-    }
+test('sorteio e uso são dois toques distintos no telefone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/ia-para-amigos/9')
+  const slide = page.locator('.slidev-page:visible')
+  const draw = slide.getByRole('button', { name: 'Sortear próxima letra', exact: true })
+  const use = slide.getByRole('button', { name: 'Usar letra sorteada', exact: true })
+  const reset = slide.getByRole('button', { name: 'Reiniciar', exact: true })
+  for (const [stub, number, letter] of [[0, '1', 'B'], [0.999999, '1.000', 'Z']] as const) {
+    await page.evaluate(value => { Math.random = () => value }, stub)
+    await draw.click()
+    await expect(slide.getByRole('status')).toContainText('Número ' + number)
+    await expect(slide.getByTestId('markov-digram')).toHaveText('A → ' + letter)
+    await expect(slide.getByTestId('markov-history')).toHaveText('A')
+    await use.click()
+    await expect(slide.getByTestId('markov-history')).toHaveText('A' + letter)
+    await reset.click()
+    await expect(slide.getByTestId('markov-history')).toHaveText('A')
   }
+})
+
+test('no trigrama, Sortear usa a mesma régua que o modo manual', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/ia-para-amigos/10')
+  const slide = page.locator('.slidev-page:visible')
+  const input = slide.getByRole('textbox', { name: 'Número da turma' })
+  const draw = slide.getByRole('button', { name: 'Sortear', exact: true })
+  for (const [stub, number] of [[0, '1'], [0.999999, '1000'], [0.4995, '500']] as const) {
+    await page.evaluate(value => { Math.random = () => value }, stub)
+    await draw.click()
+    await expect(input).toHaveValue(number)
+    const randomMessage = await slide.getByRole('status').textContent()
+    await expect(slide.locator('.draw-pin')).toBeVisible()
+    await input.fill(number)
+    await input.press('Enter')
+    expect(await slide.getByRole('status').textContent()).toBe(randomMessage)
+  }
+  await expect(slide.locator('.letter-result')).toHaveText('E')
+  await slide.getByRole('textbox', { name: 'Duas letras anteriores' }).fill('QQ')
+  await expect(draw).toBeDisabled()
 })

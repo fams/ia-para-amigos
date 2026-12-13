@@ -55,6 +55,22 @@ if(n===46){
   if(!/Nenhuma ocorrência/.test(await output.innerText()))throw Error('O catálogo vazio devolveu dados');
   results.push({width,n,state:'empty',...await loc.evaluate(scan)});
 }
+if(n===9){
+  await p.evaluate(() => { Math.random = () => 0.4995; });
+  await loc.getByRole('button',{name:'Sortear próxima letra',exact:true}).click();
+  if(await loc.getByTestId('markov-digram').innerText()!=='A → O'||
+     await loc.getByTestId('markov-history').innerText()!=='A')
+    throw Error('O sorteio alterou a sequência antes de Usar');
+  results.push({width,n,state:'digrama proposto',...await loc.evaluate(scan)});
+  await loc.getByRole('button',{name:'Usar letra sorteada',exact:true}).click();
+  if(await loc.getByTestId('markov-context').innerText()!=='O'||
+     await loc.getByTestId('markov-history').innerText()!=='AO')
+    throw Error('Usar não acrescentou a letra nem atualizou a régua');
+  results.push({width,n,state:'digrama aplicado',...await loc.evaluate(scan)});
+  await loc.getByRole('button',{name:'Reiniciar',exact:true}).click();
+  if(await loc.getByTestId('markov-history').innerText()!=='A')
+    throw Error('Reiniciar não restaurou a sequência inicial');
+}
 if(n===47){
   const platform=loc.getByRole('button',{name:'Claude',exact:true});
   await platform.click();

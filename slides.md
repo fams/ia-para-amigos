@@ -101,20 +101,18 @@ Em *Evguêni Oniéguin*, Markov marcou **20.000 letras** como vogais ou consoant
 <MarkovSpace />
 
 <!--
-**Aponte o que muda.** No início, nenhuma transição foi registrada. Em câmera lenta, observe qual par entra e em que linha a barra é atualizada. A rajada acelera a demonstração e salta para o resultado do livro. No quadro tridimensional, destaque Q → U: 3.392 de 3.392 no livro e na edição usada, não em todo o português. No painel junto ao vídeo, compare a fila do espaço: A–Z mais um espaço simples entre palavras, sem símbolo de início ou fim. Zero contagens significa que a probabilidade ainda não está definida. Pause antes do sorteio se quiser pedir à turma um número para testar no próximo slide.
+**Aponte o que muda.** No início, nenhuma transição foi registrada. Em câmera lenta, observe qual par entra e em que linha a barra é atualizada. A rajada acelera a demonstração e salta para o resultado do livro. No quadro tridimensional, destaque Q → U: 3.392 de 3.392 no livro e na edição usada, não em todo o português. No painel junto ao vídeo, compare a fila do espaço: A–Z mais um espaço simples entre palavras, sem símbolo de início ou fim. Zero contagens significa que a probabilidade ainda não está definida. O vídeo compara a linha A de quatro livros e fecha com V → VI → VIG. Use o próximo slide para demonstrar o sorteio.
 -->
 
 ---
 
 # Que letra cai na faixa?
 
-<div class="markov-slide-deck">No modelo de digrama, só a letra anterior determina a distribuição da próxima. A régua de 1.000 posições é uma aproximação.</div>
+<div class="markov-slide-deck">Um <b>digrama</b> é um par de letras consecutivas. Sorteie a segunda letra e use-a para mudar o contexto do próximo passo.</div>
 
 <MarkovRuler />
 
-<MarkovWordLengths />
-
-<!-- Peça um inteiro de 1 a 1.000. Mostre as faixas antes de aplicar. Começando em A, 500 cai no intervalo 452–573 e sorteia O. Use 500, 854, 147 e 868 para reproduzir AOTAS, sempre avançando a letra de contexto. A régua de 1.000 aproxima a distribuição; quantidades muito pequenas podem não receber posições. No painel de comprimentos, sorteie primeiro o tamanho e só depois as letras: nenhuma das cinco sequências é escolhida pronta. -->
+<!-- Comece em A. O botão Sortear mostra o número, destaca a faixa e propõe o par, mantendo a sequência. Peça à turma para ler A → letra antes de usar. Só depois use a letra e mostre a mudança na régua. A escala de 1.000 aproxima a distribuição. Reiniciar repõe A. O exemplo manual continua disponível no trigrama do próximo slide. -->
 
 ---
 
