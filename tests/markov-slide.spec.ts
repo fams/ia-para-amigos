@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 
 test('sortear propõe um digrama e usar muda a sequência e a régua', async ({ page }) => {
-  await page.goto('/ia-para-amigos/9')
+  await page.goto('/ia-para-amigos/10')
   const slide = page.locator('.slidev-page:visible')
   const draw = slide.getByRole('button', { name: 'Sortear próxima letra', exact: true })
   const use = slide.getByRole('button', { name: 'Usar letra sorteada', exact: true })
@@ -41,7 +41,7 @@ test('sortear propõe um digrama e usar muda a sequência e a régua', async ({ 
 })
 
 test('dois antecedentes mudam a faixa; sem evidência não há sorteio', async ({page}) => {
-  await page.goto('/ia-para-amigos/10')
+  await page.goto('/ia-para-amigos/11')
   const slide=page.locator('.slidev-page:visible')
   const input=slide.getByRole('textbox',{name:'Número da turma'})
   const apply=slide.getByRole('button',{name:'Aplicar número'})
@@ -81,7 +81,7 @@ test('dois antecedentes mudam a faixa; sem evidência não há sorteio', async (
 
 test('sorteio e uso são dois toques distintos no telefone', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.goto('/ia-para-amigos/9')
+  await page.goto('/ia-para-amigos/10')
   const slide = page.locator('.slidev-page:visible')
   const draw = slide.getByRole('button', { name: 'Sortear próxima letra', exact: true })
   const use = slide.getByRole('button', { name: 'Usar letra sorteada', exact: true })
@@ -101,7 +101,7 @@ test('sorteio e uso são dois toques distintos no telefone', async ({ page }) =>
 
 test('no trigrama, Sortear usa a mesma régua que o modo manual', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.goto('/ia-para-amigos/10')
+  await page.goto('/ia-para-amigos/11')
   const slide = page.locator('.slidev-page:visible')
   const input = slide.getByRole('textbox', { name: 'Número da turma' })
   const draw = slide.getByRole('button', { name: 'Sortear', exact: true })

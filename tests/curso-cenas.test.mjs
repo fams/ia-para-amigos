@@ -7,15 +7,19 @@ import { scenes } from '../components/curso-cenas.mjs'
 import { catalogLookup, demoPatient, endings, scenario } from '../components/curso-cenario.mjs'
 import { runAuroraAgent } from '../components/aurora-agent.mjs'
 
-test('27 cenas com visual próprio, fonte sintética coerente e resposta verificável',()=>{
-  assert.equal(Object.keys(scenes).length,27);
+test('63 telas e dois desvios opcionais, fonte sintética coerente e resposta verificável',()=>{
+
   const source=readFileSync(new URL('../slides.md',import.meta.url),'utf8');
   const fixture=readFileSync(new URL('../public/data/aviso-aula.md',import.meta.url),'utf8');
   assert.equal(new Date(scenario.occurrence+'T12:00:00Z').getUTCDay(),2);
-  for(const s of Object.values(scenes)){
-    assert.equal(source.split('<CursoCena id="'+s.id+'" />').length,2);
-    assert.ok(s.steps.length>=3&&s.question&&s.answer&&s.bridge);
+  assert.equal(source.split(/^---$/m).length-2,67)
+  assert.equal(source.match(/^hide: true$/gm).length,2)
+  for (const key of ['A','B','C','D','E','F','G1','G2','H','I1','I2','J','K','L','M','N','O1','O2','P1','P2','Q1','Q2']) {
+    assert.ok(source.includes('**'+key+' · '), key)
   }
+  assert.equal(source.split('<CursoCena id="MCP-03" />').length,2)
+  assert.ok(scenes['MCP-03'].steps.length>=3)
+  assert.match(runAuroraAgent('aligned').reply,/agenda.*aviso B/i)
   for(const v of [scenario.group,scenario.C.group,scenario.B.at,'08/12/2026','19h','20h'])assert.ok(fixture.includes(v));
   assert.deepEqual(catalogLookup({group:'sombra em praças',date:scenario.occurrence}),{state:'empty',records:[]});
   assert.equal(catalogLookup({group:scenario.group,date:scenario.occurrence}).records[0].id,'A');

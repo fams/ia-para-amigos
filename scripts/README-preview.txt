@@ -1,10 +1,20 @@
-Aula dos Amigos | Prévia dos slides para revisão
+Aula dos Amigos
 
-Execute na pasta extraída:
-  Windows:   py apresentar.py
-  Mac/Linux: python3 apresentar.py
+Extraia o ZIP e abra um terminal na pasta que contém apresentar.py.
+No Windows, execute py apresentar.py
+No macOS ou Linux, execute python3 apresentar.py
 
-Abra http://127.0.0.1:8765/ia-para-amigos/5 para começar na história de Markov.
-Slides 5–6: história; 7: digrama; 8: trigrama. Use Ctrl+C para encerrar.
-O servidor roda só neste computador. Python 3 é suficiente; não precisa instalar pacotes.
-Para prévias geradas de código de terceiros, revise as mudanças antes de executar.
+Abra http://127.0.0.1:8765/ia-para-amigos/1 no navegador.
+Use as setas para mudar de tela e os controles para experimentar.
+O servidor aceita conexões somente neste computador. Pressione Ctrl+C para encerrar.
+
+5      Probabilidade e frequência observada
+9–11   Filme de Markov, sorteio e comparação
+15–16  Jogo e perceptron
+24–33  Embeddings, atenção e geração
+38–41  Busca e RAG
+42–48  Ferramentas, skills e MCP
+49–57  Caso Aurora e avaliação
+58–63  Oficina e revisão às cegas
+
+No build padrão, os vídeos vêm da prévia pública. No pacote com os dois MP4 locais, a aula funciona sem internet. Leituras externas e integrações reais dependem de conexão e acesso.

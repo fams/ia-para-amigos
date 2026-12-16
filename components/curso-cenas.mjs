@@ -172,8 +172,8 @@ export const scenes = Object.fromEntries([
   ],
   [
     "MCP-03",
-    "Integre uma ferramenta no ChatGPT e no Claude",
-    "Compare como conectar o mesmo servidor MCP de leitura nas duas aplicações.",
+    "Como testar a conexão no ChatGPT e no Claude?",
+    "Simulação com prontuário fictício DEMO-01. Estes botões não conectam nenhuma conta.",
     "workshop",
     [
       "Configure o endereço e a autenticação",
@@ -182,7 +182,7 @@ export const scenes = Object.fromEntries([
     ],
     "O que você verifica além do texto da resposta?",
     "Confira se houve chamada permitida, quais parâmetros foram enviados e o que a ferramenta devolveu.",
-    "O ensaio usa um prontuário fictício. Na Aurora, voltamos à consulta de agenda."
+    "Para comprovar a integração, confira a chamada no serviço. Agora voltamos à Aurora."
   ],
   [
     "AG-01",

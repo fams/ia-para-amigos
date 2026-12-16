@@ -17,5 +17,5 @@ class Handler(SimpleHTTPRequestHandler):
 
 if __name__ == '__main__':
     with ThreadingHTTPServer(('127.0.0.1', 8765), Handler) as server:
-        print('Abra http://127.0.0.1:8765/ia-para-amigos/5 (Ctrl+C para encerrar).', flush=True)
+        print('Abra http://127.0.0.1:8765/ia-para-amigos/1 (Ctrl+C para encerrar).', flush=True)
         server.serve_forever()

@@ -29,7 +29,7 @@ export function runAuroraAgent(runId) {
 
   // A política de decisão lê o retorno anterior antes de propor a próxima ação.
   if (agenda.startsWith('20h ·')) {
-    return finish('B', 'Agenda e aviso B coincidem no horário. Pare com uma consulta e cite as duas fontes.')
+    return { history, calls, budget, reply: 'Horário registrado de 20h na agenda consultada e no aviso B.', reason: 'Agenda e aviso B coincidem no horário. Status atual pendente. Falta consultar o quadro ou pedir confirmação à coordenação.' }
   }
   const proposal = 'Consultar o quadro oficial porque as fontes divergem'
   if (options.denyBoard || calls >= budget) {
@@ -46,5 +46,6 @@ export function runAuroraAgent(runId) {
     D: 'O quadro está indisponível. O horário atual continua sem confirmação.',
   }[key]
   history.push({ proposal, policy: 'Leitura permitida · 2 consultas usadas', observation })
-  return finish(key, endings[key][2])
+  return finish(key, key === 'B' ? 'A coordenação confirmou a mudança no quadro para a Aurora de 08/12.' :
+    key === 'D' ? 'B comunicou 20h. O quadro falhou. Confirme o status com a coordenação.' : endings[key][2])
 }

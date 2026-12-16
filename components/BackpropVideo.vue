@@ -1,5 +1,6 @@
 <script setup>
-const url = 'https://fams.github.io/ia-para-amigos-preview/videos/backprop-manim'
+const videoBase = import.meta.env.VITE_AULA_OFFLINE === '1' ? import.meta.env.BASE_URL : 'https://fams.github.io/ia-para-amigos-preview/'
+const url = videoBase + 'videos/backprop-manim'
 </script>
 
 <template>

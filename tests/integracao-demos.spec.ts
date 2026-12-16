@@ -4,7 +4,7 @@ for (const width of [1280, 390]) {
   test(`mídia, ressalvas e ação real do Flappy · ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 800 })
     const active = page.locator('.slidev-page:visible .slidev-layout')
-    await page.goto('/ia-para-amigos/8')
+    await page.goto('/ia-para-amigos/9')
     await expect(active.getByText(/3\.392\/3\.392 nesta edição/)).toBeVisible()
     const video = active.locator('video')
     const poster = await video.getAttribute('poster')
@@ -14,15 +14,15 @@ for (const width of [1280, 390]) {
     expect(response.status()).toBe(206)
     expect(response.headers()['content-type']).toContain('video/mp4')
 
-    await page.goto('/ia-para-amigos/9')
+    await page.goto('/ia-para-amigos/10')
     await expect(active.locator('.markov-slide-deck')).toContainText('Um digrama é um par de letras consecutivas.')
     await expect(active.getByTestId('markov-digram')).toHaveText('A → ?')
 
-    await page.goto('/ia-para-amigos/15')
+    await page.goto('/ia-para-amigos/16')
     await expect(active.getByRole('link', { name: 'Referência do conceito: Rosenblatt (1958)' }))
       .toHaveAttribute('href', 'https://pubmed.ncbi.nlm.nih.gov/13602029/')
 
-    await page.goto('/ia-para-amigos/16')
+    await page.goto('/ia-para-amigos/15')
     await expect(active.getByText('Pesos ajustados à mão. O jogo não aprende nesta demonstração.')).toBeVisible()
     const iframe = active.locator('iframe')
     const clipping = await active.evaluate(async el => {

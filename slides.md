@@ -21,17 +21,76 @@ defaults:
 
 <OpeningVignette :scene="1" />
 
+<!--
+**A · 00–04 min**
+
+*Aguarde duas respostas antes de mencionar a palavra fonte.*
+
+Se eu perguntar isso agora e o chat me disser “mudou para as oito”, quem aqui mudaria a hora de sair de casa? O que vocês iam pedir antes?
+
+Talvez ele escreva uma resposta impecável. Quero separar duas curiosidades. Como ele escreveu aquela frase? E como eu vou descobrir se posso sair de casa uma hora mais tarde?
+-->
+
 ---
 
 <OpeningVignette :scene="2" />
+
+<!--
+**A · 00–04 min**
+
+*Peça um exemplo à sala. Compare recomendar com escrever.*
+
+O streaming olha para o que eu assisti e sugere um filme.
+
+
+-->
 
 ---
 
 <OpeningVignette :scene="3" />
 
+<!--
+**A · 00–04 min**
+
+A gente chama de inteligência artificial um conjunto bem amplo de sistemas que realizam tarefas como reconhecer imagens, recomendar um filme ou produzir texto. O teclado usa o que eu escrevi. Hoje vamos acompanhar o modelo de linguagem de grande porte, o LLM, que gera texto num chat. “Vou chegar mais...” O que apareceu na cabeça de vocês?
+-->
+
 ---
 
-<OpeningVignette :scene="4" />
+<PerguntasAula scene="palpites" />
+
+<!--
+**A · 00–04 min**
+
+*Peça dois palpites antes de mostrar os finais.*
+
+“Para escapar da chuva, ele abriu o...” Agora, “Para entrar em casa, ele abriu o...” O fim que eu dei a vocês foi exatamente o mesmo. Quem trocou de resposta? Qual palavra lá atrás fez você trocar?
+
+Se você pensou em guarda-chuva e depois em portão, já viu o efeito. Outra resposta também vale. Até aqui a gente tem palpites. Para falar em frequência, vamos precisar contar.
+
+**O que podemos afirmar a partir do voto da sala?**
+
+**Resposta esperada**  
+Uma pista anterior mudou as expectativas de algumas pessoas. Ainda não medimos a frequência dessas palavras num livro.
+
+> Vamos voltar no tempo por uma razão bem simples. Se eu trocar a próxima palavra pela próxima letra, consigo mostrar a vocês a conta inteira.
+-->
+
+---
+
+<Bolinhas />
+
+<!--
+**B · 04–07 min**
+
+*Antes de medir as letras, vamos separar observação e probabilidade. Alterne o modelo e as três amostras. Cada barra muda de caminhos possíveis para contagem de quedas.*
+
+Esta bolinha vai bater nos pinos e cair numa das sete casas. Um sorteio dá um resultado. A distribuição diz como as chances se repartem entre todas as casas. Ela tem de cair em algum lugar. Se eu somar as chances de todas as casas, dá 100%, ou 1.
+
+Vamos olhar a casa do meio. De dez bolinhas, cinco caíram aqui. Então a chance é de 50%? Calma. Cinquenta por cento foi o que aconteceu nessas dez quedas. A isso a gente chama frequência observada.
+
+Com cem, deu 28%. Com mil, 28,4%. A chance calculada para esse tabuleiro ideal é 31,25%. Reparem que continua havendo diferença. A lei dos grandes números diz que, sob condições adequadas, a proporção tende à chance à medida que repetimos o experimento. Ela pode até se afastar por um tempo.
+-->
 
 ---
 
@@ -39,7 +98,7 @@ defaults:
 
 # Os resultados precisam ser independentes?
 
-<div class="teaching-goal"><b>Objetivo</b><span>Comparar chances com um ou dois antecedentes para ver como o contexto melhora uma previsão simples.</span></div>
+<div class="teaching-goal"><b>De volta a 1906</b><span>No tabuleiro, uma queda não altera a chance da seguinte. E se uma observação influenciar a próxima?</span></div>
 
 <CourseVisuals mode="markov" />
 
@@ -52,9 +111,13 @@ defaults:
 
 <div class="markov-source"><a href="https://doi.org/10.1016/j.laa.2003.12.041">Fonte histórica: Basharin, Langville e Naumov (2004)</a></div>
 
-<!-- Por independentes, entenda que saber um resultado não altera as chances do outro. Num jogo de moedas ideal isso pode ser razoável; numa sequência de letras, é uma questão empírica. Não diga que dependência garante a lei dos grandes números. -->
+<!--
+**B · 04–07 min**
 
-<!-- Checagem rápida: Mostre o número sorteado e peça a faixa, a letra resultante e o antecedente usado. -->
+*Aponte o retrato e diferencie a demonstração matemática do levantamento posterior.*
+
+Neste tabuleiro, uma queda não muda a chance da seguinte. Isso é independência. No começo do século passado, discutia-se se ela era indispensável para as médias se estabilizarem. Em 1906, Markov mostrou que certas sequências dependentes também admitem essa regularidade.
+-->
 
 ---
 
@@ -66,42 +129,67 @@ Em *Evguêni Oniéguin*, Markov marcou **20.000 letras** como vogais ou consoant
 
 <div class="markov-history-chart">
   <div class="markov-key"><span>■ Vogal</span><span>■ Consoante</span></div>
-  <div class="markov-history-row"><b>Depois de vogal</b><div class="markov-history-track" role="img" aria-label="Depois de vogal, cerca de 12,8% de vogais"><i style="width:12.8%"></i><em style="width:87.2%"></em></div></div>
-  <div class="markov-history-row"><b>Depois de consoante</b><div class="markov-history-track" role="img" aria-label="Depois de consoante, cerca de 66,3% de vogais"><i style="width:66.3%"></i><em style="width:33.7%"></em></div></div>
+  <div class="markov-history-row"><b>Após vogal, 12,8% V</b><div class="markov-history-track" role="img" aria-label="Depois de vogal, cerca de 12,8% de vogais"><i style="width:12.8%"></i><em style="width:87.2%"></em></div></div>
+  <div class="markov-history-row"><b>Após consoante, 66,3% V</b><div class="markov-history-track" role="img" aria-label="Depois de consoante, cerca de 66,3% de vogais"><i style="width:66.3%"></i><em style="width:33.7%"></em></div></div>
 </div>
 
-<div class="note">A letra anterior muda bastante as chances. Vamos repetir a ideia com o texto integral de <i>Memórias Póstumas de Brás Cubas</i>.</div>
+<div class="note">Cada barra reúne 100% dos casos que começam no mesmo grupo. As proporções diferentes mostram dependência neste texto.</div>
 
 <div class="markov-source"><a href="https://doi.org/10.1017/S0269889706001074">Fonte: Markov (1913), tradução do texto original</a></div>
 
-<!-- Nota de apresentação: cerca de 12,8% de vogais depois de uma vogal, contra 66,3% depois de uma consoante. Duas barras de igual largura, cada uma com o próprio denominador. A contagem histórica é no trecho russo; a demonstração seguinte usa pares e trincas de letras internas a palavras de Memórias Póstumas de Brás Cubas. Os recortes não são diretamente comparáveis. -->
+<!--
+**B · 04–07 min**
+
+*Mostre os denominadores de cada grupo.*
+
+Em 1913 ele examinou 20 mil letras de um texto de Pushkin. Depois de vogal, vieram 12,8% de vogais. Depois de consoante, 66,3%. Quem está dentro dos 100% de cada barra?
+
+**O que mudou entre as duas contagens?**
+
+**Resposta esperada**  
+O grupo de partida. Se as letras fossem independentes, esperaríamos aproximadamente a mesma proporção de vogais nos dois grupos. As barras mostram dependência no texto. A demonstração matemática sobre estabilização é uma questão distinta.
+-->
 
 ---
 
-# Veja as consoantes e vogais, letra por letra
+# O que vem depois de cada letra?
 
-<div class="markov-slide-deck">Abertura do capítulo I de <i>Memórias Póstumas de Brás Cubas</i> (1881). Leia sem espaços e conte o que vem depois de cada letra.</div>
+<div class="markov-slide-deck">Abertura do capítulo I de <i>Memórias Póstumas de Brás Cubas</i> (1881). Sem espaços, 16 pares. O filme exclui as duas passagens entre palavras e conta 14.</div>
 
 <CourseVisuals mode="machado" />
 
 <MarkovLetterEvolution />
 
 <!--
-**Mostre a contagem crescendo.** «Algum tempo hesitei» são as três primeiras palavras do capítulo I, na própria transcrição da edição de 1881. Marque V (vogal) ou C (consoante). Ignore espaços e acentos, unindo as letras numa sequência só. A primeira letra não forma um par. A → L é V → C, L → G é C → C e G → U é C → V.
+**B · 04–07 min**
 
-**Ao final:** 17 letras formam 16 pares: depois de vogal, 1 vogal e 6 consoantes; depois de consoante, 6 vogais e 3 consoantes. Este trecho curto é uma demonstração, não a estatística do romance. Aqui cruzamos as fronteiras entre palavras ao ignorar espaços; as réguas do livro contam só dentro das palavras. Já a variante de 27 símbolos mantém o próprio espaço como símbolo, sem saltar sobre ele.
+*Avance A, L e G. Ao passar para o filme, descarte as duas fronteiras entre palavras.*
+
+> Vamos pegar Machado. O A abre a linha. O L registra o primeiro par. O G registra o segundo. E se eu der uma linha a cada letra?
 -->
 
 ---
 
-# Como o texto vira uma distribuição
+# Como fazer uma tabela escrever?
+
+<div style="text-align:center;font-size:18px;margin:12px">No filme, só valem pares na mesma palavra. A linha indica a letra anterior e a coluna, a próxima.</div>
 
 <MarkovVideo />
+
+<div style="font-size:18px;text-align:center;margin:10px">A cor mostra a contagem. A altura mostra a proporção dentro da linha. Cada linha observada soma 1.</div>
 
 <MarkovSpace />
 
 <!--
-**Aponte o que muda.** No início, nenhuma transição foi registrada. Em câmera lenta, observe qual par entra e em que linha a barra é atualizada. A rajada acelera a demonstração e salta para o resultado do livro. No quadro tridimensional, destaque Q → U: 3.392 de 3.392 no livro e na edição usada, não em todo o português. No painel junto ao vídeo, compare a fila do espaço: A–Z mais um espaço simples entre palavras, sem símbolo de início ou fim. Zero contagens significa que a probabilidade ainda não está definida. O vídeo compara a linha A de quatro livros e fecha com V → VI → VIG. Use o próximo slide para demonstrar o sorteio.
+**C · 07–11 min**
+
+*Passe os 83 segundos sem narrar por cima. Aos 48 s entram os outros livros. Aos 58 s compare a linha de A. Aos 72 s observe V, VI e VIG.*
+
+Na frase curta nós pulamos os espaços. Agora o par tem de estar dentro da mesma palavra. Prestem atenção em duas coisas. Onde a letra que chegou vai cair? E o que a altura das barras quer dizer quando a tabela gira?
+
+A cor escureceu com a contagem. Para dar altura à barra, dividimos cada contagem pelo total da sua linha. Em cada linha que tem observações, as chances somam 1. Na edição usada de Brás Cubas, todas as 3.392 vezes em que Q teve outra letra em seguida, veio U.
+
+Nos quatro livros, comparamos a mesma pergunta, “depois de A, o que vem?”. Há semelhanças e diferenças. Quatro livros permitem essa comparação. Ainda não sabemos quanto se deve ao autor ou à época.
 -->
 
 ---
@@ -112,19 +200,38 @@ Em *Evguêni Oniéguin*, Markov marcou **20.000 letras** como vogais ou consoant
 
 <MarkovRuler />
 
-<!-- Comece em A. O botão Sortear mostra o número, destaca a faixa e propõe o par, mantendo a sequência. Peça à turma para ler A → letra antes de usar. Só depois use a letra e mostre a mudança na régua. A escala de 1.000 aproxima a distribuição. Reiniciar repõe A. O exemplo manual continua disponível no trigrama do próximo slide. -->
+<!--
+**C · 07–11 min**
+
+*Sorteie e faça uma pausa antes de anexar.*
+
+O que está escrito até agora? Só A. O sorteio fez uma proposta. Alguém aqui vai apertar “Usar letra sorteada”. Qual régua vocês querem que eu abra agora?
+
+A da letra que acabou de entrar. Olhem o que a gente fez. A saída da primeira escolha passou a fazer parte da segunda previsão. Se eu repetir, a tabela começa a escrever. A régua de mil posições aproxima as frequências do livro.
+-->
 
 ---
 
 # E se olharmos duas letras?
 
-<div class="markov-slide-deck">Mais contexto pode ajudar, mas pares raros têm poucos exemplos. Esses modelos contam letras, sem usar o significado.</div>
+<div class="markov-slide-deck">As faixas mudam com o contexto. Para saber se a previsão melhorou, precisamos testar em outro texto.</div>
 
 <MarkovComparison />
 
 <MarkovRuler trigram />
 
-<!-- Compare U, QU e OU usando o número 500. Os três usam Memórias Póstumas de Brás Cubas com a mesma normalização, sem acentos e apenas dentro das palavras. Mostre que os resultados das amostras ilustram uma possibilidade, não avaliam a qualidade. Não há palpite para um contexto sem observações. -->
+<!--
+**C · 07–11 min**
+
+*Compare o número 500 depois de U, QU e OU.*
+
+**O número mudou? Então por que saíram L, E e T?**
+
+**Resposta esperada**  
+Mudou o contexto e, com ele, a distribuição. Para saber se ficou melhor, teríamos de testar em texto separado. Contextos raros podem ter poucos exemplos.
+
+> Já que depois de Q o U era tão esperado, quanto de novidade ele trouxe?
+-->
 
 ---
 
@@ -137,7 +244,7 @@ Em *Evguêni Oniéguin*, Markov marcou **20.000 letras** como vogais ou consoant
 <div class="shannon-hero">
 <div>
 <div class="shannon-guess-row"><b>Sem contexto</b><div class="shannon-tiles" aria-label="Letra desconhecida"><span class="shannon-slot">?</span></div></div>
-<div class="shannon-guess-row"><b>Com contexto</b><div class="shannon-tiles" aria-label="Q, U, E, letra desconhecida"><span>Q</span><span>U</span><span>E</span><span class="shannon-slot">?</span></div></div>
+<details><summary style="font-size:20px;cursor:pointer">Revelar as letras anteriores</summary><div class="shannon-guess-row"><b>Com contexto</b><div class="shannon-tiles"><span>Q</span><span>U</span><span>E</span><span class="shannon-slot">?</span></div></div></details>
 <div class="note">Em Markov, o contexto muda as chances.<br><b>Shannon usa regularidades para medir incerteza e poupar bits.</b></div>
 <div class="markov-source"><a href="https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf">Shannon, 1948</a> · <a href="https://doi.org/10.1002/j.1538-7305.1951.tb01366.x">Shannon, 1951</a></div>
 </div>
@@ -145,18 +252,16 @@ Em *Evguêni Oniéguin*, Markov marcou **20.000 letras** como vogais ou consoant
 </div>
 
 <!--
-**1 min | Comece pela turma.** Peça uma letra sem dar contexto; depois aponte as fichas Q, U, E e «?» e recolha dois ou três palpites. M de QUEM, R de QUER e D de QUEDA são possíveis. O objetivo não é acertar a letra que o professor pensou; é notar que o contexto muda o conjunto de palpites plausíveis. Exemplo em português criado para a aula, não um resultado do artigo nem uma medição de Memórias Póstumas de Brás Cubas.
+**D · 11–13 min**
 
-**História em uma frase.** Mostre o retrato, sem atribuir uma data à fotografia. Em 1948, nos Bell Labs, Shannon formalizou a informação e ilustrou regularidades do inglês com aproximações por letras, digramas e trigramas. Em 1951, usou palpites humanos da próxima letra, dado o texto anterior, para estimar a entropia do inglês impresso.
+*Peça um palpite antes de abrir as letras.*
 
-**Transição:** «Se eu já espero certas letras, todas carregam a mesma surpresa quando aparecem?»
+Shannon mudou a pergunta. Depois de ver o começo, quanto de incerteza ainda sobra?
 -->
-
-<!-- Checagem rápida: No exemplo A mais frequente, peça para apontar em qual das duas codificações ele gasta menos bits. -->
 
 ---
 
-<div class="eyebrow">Shannon · Surpresa e entropia</div>
+<div class="eyebrow">Shannon · 16 fichas fictícias por fileira</div>
 
 # O que é raro surpreende mais
 
@@ -165,11 +270,11 @@ Em *Evguêni Oniéguin*, Markov marcou **20.000 letras** como vogais ou consoant
 <div class="note"><b>Entropia</b> é a surpresa média, levando em conta a frequência de cada possibilidade.</div>
 
 <!--
-**1 min | Conte as fichas.** Cada quadrado representa um sinal; cada linha tem 16 fichas. As quatro cores ajudam a acompanhar os mesmos sinais no próximo slide. Em cima, nenhum favorito. Embaixo, A aparece em metade das vezes e D em apenas duas de 16. Se o próximo for D, a surpresa é maior do que se for A. Mas A pesa mais na média. As frequências são inventadas para a aula.
+**D · 11–13 min**
 
-**Cuidado:** informação aqui não quer dizer importância, significado ou verdade. Entropia caracteriza a distribuição que estamos usando. Se perguntarem pelos números, a distribuição de cima tem 2 bits de entropia por sinal; a de baixo, 1,75. Não precisa mostrar logaritmos.
+Na primeira fileira há quatro fichas de cada letra. Na outra há oito A, quatro B, dois C e dois D. Se eu tirar um D da segunda, você se surpreende mais do que se eu tirar um A. Mas a pergunta sobre a fileira inteira é outra. Em qual delas vocês ficam mais no escuro antes de eu tirar a ficha?
 
-**Transição:** «Dá para transformar essa diferença em economia de bits?»
+Na primeira, todas as opções têm a mesma chance. A medida da surpresa média, levando em conta a chance de cada saída, é a entropia.
 -->
 
 ---
@@ -180,55 +285,62 @@ Em *Evguêni Oniéguin*, Markov marcou **20.000 letras** como vogais ou consoant
 
 <ShannonBits />
 
+<div style="font-size:17px;margin-top:14px">Um bit vale 0 ou 1. Com a tabela conhecida, 010111 representa A, B e D. Agora, como descobrir quais pistas importam sem escrever todas as regras?</div>
+
 <!--
-**2 min | Primeiro, peça um palpite.** A encurtou de dois bits para um. C e D ficaram mais caros. A economia em A compensa? Clique para revelar: código fixo 16 × 2 = 32 bits; variável 8 × 1 + 4 × 2 + 2 × 3 + 2 × 3 = 28 bits. Aponte as quatro células vazias: as duas tiras têm a mesma escala e cada célula é um bit. As cores atribuem os bits ao sinal que os originou, não indicam zero ou um. A economia é de 4 bits (12,5%), sem contar o custo de comunicar a tabela. Neste exemplo, a tabela é conhecida pelos dois lados.
+**D · 11–13 min**
 
-**Mostre que volta ao original.** Escreva 010111 e leia da esquerda para a direita: 0 | 10 | 111 dá A, B, D. As barras são só para explicar; não foram transmitidas. Nenhum código é começo de outro, então a separação não depende de adivinhar. O quadro é um exemplo didático de código sem prefixos, não um algoritmo atribuído a Shannon.
+*Mostre o código de 32 e 28 bits com a tabela já conhecida.*
 
-**Feche o elo com Markov.** Aqui usamos uma tabela única, sem olhar para trás. Um compressor que use contexto pode usar chances diferentes dependendo das letras anteriores. Para valer a pena, o modelo precisa funcionar em texto novo e a economia tem de superar os custos extras. Não diga que toda mensagem encurta ou que prever texto é o mesmo que compreender.
+Um bit pode assumir dois valores, 0 ou 1. Se quem escreve e quem lê conhecem a tabela, dá para gastar menos bits com o sinal mais frequente. Com as mesmas 16 fichas, a mensagem passou de 32 para 28 bits e dá para ler tudo de volta. A regularidade serviu para economizar.
 
-**Passagem para o próximo bloco:** «Até aqui, nós contamos regularidades ou escrevemos o código à mão. Como fazer uma máquina aprender a dar peso às pistas?»
+**O D ficou mais importante por ser raro?**
+
+**Resposta esperada**  
+Ele ficou mais inesperado nessa distribuição. A importância depende do que a mensagem significa para alguém.
+
+> Guardem essa ideia de surpresa. Daqui a pouco vamos medir o erro de uma rede olhando a chance que ela deu à resposta certa. Antes, quero que vocês controlem um pássaro.
 -->
 
 ---
 
-<div class="eyebrow">02 · Aprender padrões</div>
+# Que pista faz o pássaro bater a asa?
 
-# Regras escritas ou padrões aprendidos?
+<FlappyCanonical />
 
-<div class="teaching-goal"><b>Objetivo</b><span>Prever como um peso muda a ação do pássaro para ver o que os pesos controlam.</span></div>
+<!--
+**E · 13–17 min**
 
-<div class="cards two">
-<div><b>IA simbólica</b><p>Representações explícitas e regras de manipulação.</p></div>
-<div><b>IA neural</b><p>Parâmetros ajustados a partir de exemplos e objetivos.</p></div>
-</div>
+*Congele o jogo e peça um palpite antes de explicar os pesos.*
 
-<div class="note">Um único desvio: linguagem, Chomsky e Skinner. Comparar perguntas e limites sem tratar o sucesso de LLMs como refutação automática de uma teoria.</div>
+O pássaro está caindo, o vão está aqui na frente. Se eu der o controle para vocês, apertam o botão agora ou esperam? Que informação vocês usaram?
 
-<!-- Checagem rápida: Fixe a cena e os demais pesos; peça a previsão antes de executar um quadro. -->
+Eu poderia tentar escrever uma regra para cada situação. Outra possibilidade é dar um peso a cada pista. Uma pista puxa a decisão para um lado, outra puxa para o outro. Esse tipo de decisão aparece no perceptron, estudado por Rosenblatt nos anos 1950.
+-->
 
 ---
 
-# Um neurônio artificial, por dentro
+# Como o perceptron combina as pistas?
 
 <MicroNeuron />
 
 <div class="markov-source"><a href="https://pubmed.ncbi.nlm.nih.gov/13602029/">Referência do conceito: Rosenblatt (1958)</a></div>
 
 <!--
-**Siga o desenho da esquerda para a direita.** Cada círculo à esquerda contém um sinal. Cada seta tem o seu peso: é um multiplicador, não outra entrada. Σ junta as três contribuições com o viés. No limiar de zero ou mais, a saída é 1; abaixo, é 0.
+**E · 13–17 min**
 
-**Interação.** Mantenha os demais pesos fixos, passe o peso 1 de 0,5 a 0,1 e aponte onde a saída vira. Use Reiniciar pesos para voltar. Os valores mudam porque alguém ajusta os controles: não é treinamento automático.
--->
+*Depois da conta volte uma tela e mude um único peso no jogo para conferir a decisão.*
 
----
+A primeira pista, com peso 0,5, contribui com 0,40. A segunda tira 0,15. A terceira tem peso zero. Sobram 0,25. O viés é um ajuste de base que está em zero. Aqui a regra é simples. Se o total chegar a zero ou passar dele, a saída é um.
 
-# Flappy Bird: o perceptron no comando
+Agora eu vou reduzir o primeiro peso para 0,1. Antes de mexer, alguém arrisca o que acontece? A primeira parcela cai para 0,08. Tirando 0,15, dá menos 0,07. A decisão virou.
 
-<FlappyCanonical />
+**Se agora ele foi mais longe, quem aprendeu a jogar?**
 
-<!--
-**Compare em passos.** Pause e observe os sinais do jogo entrando pelos nós x. Cada peso w multiplica uma entrada; o viés entra como termo adicional. A soma passa por um limiar e a saída decide bater a asa (1) ou não (0). Troque um peso ou o viés, repita o passo a partir do mesmo estado e confira se mudou a ação. Em modo manual, o jogo obedece à pessoa, não ao perceptron. Este demonstrador usa pesos escolhidos à mão, não treinados.
+**Resposta esperada**  
+Nós ajustamos os pesos. O programa só executou a decisão. Sortear valores também não usa o erro para orientar a mudança.
+
+> E se eu der exemplos e deixar o próprio treino descobrir quais pesos vale a pena mudar?
 -->
 
 ---
@@ -240,11 +352,12 @@ Em *Evguêni Oniéguin*, Markov marcou **20.000 letras** como vogais ou consoant
 <LearningBridge scene="hand" />
 
 <!--
-Fala: no Flappy nós escolhemos pesos para fazer a demonstração funcionar. No MNIST, damos exemplos e uma medida de perda; o ciclo ajusta parâmetros.
-Abra com a pergunta: se ninguém escolher os pesos, como a rede sabe quais números mudar? Deixe a turma elaborar. No próximo slide, mostre primeiro onde ficam esses pesos; depois a turma verá a previsão e o ajuste.
--->
+**F · 17–22 min**
 
-<!-- Checagem rápida: Se o palpite permanece errado, pergunte se a perda pode cair mesmo assim, e por quê. -->
+*Compare os pesos ajustados à mão com os pesos ajustados pelo treino.*
+
+
+-->
 
 ---
 
@@ -253,8 +366,11 @@ Abra com a pergunta: se ninguém escolher os pesos, como a rede sabe quais núme
 <HiddenLayerIntro />
 
 <!--
-Mostre as três colunas antes do vídeo. A imagem fornece 28 × 28 valores. Cada neurônio da camada oculta calcula uma combinação ponderada dos 784 pixels, inclui um viés e passa o resultado pela ReLU, que deixa o positivo e corta o negativo para zero. Cada unidade usa pesos próprios; as 32 respostas intermediárias alimentam os 10 escores.
-Pergunta rápida: o rótulo verdadeiro está na camada oculta? Não. Ele é usado no treino para medir a perda, não é uma entrada para classificar a imagem. "Oculta" quer dizer intermediária, não misteriosa nem invisível aos pesquisadores. Reticências abreviam os nós, não conexões esparsas. Os escores ainda não são probabilidades.
+**F · 17–22 min**
+
+*ReLU passa os valores positivos e zera os negativos.*
+
+Uma fotografia de 28 por 28 tem 784 pontos. Cada ponto entra como um número. A primeira camada recebe esses valores. A camada do meio combina os pontos e produz 32 sinais. Onde está escrito ReLU, pensem numa regra que deixa passar um valor positivo e zera o negativo.
 -->
 
 ---
@@ -264,8 +380,13 @@ Pergunta rápida: o rótulo verdadeiro está na camada oculta? Não. Ele é usad
 <LearningBridge scene="pipeline" />
 
 <!--
-Fala: este é um dígito real do conjunto de teste. Os pixels entram, a rede produz dez pontuações e o maior valor vira o palpite. A perda usa a probabilidade atribuída ao rótulo verdadeiro: quanto menor essa probabilidade, maior a penalidade. Um palpite não muda só porque a perda já caiu um pouco.
-Pergunta: se o rótulo é 7 e o palpite também é 7, o que ainda podemos medir? A confiança e a perda, sem confundir confiança com certeza.
+**F · 17–22 min**
+
+*Peça o dígito antes de mostrar o gabarito.*
+
+Na saída ficam dez pontuações, uma para cada dígito. Para ler como chances, a rede converte esse placar em valores positivos que somam 1. As porcentagens que vocês veem já passaram por essa conversão.
+
+O gabarito estava comigo. Quem viu o desenho foi a rede. Agora eu olho quanta chance ela deu ao dígito certo. Lembram da surpresa? Se a resposta certa parecia muito improvável para ela, a perda é alta.
 -->
 
 ---
@@ -275,334 +396,440 @@ Pergunta: se o rótulo é 7 e o palpite também é 7, o que ainda podemos medir?
 <LearningBridge scene="gradient" />
 
 <!--
-Fala: gradientes não são o erro viajando como uma substância. São indicações calculadas pela regra da cadeia: se um peso mudasse um pouco, para que lado a perda tenderia?
-Pergunta: qual etapa realmente muda os pesos? O otimizador, depois que os gradientes foram calculados. Em seguida repetimos com mini-lotes de exemplos de treino. Um gradiente não contém a resposta certa nem altera os pesos sozinho. A taxa de aprendizado controla o tamanho do passo; não é garantia de que a próxima medição cairá em todo exemplo. Inspirado no caminho de volta por camadas do CS50 AI, Harvard: https://cs50.harvard.edu/ai/notes/5/.
+**F · 17–22 min**
+
+
 -->
 
 ---
 
-# Backpropagation: atribuir o erro
+# Quando um peso realmente muda?
 
 <BackpropVideo />
 
 <!--
-Retome o que a turma acabou de ver: o vídeo mostra a entrada, as camadas, as dez saídas, a comparação com o rótulo, a perda e as setas de gradientes no caminho de volta. Diga explicitamente: o otimizador é o passo que altera os pesos.
-Pergunta do vídeo novo: o palpite continua 1 (55% → 53%), mas a probabilidade do 7 correto sobe de 20% → 22%. Ainda errou. O que melhorou? A perda caiu porque a rede deu mais probabilidade ao 7. A acurácia deste exemplo continua zero; não confunda com o 7 real do notebook, que mudou de 6 para 7.
+**F · 17–22 min**
+
+*Vídeo de 39 s. O exemplo simulado é um 7. Separe do 2 real da próxima tela.*
+
+Quando o filme terminar, me digam em que momento um peso realmente mudou.
+
+A volta calcula como pequenas mudanças nos pesos afetariam a perda. É a retropropagação. Quem usa essa informação para dar o passo é o otimizador.
 -->
 
 ---
 
-# Melhorar não é acertar tudo
-
-<LearningBridge scene="results" />
+<PerguntasAula scene="digito" />
 
 <!--
-Fala: os cartões mostram exemplos reais antes/depois. Treino é onde os pesos mudam; teste é uma coleção que ficou de fora. Generalizar é acertar casos novos, não só reproduzir o comportamento nos exemplos que ajustaram os pesos.
-Pergunta: por que ainda há erros? Escrita ambígua, exemplos raros e uma rede pequena; 87,5% no teste significa que há 12,5% de erros neste recorte, não que o modelo “entende” todos os dígitos.
+**F · 17–22 min**
+
+*Amostra 6, índice a partir de zero. Revele as duas medições depois do palpite.*
+
+Era um 2. Antes, a rede apostou em 1. Depois, em 3. Continua errando. Mas a chance que ela deu ao 2 passou de cerca de 10% para 31%. Melhorou em quê?
 -->
 
 ---
 
-# Vamos testar a rede
+# A rede acerta imagens novas?
 
 <DigitLearning />
 
+<div style="font-size:16px">Acertos em 2.000 imagens de teste. Os botões mostram previsões salvas.</div>
+
 <!--
-Antes de clicar em “ver acerto” ou “ver erro”, peça um palpite sobre o dígito e o que foi difícil reconhecer. O teste não ajusta os pesos. Inspiração para prever antes de clicar e separar treino de teste: exercícios do Google ML Crash Course, https://developers.google.com/machine-learning/crash-course/neural-networks/interactive-exercises. No notebook, altere o número de neurônios para um experimento separado.
+**F · 17–22 min**
+
+A perda caiu. Aquele exemplo ainda conta como erro. Os 87,5% são o resultado em duas mil imagens separadas para teste. Os botões mostram registros salvos.
+
+**Que dado preciso guardar fora do treino para saber se ela generalizou?**
+
+**Resposta esperada**  
+Exemplos que ela ainda não usou para ajustar os pesos.
+
+> Até aqui a rede olhava uma imagem e escolhia um dígito. Agora ela vai olhar o que já foi escrito e prever o próximo pedaço de texto.
 -->
 
 ---
 
-# Da visão à linguagem
+<Linguagem scene="tokens" />
 
-<div class="visual-equation"><span>LeNet</span><b>→</b><span>AlexNet</span><b>→</b><span>Redes para sequências</span></div>
+<!--
+**G1 · 22–25 min**
 
-<div class="note">São marcos para conectar ideias, não uma árvore genealógica única. Reconhecer padrões visuais prepara a intuição para aprender representações.</div>
+Na imagem, a gente já tinha os pixels. Quando eu escrevo “chave”, o que vai entrar na rede?
 
-<div class="pending">Este quadro é só uma ponte conceitual. A demonstração de convolução não faz parte deste percurso.</div>
-
----
-
-<div class="eyebrow">03 · Representar e gerar linguagem</div>
-
-# Uma RNN lê em sequência
-
-<div class="teaching-goal"><b>Objetivo</b><span>Explicar como o contexto muda a próxima previsão e como uma cadeia dessas escolhas vira uma resposta.</span></div>
-
-<ConceptSteps :labels="['Uma palavra', 'Estado atualizado', 'Próxima palavra', 'Novo estado']" />
-
-<CourseVisuals mode="attention" />
-
-<div class="cards two">
-<div><b>A ideia</b><p>Carregar um estado enquanto a sequência é processada.</p></div>
-<div><b>A pergunta</b><p>Como relacionar partes distantes sem depender apenas desse percurso?</p></div>
-</div>
-
-<!-- Checagem rápida: Peça que nomeiem o que a RNN carrega de um passo a outro e o que o Transformer relaciona. -->
+Um programa divide o texto em unidades chamadas tokens. Um token pode ser uma palavra, parte dela ou até a pontuação. Cada unidade recebe um identificador. Se eu der o número 82 para “chave” e 83 para “janela”, elas ficaram parecidas só porque os números são vizinhos?
+-->
 
 ---
 
-# Embeddings: representar por coordenadas
+<Linguagem scene="eixos" />
 
-<div class="teaching-goal"><b>Objetivo</b><span>Ver como um item vira uma representação que pode ser comparada com outras.</span></div>
+<!--
+**G1 · 22–25 min**
 
-<div class="visual-equation"><span>item / token</span><b>→</b><span>vetor de números</span><b>→</b><span>relações</span></div>
+*Peça à turma para reposicionar a chave.*
 
-<div class="cards two">
-<div><b>Definição</b><p>Uma representação numérica de um item em um espaço vetorial. O modelo pode comparar esses vetores.</p></div>
-<div><b>Intuição visual</b><p>Em um mapa esquemático, <em>gato</em> e <em>cachorro</em> podem ficar mais próximos que <em>avião</em> porque aparecem em padrões de uso parecidos.</p></div>
-</div>
-
-<div class="note"><b>Importante:</b> proximidade mostra um padrão aprendido no contexto; não garante sinonímia, verdade ou ausência de viés. O mapa é uma metáfora visual, não as coordenadas reais do modelo.</div>
+Eu escolhi o que cada eixo significa. Vocês escolheram as posições. Os dois números que localizam cada objeto formam um vetor. Se eu trocar o eixo de tamanho pelo de valor financeiro, a vizinhança pode mudar.
+-->
 
 ---
 
-# Transformer: relacionar partes do contexto
+<Linguagem scene="historia" />
 
-<div class="visual-equation"><span>Tokens</span><b>↔</b><span>Atenção ao contexto</span><b>→</b><span>Representações</span></div>
+<!--
+**G1 · 22–25 min**
 
-<div class="note">O foco é a interação entre partes da sequência e a diferença em relação à recorrência. Sem derivar query, key e value.</div>
+Nos anos 1950, Osgood e colegas já estudavam como as pessoas avaliavam conceitos em escalas. Outra linha de pesquisa passou a contar em que contextos as palavras apareciam. Mais adiante, pesquisadores extraíram dimensões dos próprios textos. E redes passaram a aprender vetores junto com a tarefa de prever.
+-->
+
+---
+
+<Linguagem scene="linha" />
+
+<!--
+**G1 · 22–25 min**
+
+Hoje, o identificador do token permite buscar uma linha de números aprendidos. Esse vetor de entrada é um embedding. A proximidade depende do que foi aprendido. As dimensões reais costumam ser numerosas e vêm sem os nomes que eu acabei de inventar.
+
+**A linha de Markov e a linha de entrada do modelo dão a mesma coisa?**
+
+**Resposta esperada**  
+Em Markov já encontramos a distribuição da próxima letra. Aqui recuperamos características para a rede trabalhar. As duas tabelas podem ficar fixas durante o uso.
+
+> A palavra “chave” já tem um vetor. E se, para escolher um verbo, eu precisar saber se alguém falou em uma chave ou em várias lá atrás?
+-->
+
+---
+
+<Linguagem scene="pista" />
+
+<!--
+**G2 · 25–28 min**
+
+*Espere a turma escolher o verbo antes de mudar o sujeito.*
+
+O que vocês olharam para decidir? Os convidados estão no plural. Os livros também. Mas o que ficou sobre a mesa foi a chave.
+
+A resposta mudou por causa de uma pista lá atrás. Para a rede, o problema é fazer essa informação chegar ao ponto da previsão.
+-->
+
+---
+
+<Linguagem scene="rnn" />
+
+<!--
+**G2 · 25–28 min**
+
+Numa rede recorrente, a RNN, a cada passo eu recebo o que veio antes e atualizo uma espécie de resumo numérico. Se a pista se perder no caminho, vai fazer falta no fim.
+-->
+
+---
+
+# Como a atenção recupera uma pista distante?
+
+<div class="markov-slide-deck">No Transformer, a posição que prevê o verbo pode combinar pistas de várias posições anteriores.</div>
 
 <TransformerStages />
 
----
-
-# Como um modelo de linguagem aprende?
-
-<div class="markov-slide-deck">No pré-treinamento de um modelo gerador, o próprio texto fornece exemplos de previsão.</div>
-
-<div class="training-example"><div><small>Trecho visto pelo modelo</small><strong>A turma abriu o</strong></div><b aria-hidden="true">→</b><div><small>Próximo trecho no texto</small><strong>livro</strong></div></div>
-
-<div class="cards three training-cards">
-<div><b>1 · Prever</b><p>O modelo usa o trecho anterior para dar chances às alternativas.</p></div>
-<div><b>2 · Medir</b><p>A perda é maior se ele dá pouca chance ao que veio de fato.</p></div>
-<div><b>3 · Ajustar</b><p>O otimizador mexe nos pesos. O ciclo se repete em muitos trechos.</p></div>
-</div>
-
-<div class="training-bars" role="img" aria-label="Exemplo ilustrativo: a chance de livro sobe de 20% para 30%, enquanto a de caderno cai de 55% para 45% e outras ficam em 25%.">
-  <b>Antes</b><div><span class="training-target" style="width:20%">livro · 20%</span><span class="training-alternative" style="width:55%">caderno · 55%</span><span style="width:25%">outras · 25%</span></div>
-  <b>Depois</b><div><span class="training-target" style="width:30%">livro · 30%</span><span class="training-alternative" style="width:45%">caderno · 45%</span><span style="width:25%">outras · 25%</span></div>
-</div>
-
-<div class="note">Exemplo simulado. A chance de “livro” subiu e a perda caiu, mesmo com “caderno” ainda na frente.</div>
+<div class="markov-source"><a href="https://arxiv.org/abs/1706.03762">Vaswani e colegas, 2017, figura 1</a></div>
 
 <!--
-Este exemplo é do objetivo de próximo token, não de todo modelo de IA. O texto vem de um corpus; vários prefixos podem ser processados juntos durante o treino. O token observado é o alvo daquele exemplo, não a única continuação aceitável. Ao inferir, não temos esse gabarito.
-Fonte sobre generalização e sequências inéditas: Bengio et al. 2003, JMLR, https://jmlr.csail.mit.edu/papers/v3/bengio03a. Apresentar lado a lado as fichas de contexto e o alvo vem da abordagem do MIT 6.390, aula 9, https://introml.mit.edu/_static/fall26/lectures/lec09/lecture09.pdf.
-Checagem: se o modelo deu mais chance ao alvo, mas ainda escolheu outro, o que pode acontecer com a perda?
+**G2 · 25–28 min**
+
+*Abra a figura histórica, depois Q/K/V e, na terceira aba, troque o sujeito.*
+
+No Transformer, a atenção permite comparar a posição atual com várias anteriores. Imaginem uma consulta procurando pistas. A consulta e as chaves ajudam a calcular quanto considerar de cada posição. Os valores trazem o conteúdo que será combinado. É o papel dessas três letras, Q, K e V.
+
+No gerador causal, a posição que prevê só usa o que já está disponível. Cubram a resposta. Deixar a rede olhar a palavra que queremos prever seria entregar o gabarito.
+
+**Na segunda frase, precisamos treinar outra rede?**
+
+**Resposta esperada**  
+Os pesos continuam iguais. A sequência mudou e, com ela, a representação que a rede constrói para aquele contexto. As setas do quadro ilustram uma possibilidade, sem medir a atenção de um modelo.
+
+> Temos uma representação do que veio antes. Agora vamos ver o que acontece quando a rede precisa escolher uma continuação.
 -->
 
 ---
 
-# De representações a um texto novo
-
-<NextTokenTrace />
+<Linguagem scene="treino" />
 
 <!--
-Faça um passo por vez. O Transformer usa o pedido e os pedaços já gerados para calcular as chances do próximo token. A escolha pode ser determinística ou um sorteio da distribuição, conforme a configuração; os pesos não são recalculados nesses passos. O encadeamento é autorregressão. As fichas são simplificadas, não a saída real de um tokenizador.
-O formato prefixo → alternativas para a próxima unidade → repita é uma adaptação visual da aula de Stanford CS324, https://ai-deeplang.github.io/large-language-models/lectures/modeling/. Fonte sobre uso do pedido sem gradientes: Brown et al. 2020, https://arxiv.org/abs/2005.14165.
+**H · 28–32 min**
+
+Quem escreveu esse texto já deixou o gabarito para o pré-treino. O modelo tenta prever a próxima unidade, mede a perda e ajusta os pesos. Na simulação, “livro” sobe de 20% para 30%. “Caderno” ainda está à frente. É a mesma situação daquele 2 que continuava perdendo.
 -->
 
 ---
 
-# Mudar o modelo ou mudar o contexto?
-
-<div class="cards three training-cards">
-<div><small class="phase-changing">PESOS MUDAM</small><b>Pré-treinamento</b><div class="phase-flow"><span>Textos</span><i>→</i><span>Pesos</span></div><p>Aprender regularidades de muitos exemplos.</p></div>
-<div><small class="phase-changing">PESOS PODEM MUDAR</small><b>Pós-treinamento</b><div class="phase-flow"><span>Exemplos ou preferências</span><i>→</i><span>Pesos</span></div><p>Ajustar o modelo para, por exemplo, seguir instruções.</p></div>
-<div><small class="phase-fixed">PESOS FIXOS</small><b>Na hora de usar</b><div class="phase-flow"><span>Contexto</span><i>→</i><span>Resposta</span></div><p>O pedido e o texto já gerado mudam a próxima previsão.</p></div>
-</div>
-
-<div class="note">Dar ao modelo um novo documento agora não equivale a treinar o modelo. Receber boa avaliação também não garante verdade.</div>
+<Linguagem scene="gerar" />
 
 <!--
-Pós-treinamento é uma família, não uma receita universal. Ouyang et al. 2022 mostram um caso de uso de demonstrações e preferências humanas: https://arxiv.org/abs/2203.02155. Não confunda contexto, busca ou memória do aplicativo com atualização dos pesos.
-Checagem: se trocarmos só “chave” por “guarda-chuva” no pedido anterior, o que mudou? O contexto; não os pesos.
+**H · 28–32 min**
+
+*Compare 20 e 96 mantendo a segunda posição em 20. Os últimos tokens são combinados.*
+
+Agora sou eu que vou pedir um recado. “Escreva três palavras para eu lembrar da chave.” Quem tem o gabarito da próxima palavra? Ninguém. Estamos usando o modelo.
+
+O placar da saída vira uma distribuição sobre os tokens possíveis. Vamos fingir que o nosso vocabulário aqui só tem três opções. Leve, 60%. Pegue, 30%. Não, 10%. A soma deu quanto?
+
+Agora o que entra de volta? O meu pedido e a parte que já ficou escrita. Se saiu “Leve”, posso continuar com “a”. Se saiu “Não”, faz sentido considerar “esqueça”. Olhem como mudaram as opções sem que eu treinasse coisa alguma.
 -->
 
 ---
 
-# Produzir algo novo não é provar que é verdade
-
-<div class="cards two training-cards">
-<div><b>Combinar padrões</b><p>Markov já podia produzir sequências novas. Um modelo de linguagem usa padrões aprendidos e um contexto mais rico para produzir respostas.</p></div>
-<div><b>Repetir ou inventar</b><p>O modelo também pode repetir trechos memorizados ou escrever algo plausível que não bate com os fatos.</p></div>
-</div>
-
-<div class="note">Para escrever um rascunho, plausibilidade pode ajudar. Para responder com fatos, confira a fonte. Uma saída nova não prova que foi verificada.</div>
-
-<!-- Pergunte: o recado sobre a chave precisa ser encontrado em algum texto pronto? Não. A demonstração ilustra a composição, não prova que um trecho qualquer seja inédito nem que o modelo saiba se a chave existe. A próxima seção mostra como pedir e como fornecer evidências. Evidência de memorização em alguns modelos: Carlini et al. 2021, https://www.usenix.org/conference/usenixsecurity21/presentation/carlini-extracting. -->
-
----
-
-# Pré-treinamento e fine-tuning: o que cada um ensina?
-
-<div class="phase-task"><b>Um caso para os próximos três slides</b><span>Leia três artigos fictícios sobre sombra em praças. Resuma o que eles sustentam e cite a página.</span></div>
-
-<div class="phase-duo">
-<div><small>PRÉ-TREINAMENTO · pre-training</small><h3>Conhecimento de base</h3><div class="phase-flow"><span>Muitos textos</span><i>→</i><span>Prever trechos</span><i>→</i><span>Pesos</span></div><p>Aprende língua e associações sobre o mundo nos pesos. Não é um banco de dados verificado.</p></div>
-<div><small>AJUSTE SUPERVISIONADO · SFT</small><h3>Especialização por ajuste</h3><div class="phase-flow"><span>Pedido</span><i>→</i><span>Exemplo de busca e citação</span><i>→</i><span>Pesos</span></div><p>O fine-tuning pode ensinar conteúdo de um domínio e um comportamento: se faltar fonte, não invente a página.</p></div>
-</div>
-
-<div class="note"><b>Para que serve?</b> Distinguir o que o modelo aprendeu em muitos textos do comportamento que aprendeu por bons exemplos.</div>
+<CenaAula tema="A primeira pergunta" titulo="Como o modelo escreveu um recado novo?">
+<p class="voz">Leve a chave. &nbsp; <strong>Não esqueça dela.</strong></p>
+<div class="rota"><span>Contexto</span><i>→</i><span>Chances dos tokens</span><i>→</i><span>Escolha</span><i>→</i><span class="ativo">Anexar ao texto</span></div>
+<p class="leitura">A cada volta, o texto maior serve de contexto para prever o próximo token. O ciclo termina quando chega ao critério de parada.</p>
+<p class="foco">Algum desses recados prova que eu estou com a chave?</p>
+</CenaAula>
 
 <!--
-O caso das praças é fictício, não um estudo validado. As demonstrações podem vir de pessoas ou de outras fontes avaliadas; no SFT o sinal supervisionado é o exemplo-alvo. Mostre uma trajetória anotada: buscar três títulos → abrir os arquivos → citar a página que sustenta cada afirmação → indicar lacunas. SFT é uma forma de fine-tuning; ajustes de domínio e outras técnicas também podem fazer parte do pós-treinamento. O pré-treino costuma fornecer boa parte dos padrões amplos e associações factuais, mas nenhuma etapa é proprietária de “todo o conhecimento”. Exemplos de demonstrações e preferências: Ouyang et al., https://arxiv.org/abs/2203.02155; de trajetórias humanas de busca e citação: WebGPT, https://arxiv.org/abs/2112.09332. O melhor resultado relatado pelo WebGPT não deve ser atribuído ao RL isoladamente.
+**H · 28–32 min**
+
+**O que transformou uma previsão isolada num recado?**
+
+**Resposta esperada**  
+Escolher, anexar ao contexto e prever outra vez até parar. É a resposta à primeira pergunta da aula. Esse é o mecanismo do gerador de texto que estamos estudando.
+
+> Conseguimos escrever dois recados. Algum deles prova que eu tenho uma chave comigo? Então como se ensina o modelo a admitir que falta informação?
 -->
 
 ---
 
-# RL: aprender pelo resultado de uma tentativa
-
-<div class="phase-journey" aria-label="Loop de treinamento por reforço"><span>Decidir</span><b>→</b><span>Usar a busca</span><b>→</b><span>Ler o resultado</span><b>→</b><span>Decidir de novo</span></div>
-
-<div class="phase-duo">
-<div><small>RLHF · FEEDBACK HUMANO</small><h3>Qual resumo é melhor?</h3><p>Pessoas comparam duas respostas. Essa preferência pode orientar a recompensa que guia o ajuste.</p></div>
-<div><small>RLVR · RECOMPENSA VERIFICÁVEL</small><h3>O teste passou?</h3><p>Um verificador confere se a página citada existe e se o trecho está nela. Isso, sozinho, não prova que a conclusão está correta.</p></div>
-</div>
-
-<div class="note"><b>Teste o atalho:</b> se o teste der +1 por página válida, citar uma página real mas irrelevante pode render +1. Verifique se o trecho sustenta a afirmação.</div>
+<BuscaEFontes scene="sft" />
 
 <!--
-RL é uma técnica distinta: o modelo produz uma resposta ou sequência de ações, recebe uma recompensa e o treino modifica os pesos para favorecer ações que obtenham recompensa maior. A recompensa não precisa chegar a cada chamada; pode vir ao final. RLHF pode empregar um modelo de recompensa baseado em preferências, não pessoas observando cada tentativa. RLVR usa um critério verificável, como um teste, não garante que o critério mede a coisa certa. O exercício de citação é um verificador ilustrativo e parcial. Peça que a turma compare duas tentativas: A dá três páginas reais mas irrelevantes; B sustenta só duas afirmações e admite a lacuna. O objetivo é evitar premiar o atalho. RL é opcional; modelos e sistemas podem usar etapas e ordens diferentes. SFT e RL podem ser formas de fine-tuning no sentido amplo. Recompensas verificáveis em matemática/código são exemplos de pesquisa, não a receita da aula: DeepSeek-R1, https://doi.org/10.1038/s41586-025-09422-z.
+**I1 · 32–35 min**
+
+*Mostre só P1. Troque a pergunta para o bairro.*
+
+Imagine que eu queira um assistente para ler relatórios da prefeitura. Ele já aprendeu muito sobre língua prevendo continuações de textos. Agora eu quero que, ao responder, ele mostre de onde tirou a informação.
+
+Vou dar um exemplo resolvido. O pedido é “O que protege do sol?”. A resposta que eu gostaria de ensinar é “Segundo P1, página 2, a copa das árvores reduz a incidência direta de sol sobre os bancos”. Se a pergunta for sobre o bairro e o texto não disser, quero que ele admita a lacuna.
+
+Quando usamos exemplos desse tipo para ajustar os pesos, temos um ajuste supervisionado. É o que aparece como SFT.
 -->
 
 ---
 
-# Como o modelo saberia o horário de amanhã?
-
-<div class="phase-task"><b>Turma Aurora</b><span>A aula de amanhã mudou de horário?</span></div>
-
-<div class="phase-duo">
-<div><small>O QUE O MODELO APRENDEU</small><h3>Entender o pedido</h3><p>O treino ajuda o modelo a compreender a pergunta e seguir instruções.</p></div>
-<div><small>O QUE PRECISAMOS AGORA</small><h3>O aviso da turma</h3><p>Para confirmar uma mudança recente, precisamos fornecer uma fonte apropriada.</p></div>
-</div>
-
-<div class="note">Vamos abrir um chat e fazer a pergunta.</div>
+<PerguntasAula scene="rl" />
 
 <!--
-**Fala.** “O modelo aprendeu a responder. Como ele vai saber se a aula de amanhã mudou de horário? Vamos abrir o chat e ver o que ele recebeu.”
-**Faça.** Passe da distinção entre treino e contexto para o caso Aurora. Retome a ideia de que uso e treino operam em momentos diferentes quando a turma vir o agente escolher uma consulta.
+**I1 · 32–35 min**
+
+Uma resposta cita três páginas reais, mas nenhuma sustenta a conclusão. A outra cita uma página que sustenta o que foi dito e reconhece o que falta. Se eu pagar um ponto por página existente, quem ganha? E quem fez o melhor trabalho?
+
+No aprendizado por reforço, o resultado de uma tentativa fornece um sinal para ajustar o comportamento. Esse sinal pode vir de preferências humanas ou de uma regra verificável. São as ideias por trás de RLHF e RLVR. Escolher o que vale ponto faz diferença.
+
+**Em que momento essa tentativa vira aprendizagem?**
+
+**Resposta esperada**  
+Quando a avaliação é usada para ajustar o modelo. Uma consulta bem-sucedida durante o uso pode terminar sem alterar peso algum.
+
+> O assistente aprendeu a citar. Agora eu vou perguntar por um aviso que a coordenação acabou de publicar. Onde esse aviso entrou?
 -->
 
 ---
 
-<CursoCena id="USO-01" />
+<PerguntasAula scene="contexto" />
 
 <!--
-**Fala.** “Um chat é uma conversa com a aplicação. Eu faço um pedido; ela envia ao modelo as instruções e o contexto que escolheu, incluindo o histórico pertinente. Pergunto: ‘A aula de amanhã mudou de horário?’. O que vocês esperam que ele consulte antes de responder?”
-**Faça.** Abra a conversa de demonstração, com um turno anterior que identifica Aurora. Mostre a pergunta sem aviso nem acesso à agenda. Não dependa de o chat errar ao vivo: tenha um cartão de resposta plausível sem fonte e outro que admite a lacuna, ambos identificados como exemplos.
-**Cheque.** A turma diz de onde veio “Aurora” e por que esse detalhe não resolve o horário.
+**I2 · 35–38 min + 2 de margem**
+
+Eu começo dizendo “Minha turma é Aurora”. Agora pergunto “A aula de amanhã mudou de horário?”. O que eu já entreguei? O nome da turma. E a data, se a aplicação fornecer esse relógio. Quem entregou a decisão da coordenação?
+
+Vamos separar a forma da resposta do conteúdo. Primeiro eu peço “Diga a conclusão, a fonte e o que falta confirmar”. Isso é uma instrução de formato.
 -->
 
 ---
 
-<CursoCena id="USO-02" />
+<PerguntasAula scene="exemplo" />
 
 <!--
-**Fala.** “Se eu der um exemplo de como quero receber a resposta, o formato pode melhorar sem que o chat saiba mais sobre a aula.”
-**Faça.** Revele o pedido nu e depois um único exemplo de outro evento, com campos “resposta, fonte, lacuna”. Mostre o one-shot sem inserir as 20h na conversa. Em seguida peça passos verificáveis: “diga que fonte usou, o que ela sustenta e o que ficou sem confirmar”.
-**Cheque.** Uma justificativa verificável não é acesso à cadeia privada de raciocínio, nem prova de que todo passo alegado ocorreu. É possível ter formato ótimo e não ter a evidência.
+**I2 · 35–38 min + 2 de margem**
+
+“Reunião do conselho. O memorando 7 mudou a reunião das duas para as três. O que mudou?” Eu mostro uma resposta pronta. “Passou para as três da tarde, segundo o memorando 7. A sala ainda precisa ser confirmada.”
+
+Agora faço a mesma pergunta sobre a Aurora. Dei um exemplo completo. Isso é o que se chama one-shot. Qual seria uma boa resposta?
+
+“Não consigo confirmar a mudança. Recebi a turma e a data. Falta o aviso da coordenação.”
+
+**O exemplo mudou a informação disponível sobre a Aurora?**
+
+**Resposta esperada**  
+Ele mostrou como responder. A informação sobre o outro evento não sustenta o horário da nossa aula.
+
+> Se eu tiver o aviso na mão, posso colar aqui. Agora imaginem uma pasta com mil documentos. Como eu acho o que interessa? Vamos resolver só a busca primeiro.
 -->
 
 ---
 
-<CursoCena id="RAG-01" />
+<BuscaEFontes scene="trechos" />
 
 <!--
-**Fala.** “Aqui está o aviso que o modelo não tinha. Se eu colo apenas o aviso da Aurora, já dá para responder. Se tenho mil avisos, por que mandaria todos?”
-**Faça.** Comece com o B escolhido à mão. Em seguida acompanhe a busca automática até a resposta “20h, conforme B”. Use a segunda opção para mostrar a variante em que o LLM pede para buscar e a aplicação executa. Só depois abra como o acervo foi preparado.
-**Cheque.** A turma identifica quem executou a busca, o que foi recuperado e o que o LLM recebeu para escrever a resposta.
+**J · 40–44 min**
+
+Deixem a agenda de lado um instante. Lembram dos três relatórios da prefeitura? Eu quero achar uma passagem sobre sombra. Procurem a palavra “sombra” nos três textos. Apareceu? Agora leiam o primeiro. Ele interessa?
+
+Se eu mandar um livro inteiro de volta para cada pergunta, o trabalho de achar onde está a informação sobra para quem lê. Então eu separo o documento em unidades que possam ser encontradas e devolvidas. Cada trecho desses é um chunk.
+
+Um token é uma unidade usada pelo modelo para processar texto. Um trecho de busca pode conter dezenas ou centenas de tokens. Eu quero conservar o bastante para que a passagem faça sentido e possa ser conferida.
 -->
 
 ---
 
-<CursoCena id="RAG-02" />
+<BuscaEFontes scene="mapa" />
 
 <!--
-**Fala.** “Um chunk é um trecho que a busca consegue devolver separadamente. Primeiro olhe o trecho que conserva a turma e a data. Agora tire o cabeçalho e veja o que se perde.”
-**Faça.** Com papel ou animação, parta a mesma página de duas formas: corte por tamanho que perde o cabeçalho; corte por seção que preserva turma, ocorrência, texto e metadados da fonte. Mostre que sobreposição ou repetição de metadados é outra solução possível, não uma regra universal.
-**Cheque.** Antes de revelar a resposta, peça que alguém aponte qual cartão pode ser citado e qual seria perigoso citar.
+**J · 40–44 min**
+
+*Mude só a consulta. As posições dos documentos foram desenhadas à mão.*
+
+Na preparação, um modelo de embeddings transforma cada trecho num vetor. O índice guarda uma maneira de voltar daquele vetor ao texto e à fonte. Quando chega a pergunta, ela também vira um vetor comparável. Assim eu consigo procurar vizinhos.
+
+Aqui as coordenadas foram escolhidas por nós para entender a conta. No sistema real elas seriam produzidas pelo modelo. A busca pode funcionar sem chamar o gerador.
+
+**Se eu trocar “onde encontro sombra?” por “quanto custou o plantio?”, o que deve mudar?**
+
+**Resposta esperada**  
+O ponto da consulta e a ordem dos candidatos. O trecho sobre incidência de sol dá lugar ao de custo. O acervo permanece o mesmo.
+
+> Achei uma passagem sobre sombra. Agora posso dizer em qual praça eu deveria procurar um banco?
 -->
 
 ---
 
-<CursoCena id="RAG-03" />
+<BuscaEFontes scene="rag" />
 
 <!--
-**Fala.** “O embedding de busca ajuda a achar material que ainda não entrou no chat. Cada trecho recebe um vetor. A pergunta também recebe um vetor, comparável nesse mesmo espaço. A posição no desenho é uma ilustração, não uma medição.”
-**Faça.** Use uma animação limpa: páginas → cartões → pontos; depois a consulta vira outro ponto. B e C aparecem próximos pelo vocabulário semelhante. Revele etiquetas de turma e data. Se mencionar busca híbrida, mostre “Aurora” como pista literal e o mapa como pista semântica, sem transformar o slide numa aula de algoritmos.
-**Cheque.** “O vizinho mais próximo prova a resposta?” Não. C fala de outra turma. Diferencie esse embedding do vetor de entrada do Transformer: lá ele representa um token que já entrou; aqui ele ajuda a achar um trecho ainda fora do contexto.
+**K · 44–47 min**
+
+Eu poderia colar a passagem aqui no chat. Quando tenho muitos documentos, a aplicação pode fazer por mim a parte de localizar e trazer o material. Reparem no que a pessoa que vai escrever recebeu. A pergunta, o texto original e a referência da página.
+
+“A copa das árvores reduz a incidência direta de sol sobre os bancos, segundo P1, página 2.” Quem consegue sublinhar as palavras que sustentam isso?
 -->
 
 ---
 
-<CursoCena id="RAG-04" />
+<BuscaEFontes scene="limite" />
 
 <!--
-**Fala.** “O modelo não recebe o pontinho como prova. Recebe o texto recuperado e sua procedência. A turma Horizonte não cancela a aula da Aurora.”
-**Faça.** Abra B e C lado a lado. Compare turma, ocorrência, autoria e hora; retire C. Passe só o trecho sustentado para o contexto. Mostre: “O aviso B remarcou a aula da Aurora para 20h.” Depois faça uma busca que não encontra fonte aplicável e mostre a saída sem resposta conclusiva.
-**Cheque.** A turma precisa distinguir “não encontrei evidência” de “encontrei evidência de que não aconteceu”. O link deve abrir a própria fonte citada; Markdown não é PDF e não tem página inventada.
+**K · 44–47 min**
+
+*Faça a pergunta sobre a praça e retire P1 antes da rodada sem evidência.*
+
+Agora vou fazer uma pergunta parecida. “Em qual praça encontro esses bancos?” O buscador pode trazer exatamente a mesma passagem. A pergunta está relacionada ao assunto. O nome da praça aparece em algum lugar?
+
+Agora eu realmente fiquei sem o trecho que sustentava a primeira resposta. Antes tínhamos uma passagem útil e faltava um detalhe. Neste momento, nem a passagem temos.
+
+Quando a aplicação recupera material e o modelo usa esse material para gerar a resposta, chamamos o conjunto de geração aumentada por recuperação, ou RAG.
+
+**Em qual etapa a busca terminou? Em qual apareceu a primeira frase nova?**
+
+**Resposta esperada**  
+A busca terminou na entrega dos trechos. A frase nova apareceu quando o modelo recebeu pergunta e evidência e gerou a resposta. Uma citação ainda precisa ser conferida.
+
+> O relatório me diz o que foi escrito. Agora quero saber em que sala está registrada uma reunião. Que operação eu pediria ao sistema de agenda?
 -->
 
 ---
 
-<CursoCena id="TOOL-01" />
+<FerramentasAula scene="chamada" />
 
 <!--
-**Fala.** “O aviso diz o que foi comunicado. A agenda é outro sistema: consigo consultá-la agora? Posso ler sem ter autorização para mudar nada?”
-**Faça.** Mostre o texto B de um lado e uma agenda fictícia do outro. Use um conector previamente preparado em conta/calendário de teste ou simulação local claramente marcada. Confira o escopo antes de consultar e revele A: 19h, sala 2.
-**Cheque.** Qual fato veio do documento e qual veio do sistema? O resultado diferente não autoriza atualização. Não atribuir MCP a um conector pronto sem verificar como ele funciona.
+**L · 47–51 min**
+
+Peço ao assistente “Confira a sala da reunião do conselho de 10 de dezembro”. Reparem que agora estou pedindo uma operação. O sistema de agenda sabe procurar um evento por nome e data. Essa capacidade que a aplicação pode chamar é uma ferramenta.
+
+O modelo propõe a consulta. Qual reunião? De que dia? A aplicação verifica se estou autorizado a ler a agenda e se os dados estão completos. Só então executa. A agenda devolve “sala 4”. A aplicação põe esse resultado no contexto e o modelo escreve uma resposta.
 -->
 
 ---
 
-<CursoCena id="TOOL-02" />
+<FerramentasAula scene="retorno" />
 
 <!--
-**Fala.** “O modelo propõe a chamada. A aplicação decide se ela é permitida e executa. O resultado volta como contexto. Só então o modelo responde ou escolhe o próximo passo.”
-**Faça.** Revele uma seta de cada vez: pedido → proposta de chamada com turma e ocorrência → validação e execução pelo aplicativo → resultado com status, fonte e hora → observação do modelo. Use a mesma chamada em todos os desenhos. Marque os papéis com cores e rótulos, não só com cores.
-**Cheque.** Peça para alguém marcar quem executou e onde o resultado retornou. O LLM pode escrever sem ferramentas; o dado atual da agenda exige acesso.
+**L · 47–51 min**
+
+Se a agenda respondeu e a lista veio vazia, eu posso dizer “não encontrei reunião com esses filtros”. Se faltou autorização, “não pude fazer a consulta”. Se foi uma falha, “tentei consultar e o serviço ficou indisponível”.
+
+Quais desses resultados me autorizam a dizer que a reunião foi cancelada? E se eu li a sala, já posso mudá-la?
+
+A busca de textos também pode ser oferecida como ferramenta. Antes a aplicação buscou automaticamente. Agora o modelo pode propor a busca. Nos dois casos a aplicação é responsável por executá-la.
+
+**Quem executou a leitura e onde a informação voltou a aparecer?**
+
+**Resposta esperada**  
+A aplicação usou a interface da agenda. O retorno entrou no contexto do modelo. Ler e alterar dependem de permissões diferentes.
+
+> Se toda vez eu preciso conferir data, fonte e limite de acesso, por que deixar esse cuidado depender da memória de quem escreveu o pedido?
 -->
 
 ---
 
-<CursoCena id="TOOL-03" />
+<FerramentasAula scene="skill" />
 
 <!--
-**Fala.** “Essas três respostas não dizem a mesma coisa. Sem acesso, não consultei. Se o sistema falhou, não sei. Se a consulta autorizada retornou vazia, não achei ocorrência naquela fonte e naqueles filtros.”
-**Faça.** Reapresente a chamada e altere só o retorno. Mostre ainda “quer que eu mude o horário?” como fronteira entre ler e escrever; não execute efeito externo.
-**Cheque.** A turma formula uma frase diferente para cada retorno e diz o que teria de ser confirmado antes de uma escrita.
+**M · 51–54 min**
+
+“Ajude com aulas.” Se eu disser isso, a habilidade deveria entrar quando eu peço para reescrever um convite? E se eu pedir para verificar um cancelamento?
+
+Vamos escrever uma descrição mais útil. “Use quando alguém pedir para conferir mudança de horário ou cancelamento com base em um aviso. Se o pedido for apenas de redação, deixe de fora.”
+
+O pedido desta vez é o prompt. O procedimento que eu pretendo reutilizar, com uma descrição, instruções e eventualmente exemplos ou outros recursos, pode ser organizado como uma skill.
+
+Primeiro, identificar turma e data da aula. Segundo, ler a fonte e decidir se vale para aquela ocorrência. Terceiro, devolver uma conclusão, a evidência e o que falta verificar.
 -->
 
 ---
 
-<CursoCena id="SKILL-01" />
+<FerramentasAula scene="teste" />
 
 <!--
-**Fala.** “O pedido desta vez tem a turma e a data. A skill guarda o procedimento que queremos repetir. A descrição diz quando usá-lo.”
-**Faça.** Abra o SKILL.md e compare uma descrição ampla, ‘ajude com aulas’, com um gatilho específico para confirmar avisos. Escreva com a turma os passos e três campos da saída. Mostre o exemplo separado e rode um pedido válido, um de outra turma e um de outro assunto. Em contas habilitadas, use uma conversa nova a cada rodada. Se a skill entrar fora de hora, revise a descrição. Se entrar na hora certa mas citar o aviso errado, revise os passos.
-**Cheque.** A dupla distingue acionamento, resposta e acesso a ferramentas. A skill usa dados de teste fictícios e não confere acesso à agenda.
+**M · 51–54 min**
+
+*Peça que decidam sobre o escopo antes de conferir o aviso.*
+
+Vou trocar a turma do pedido. A skill ainda deve entrar? Sim. A tarefa continua sendo conferir. É depois de ler que ela deve rejeitar o aviso da outra turma.
+
+Agora peço “deixe o convite mais simpático”. Qual dos três passos vocês executariam? Nenhum. A descrição serve justamente para evitar isso.
+
+**O assistente respondeu nos três campos. Isso prova que usou a skill?**
+
+**Resposta esperada**  
+Não. Precisamos de um registro de ativação. Se a interface não mostrar, anotamos “indeterminado”. Depois avaliamos separadamente se o procedimento foi seguido e se a conclusão está certa.
+
+> O procedimento pode mandar consultar a agenda. Isso não instala uma conexão. Como o chat descobre o que o outro sistema oferece?
 -->
 
 ---
 
-<CursoCena id="MCP-01" />
+<FerramentasAula scene="mcp" />
 
 <!--
-**Fala.** “Já usamos uma ferramenta. O novo problema é conectá-la a uma aplicação que não tem integração pronta. MCP padroniza essa conversa; não substitui o serviço, a ferramenta nem RAG.”
-**Faça.** Desenhe pessoa → host (aplicação) → cliente MCP ⇄ servidor MCP ⇄ sistema. Marque onde ficam os dados e onde o aplicativo controla a chamada. Deixe tools, resources e prompts como segunda revelação: capacidade chamável, dados identificáveis e modelo de interação, respectivamente.
-**Cheque.** A turma aponta quem armazena a agenda e quem a consulta. Nem toda API é MCP; nem todo conector é MCP.
+**N · 54–57 min**
+
+A agenda tem uma interface por onde outros programas fazem pedidos. Essa interface é a API do serviço. Agora imaginem vários aplicativos de conversa e vários serviços diferentes. Como descobrir o que cada um oferece sem inventar um catálogo diferente a cada vez?
+
+Aqui está o aplicativo que abriu a conversa, o host. Dentro dele fica o cliente MCP. Do outro lado há um servidor que oferece capacidades. O Model Context Protocol, ou MCP, padroniza a comunicação entre esse cliente e o servidor. O servidor pode usar a API da agenda.
 -->
 
 ---
 
-<CursoCena id="MCP-02" />
+<FerramentasAula scene="catalogo" />
 
 <!--
-**Fala.** “Primeiro descubro o que o servidor oferece. Depois escolho uma ferramenta permitida; passo os dados e vejo voltar resultado ou erro. O protocolo não faz o resultado virar verdadeiro.”
-**Faça.** Use catálogo fictício da agenda: descoberta → descrição de `consultar_agenda` → entrada Aurora/08-12 → saída encontrada. No segundo ensaio, mude para consulta sem correspondência. Não injete fatos da agenda no estado vazio. A simulação offline é reserva explícita, não prova de conexão real.
-**Cheque.** A turma acompanha que etapa retornou o quê; nenhuma ficha deve aparecer no teste sem correspondência.
+**N · 54–57 min**
+
+*Pare após descobrir. A chamada de leitura ainda não aconteceu.*
+
+O que apareceu? O nome de uma operação e os campos que ela aceita. Eu já consultei algum horário? Ainda não. Agora escolho a operação, preencho os campos e, com permissão, mando executar. Só agora aparece um registro ou uma lista vazia.
+
+Uma ferramenta realiza uma operação. Um recurso permite ler um conteúdo identificado. Um prompt oferecido pelo servidor é um modelo reutilizável de mensagens. Hoje vamos testar a operação de leitura.
 -->
 
 ---
@@ -610,143 +837,258 @@ RL é uma técnica distinta: o modelo produz uma resposta ou sequência de açõ
 <CursoCena id="MCP-03" />
 
 <!--
-**Fala.** “Vamos conectar uma ferramenta de leitura. Nos dois produtos, eu aponto para o mesmo servidor MCP, reviso a autenticação e confiro o catálogo. O lugar onde configuro muda.”
-**Faça.** Alterne ChatGPT e Claude para mostrar os caminhos. Para a demonstração em conta elegível, prepare antes o endpoint HTTPS e um catálogo de teste de leitura. Verifique nome e entradas da ferramenta, faça uma chamada e confira o retorno. Use o ensaio local com prontuário fictício para mostrar ID válido, ID ausente e acesso negado. O ensaio do slide é uma simulação e o servidor local usa stdio.
-**Cheque.** A dupla identifica quem autoriza, quais parâmetros foram enviados e como o resultado chegou. Confira a diferença entre não encontrar um registro e não poder consultar.
+**N · 54–57 min**
+
+*Alterne ChatGPT e Claude. Mostre o retorno permitido e a negativa. A tela é simulada.*
+
+No exemplo local trocamos a agenda por um prontuário inventado. Com DEMO-01 posso pedir uma data. Sem acesso, a leitura fica bloqueada. Os botões encenam esses retornos. Para comprovar uma integração, eu teria de mostrar a chamada e o registro do serviço.
+
+**Qual parte do desenho fala MCP? Quem continua controlando o uso?**
+
+**Resposta esperada**  
+Cliente e servidor falam o protocolo. A aplicação administra permissões e execução. Descobrir uma ferramenta ainda não autoriza seu uso.
+
+> Agora temos as peças. Vamos voltar à pergunta da abertura. E se o aviso deu um horário e a agenda mostrou outro?
 -->
 
 ---
 
-<CursoCena id="AG-01" />
+<AgenteAula scene="fontes" />
 
 <!--
-**Fala.** “Voltaram duas fontes: a agenda, às 19h, e o aviso da coordenação, às 20h. Não são duas respostas do mesmo sistema. O que falta descobrir antes de dizer se a aula vai acontecer?”
-**Faça.** Mostre A e B com origem e hora. Não mostre C até a turma escolher a próxima consulta. Quando C voltar, compare as turmas. Peça uma resposta curta que cite B e não confunda Horizonte com Aurora.
-**Cheque.** O próximo passo deve reduzir uma incerteza específica. Consultar mais por consultar não melhora a resposta.
+**O1 · 57–60 min**
+
+*Abra C somente depois de ouvir quais fontes consultariam.*
+
+Às 13h alguém fez uma captura da agenda. Lá constava 19h, sala 2. Às 14h a coordenação publicou um aviso remarcando a aula da Aurora para as 20h. Se eu perguntar “o que a coordenação comunicou?”, vocês já têm condição de responder?
+
+Agora mudo a pergunta. “Posso sair de casa mais tarde com segurança?” A captura é anterior ao aviso. Não sabemos o que a agenda mostra às 16h. E precisamos considerar a possibilidade de uma atualização posterior.
+
+Alguém acabou de cancelar a própria aula? C é da Horizonte. É o aviso mais recente da mesa, mas não é da nossa turma. Neste exercício, a coordenação publica as alterações finais no quadro oficial da turma. É ali que podemos tentar resolver o conflito.
 -->
 
 ---
 
-<CursoCena id="AG-02" />
+<AgenteAula scene="decisao" />
 
 <!--
-**Fala.** “No workflow, nós definimos antes as etapas e as condições. No agente, dentro das regras, o modelo também pode escolher o próximo passo com base no que voltou. Isso não faz dele a melhor opção em todo caso.”
-**Faça.** Desenhe os dois caminhos, lado a lado. Dê a ambos a mesma agenda, o mesmo quadro de avisos, a mesma regra de autoridade e até duas consultas. Rode um caso simples em que os dois acertam e um caso que exige escolher como verificar uma lacuna. O workflow pode ter ramificações bem programadas.
-**Cheque.** A turma escolhe a solução mais simples que dá conta de cada caso. Não faça o workflow perder de propósito só para justificar o agente.
+**O1 · 57–60 min**
+
+*Peça uma justificativa antes de cada escolha.*
+
+Posso escrever agora a regra “consulte a agenda e, se divergir, consulte o quadro”. Isso é um fluxo programado, um workflow. Ele pode ter condições. Se essa regra resolver bem, eu ficaria com ela.
+
+Num agente, posso delegar ao modelo a escolha da próxima consulta dentro de limites. Se o pedido passar de “qual horário foi anunciado?” para “qual o status atual?”, ele precisa reavaliar que evidência falta.
+
+**Uma segunda consulta prova que existe um agente?**
+
+**Resposta esperada**  
+Não. Uma regra também pode fazer duas consultas. A diferença é quem escolhe o próximo passo e com que liberdade.
+
+> Vamos escrever o que eu aceitaria delegar antes de dar acesso a qualquer sistema.
 -->
 
 ---
 
-<CursoCena id="AG-06" />
+<AgenteAula scene="contrato" />
 
 <!--
-**Fala.** “Vamos escrever a tarefa que o agente de fato vai resolver. Para qual turma e qual aula? Quais fontes ele pode ler? O que ele deve devolver se a fonte oficial estiver fora do ar?”
-**Faça.** Preencha o contrato com Aurora e 08/12. Peça à turma para definir a condição que exige revisão.
+**O2 · 60–63 min**
+
+Tarefa. Descobrir o horário indicado para a Aurora em 8 de dezembro e dizer o que sabemos sobre a situação atual. Já temos o aviso B. Podemos ler a agenda e o quadro oficial. No máximo duas consultas. Nenhuma alteração. Se faltar confirmação, o caso vai para a coordenação.
+
+Vamos voltar àquele recado da chave. Lá dentro, o modelo produzia um pedaço de texto por vez. Ele também pode produzir um pedido organizado para consultar a agenda, com a turma e a data certas.
 -->
 
 ---
 
-<CursoCena id="AG-03" />
+<AgenteAula scene="loop" />
 
 <!--
-**Fala.** “Por dentro, o modelo prevê e acrescenta um token. Por fora, a aplicação recebe uma proposta, controla a ferramenta e devolve o resultado para uma nova decisão. É esse programa ao redor que chamamos de harness.”
-**Faça.** Comece no loop externo e abra o interno depois. No desenho do harness, marque quem guarda o objetivo e o estado, quem valida permissões e chamadas, e quem aplica orçamento, registros e parada. Faça a turma seguir uma volta completa com um resultado visível.
-**Cheque.** Pergunte quem executa e quem pode impedir a execução. Não confundir geração de texto com execução de ferramentas.
+**O2 · 60–63 min**
+
+*Revele a geração interna só após percorrer o ciclo externo.*
+
+O programa recebe a proposta, confere permissão e orçamento, faz a chamada e registra o que voltou. O novo resultado entra no contexto. O modelo pode propor outra consulta, responder ou pedir ajuda.
+
+A esse conjunto de software em volta do modelo, que mantém o estado e controla a execução, chamamos de harness. Guardem sobretudo a responsabilidade dele. Se a proposta estourar o limite, o programa precisa conseguir barrá-la.
+
+A skill pode descrever o procedimento. Uma ferramenta faz a leitura. O MCP pode conectar a ferramenta. O programa controla o que se executa. De qual dessas coisas eu preciso para impedir uma terceira consulta?
+
+**Se eu escrever “nunca passe de duas consultas” no pedido, isso sozinho garante o limite?**
+
+**Resposta esperada**  
+Não. O programa precisa contar e recusar a terceira. A instrução orienta o modelo. A verificação controla a execução.
+
+> Agora vou mudar uma coisa de cada vez. Antes de cada clique, quero que vocês me digam se o programa deve consultar, responder ou parar.
 -->
 
 ---
 
-<CursoCena id="AG-07" />
+<AgenteAula scene="ensaiar" />
 
 <!--
-**Fala.** “Aqui o código simula a decisão que o modelo proporia. Antes de clicar, digam o que faria o agente consultar de novo.”
-**Faça.** Rode a confirmação e depois “Agenda já atualizada”. Conte as consultas. Compare com o quadro indisponível.
+**P1 · 63–66 min**
+
+*Compare o quadro que confirma com a agenda já atualizada. Reserve o cancelamento e a falha para a discussão.*
+
+Neste ensaio, uma regra escrita por nós faz o papel de quem decide. O agente já recebeu B. Consultou a agenda e vieram 19h. O que falta? Confirmar o conflito no quadro. A aplicação autoriza a segunda leitura. O quadro confirma a remarcação. Agora digam a resposta com a fonte.
+
+Se a agenda consultada e o aviso B dizem 20h, neste exercício eu posso informar o horário registrado em ambos depois de uma consulta. Se me pedirem garantia de que nada foi cancelado mais tarde, preciso verificar a atualização até o instante solicitado.
 -->
 
 ---
 
-<CursoCena id="AG-08" />
+<AgenteAula scene="limites" />
 
 <!--
-**Fala.** “A decisão parece útil, mas a aplicação pode barrá-la. Como isso aparece no rastro?”
-**Faça.** Compare falta de acesso e orçamento de uma consulta. A agenda foi lida e o quadro ficou sem consulta.
+**P1 · 63–66 min**
+
+*Diferencie permissão negada de orçamento esgotado.*
+
+Agora a proposta de ler o quadro aparece, mas a aplicação a bloqueia. Quantas consultas foram executadas? Uma. Onde a segunda ficou registrada? Como proposta recusada. Se eu trocar o motivo de “sem acesso” por “limite atingido”, o resultado continua pendente, mas a explicação muda.
 -->
 
 ---
 
-<CursoCena id="AG-04" />
+<AgenteAula scene="memoria" />
 
 <!--
-**Fala.** “Podemos guardar que, naquela execução, a agenda divergiu do aviso. Isso não torna 20h o horário de toda aula. O que quero reaproveitar é também o procedimento de conferir a turma e a data.”
-**Faça.** Distribua três fichas: episódio (A e B divergiram naquela execução); informação durável, com fonte e validade (qual quadro a coordenação usa); procedimento (regra de verificação e parada). Risque o horário antigo quando não for mais válido.
-**Cheque.** Diga o que pode ser reaproveitado e o que tem de ser recuperado de novo. Não gravar dado privado do prontuário para uma demo.
+**P1 · 63–66 min**
+
+Qual dessas duas coisas vocês levariam para a semana seguinte? Podemos guardar o episódio com a data dele, saber onde a coordenação publica e reaproveitar o procedimento. Copiar o horário para outra aula seria um erro.
+
+**O fato de uma proposta aparecer no histórico prova que a operação aconteceu?**
+
+**Resposta esperada**  
+O registro precisa distinguir proposta, decisão de autorização, execução e resultado. Uma operação bloqueada não consumiu uma leitura executada.
+
+> Eu ainda posso escrever uma frase muito convincente sobre esse histórico e errar. Como vocês me pegariam?
 -->
 
 ---
 
-<CursoCena id="AG-05" />
+<AgenteAula scene="prova" />
 
 <!--
-**Fala.** “Se o cancelamento for de Aurora e estiver confirmado no aviso aplicável, respondo isso. Se o quadro falhou, não afirmo que a aula está mantida. Se os limites forem atingidos, passo a revisão para quem pode confirmar.”
-**Faça.** Mostre três saídas: responder com fonte, consultar novamente dentro do orçamento ou pedir revisão. Rode C2 e depois D; preserve um rastro curto: consulta, evidência, decisão e motivo da parada. Não escreva na agenda.
-**Cheque.** As três variantes precisam produzir resultados diferentes: 20h com B, cancelamento com C2, ou último horário 20h com status atual não verificado. A turma aponta o próximo responsável no caso de lacuna.
+**P2 · 66–69 min**
+
+*A turma registra as três previsões e só depois vê a resposta.*
+
+Primeiro caso. A agenda diverge e o quadro confirma B. Eu espero 20h, com a fonte que sustenta a mudança e duas leituras realizadas.
+
+Segundo caso. Vou substituir C por C2. Agora a coordenação cancelou a aula da própria Aurora, no dia correto. O que vocês respondem? “Cancelada, conforme C2.” Mencionar apenas as 20h deixaria de fora o fato decisivo.
+
+Terceiro caso. O quadro não responde. O aviso B continua existindo. “A coordenação comunicou 20h em B. Como o quadro está indisponível, preciso confirmar a situação atual com a coordenação.” Se a fonte B também faltasse, eu perderia até a base para informar as 20h.
 -->
 
 ---
 
-<CursoCena id="AG-09" />
+<AgenteAula scene="jupyter" />
 
 <!--
-**Fala.** “Antes de executar, vamos escrever o que deveria acontecer em cada cenário.”
-**Faça.** Compare fonte, motivo da parada e consultas realmente executadas.
+**P2 · 66–69 min**
+
+O nome da fonte está certo. A quantidade de consultas está certa. O horário está errado. Vocês aprovariam? Na oficina temos um caderno de código, o Jupyter. Executei uma cópia com esse erro e o teste deixou passar. O mesmo aconteceu ao trocarmos turma e data do aviso.
+
+**O que precisamos comparar além do nome da fonte?**
+
+**Resposta esperada**  
+A tarefa, a turma, a data, a afirmação entregue, a passagem que a sustenta, as operações autorizadas e o motivo de parar. O código atual verifica parte disso.
+
+> Agora vocês vão construir um procedimento. E quem vai dizer se funcionou é outra dupla, sem saber qual das respostas usou a skill.
 -->
 
 ---
 
-<CursoCena id="PRAT-01" />
+<AgenteAula scene="transferir" />
 
 <!--
-**Fala.** “Antes de escolher um framework, diga o trabalho que quer delegar, o que ele pode ler, o que nunca deve fazer e que caso provaria que funcionou.”
-**Faça.** Preencha uma ficha com o caso da agenda: entrada, fontes, saída esperada, permissões, regra de parada e critérios. Teste e observe com casos normal, turma errada, conflito, sem fonte e ferramenta indisponível. Mostre no registro onde o erro apareceu.
-**Cheque.** Uma descrição de ferramenta ou um protótipo que apenas roda não passa sem comparar saída contra uma referência.
+**Q1 · 69–89 min**
+
+*Ofereça estas variações ou siga com o caso Ipê.*
+
+Em vinte minutos eu quero receber duas respostas sem identificação de autoria, a passagem usada, o registro da consulta permitida e uma explicação de por que vocês pararam.
 -->
 
 ---
 
-<CursoCena id="PRAT-04" />
+<OficinaDuplas scene="casos" />
 
 <!--
-**Fala.** “Agora vocês vão mudar uma condição e verificar o efeito.”
-**Faça.** Execute a Aurora, mude o cenário para quadro indisponível e rode os testes. Faça a turma prever o rastro com uma consulta disponível.
+**Q1 · 69–89 min**
+
+**Minutos 0–4.** Escolham a tarefa. Para testar a skill existente, usem a turma Ipê. Para praticar transferência, usem uma das fichas profissionais da tela 58. Escrevam quando a skill deve entrar, quando deve ficar de fora, três passos e o que fazer quando faltar uma fonte.
 -->
 
 ---
 
-<CursoCena id="PRAT-02" />
+<OficinaDuplas scene="escrita" />
 
 <!--
-**Fala.** “O mecanismo se mantém; muda o trabalho que exigirá verificação humana.”
-**Faça.** Entregue três fichas: **medicina**, localizar um dado em prontuário sintético e citar campo e data, sem diagnóstico; **direito**, recuperar um precedente e conferir tribunal, data, tese e vigência, sem inventar citação; **negócios**, comparar duas propostas, citar a cláusula que sustenta a diferença e não aprovar contrato ou enviar nada. Cada grupo nomeia fonte, ferramenta, risco e revisor.
-**Cheque.** Uma tarefa só vira demo se os limites, dados de ensaio e gabarito estiverem visíveis. Não chamar o exemplo de validação clínica ou jurídica.
+**Q1 · 69–89 min**
+
+**Minutos 4–8.** Façam uma leitura separada ou abram o cartão de retorno do caso. Guardem operação, entrada, autorização, retorno e hora. A conexão real é opcional. Identifiquem claramente quando estiverem encenando a consulta.
+
+**Minutos 8–15.** Comparem duas execuções em conversas novas. Mesmo modelo, pergunta e retorno. Uma com a skill e outra sem. Alterem só essa condição. Se não houver contas, usem as duas respostas de ensaio da ficha. Nesse caso, vocês estão avaliando respostas prontas.
 -->
 
 ---
 
-<CursoCena id="PRAT-05" />
+<OficinaDuplas scene="troca" />
 
 <!--
-**Fala.** “Vamos trocar o assunto e manter a estrutura da solução.”
-**Faça.** Cada dupla escreve o gatilho e três passos de uma skill, testa um pedido correto e outro fora do escopo e executa uma consulta separada. Em seguida combina os dois resultados e entrega à próxima dupla a resposta com fonte e lacuna. Se não houver integração habilitada, use o retorno do ensaio local como entrada da simulação.
+**Q1 · 69–89 min**
+
+*Em papel, compare saídas escritas para o exercício. Nenhuma comprova ativação.*
+
+**Minutos 15–20.** Retirem a evidência certa e escrevam a resposta de falha. Guardem o registro de ativação separado do texto da resposta. Embaralhem A e B antes de entregar à dupla vizinha.
+
+**Se a resposta com a skill ficou melhor porque recebeu um documento extra, o que foi testado?**
+
+**Resposta esperada**  
+O acesso ao documento também mudou. Precisamos repetir com o mesmo material nas duas condições.
+
+> Agora vocês são os revisores. Antes de olhar o estilo, sublinhem a evidência.
 -->
 
 ---
 
-<CursoCena id="PRAT-03" />
+<OficinaDuplas scene="correcao" />
 
 <!--
-**Fala.** “O teclado prevê uma palavra; para a tarefa seguinte, o que muda não é só a inteligência do texto. Muda qual informação ou ação o sistema precisa obter.”
-**Faça.** Dê quatro cartões: completar frase; localizar o aviso; consultar agenda; decidir diante de fontes divergentes. A turma escolhe o mecanismo, nomeia a evidência e diz quando o sistema deve parar.
-**Cheque.** O projeto final exige uma tarefa pequena, fonte verificável, limite de atuação e um caso que poderia fazê-lo falhar. MCP é forma de conexão quando apropriada, não substituto para os outros mecanismos.
+**Q2 · 89–97 min**
+
+*Três minutos de revisão cega e dois para abrir o registro e propor uma correção.*
+
+Qual resposta se sustenta? Onde está a frase que dá esse direito? Tem alguma parte que vocês teriam de apagar? Agora abram o registro. A skill entrou quando devia? A aplicação respeitou a permissão e parou no limite?
+-->
+
+---
+
+<OficinaDuplas scene="fecho" />
+
+<!--
+**Q2 · 89–97 min**
+
+*Dois minutos para os cinco pedidos. No último minuto, volte à decisão de sair de casa.*
+
+“Complete o recado.” O modelo prevê e acrescenta tokens.
+
+“Encontre o comunicado.” A busca devolve o trecho.
+
+“Responda com base nele e cite a passagem.” A busca e a geração se combinam em RAG.
+
+“Veja o que está na agenda.” É uma chamada de ferramenta.
+
+“As fontes discordam. Investigue com até duas consultas.” Se todas as ações já estiverem previstas, basta um fluxo. Se delegarmos a escolha da próxima ação, temos uma decisão de agente sob controle da aplicação.
+
+**A aula de amanhã mudou de horário? O que você diria para quem está saindo de casa?**
+
+**Resposta esperada**  
+“A coordenação remarcou a aula da Aurora para as 20h, segundo B. A agenda que vimos ainda marcava 19h. Não consegui confirmar a situação atual no quadro. Vou pedir confirmação à coordenação.”
+
+> Quando começamos, eu perguntei quem mudaria a hora de sair de casa. Agora vocês sabem fazer três perguntas antes de decidir. O que o modelo escreveu? O que o sistema realmente consultou? E o que, disso tudo, eu consigo provar?
 -->
 
 ---

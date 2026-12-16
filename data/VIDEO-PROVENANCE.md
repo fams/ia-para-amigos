@@ -6,7 +6,7 @@
 - Tamanho: 3.796.026 bytes. Duração: 82,833 s. Resolução: 1280 × 720.
 - SHA-256: `4422dffabe8f4df1f52ebd80c29eac8d73e4a285f6d3c3d3800f7eacfd9308bf`.
 - Quatro obras: *Memórias Póstumas de Brás Cubas*, *Dom Casmurro*, *Os Sertões* e *Contrastes e confrontos*. Os pares são contados apenas dentro das palavras, sem diacríticos. O gráfico usa a linha A para as quatro obras.
-- A demonstração do sorteio e a régua estão no slide 9. O vídeo exibe a formação de VIG letra por letra.
+- A demonstração do sorteio e a régua estão no slide 10 da revisão A a Q. O filme está na tela 9. O vídeo exibe a formação de VIG letra por letra.
 - Fontes adicionais para o gráfico: [Dom Casmurro](https://www.gutenberg.org/ebooks/55752), [Contrastes e confrontos](https://pt.wikisource.org/wiki/Contrastes_e_Confrontos) e `data/sertoes-contagens.json`.
 
 ## Arquivo anterior
